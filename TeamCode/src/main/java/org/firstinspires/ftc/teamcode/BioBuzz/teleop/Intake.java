@@ -13,7 +13,7 @@ public class Intake {
     }
 
     public void SetSpeed(double speed) {
-        this.intakeServo0.setPower(speed);
-        this.intakeServo1.setPower(-speed); // Assuming the second servo needs to run in the opposite direction
+        this.intakeServo0.setPosition(speed);
+        this.intakeServo1.setPosition(-speed);
     }
 }
