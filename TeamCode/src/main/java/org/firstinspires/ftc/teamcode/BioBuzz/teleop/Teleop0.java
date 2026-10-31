@@ -3,10 +3,15 @@ package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
 
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 // We need:
 // Driving
@@ -25,10 +30,12 @@ import com.qualcomm.robotcore.hardware.Servo;
 // Two servos 360deg to lower a ramp to get balls out of the flower
 // In theory: one servo for a flower hood, to make shooter the balls into the flower easier
 
-@TeleOp(name = "Basic TeleOp", group = "Linear Opmode")
-public class Teleop0 {
+@TeleOp(name = "Basic TeleOp", group = "Opmode")
+public class Teleop0 extends OpMode {
     private Drive drive;
     private Intake intake;
+    private Swivel swivel;
+    private Hood hood;
     private double LastLoopTime = 0.0;
 
     private Drive SetupDrive() {
@@ -43,8 +50,27 @@ public class Teleop0 {
         return drive;
     }
 
-    private void SetupHood() {
-        Servo hoodServo = hardwareMap.get(Servo.class, "hood");
+    private Swivel SetupSwivel() {
+        DcMotor swivelMotor = hardwareMap.get(DcMotor.class, "swivel");
+        Swivel swivel = new Swivel();
+        swivel.Init(swivelMotor);
+        return swivel;
+    }
+
+    private Hood SetupHood() {
+        Servo hoodPositionServo = hardwareMap.get(Servo.class, "hood");
+        Servo hoodAngleServo = hardwareMap.get(Servo.class, "hoodAngle");
+        Hood hood = new Hood();
+        hood.Init(hoodAngleServo, hoodPositionServo);
+        return hood;
+    }
+
+    private Intake SetupIntake() {
+        CRServo intakeServo0 = hardwareMap.get(CRServo.class, "intake0");
+        CRServo intakeServo1 = hardwareMap.get(CRServo.class, "intake1");
+        Intake intake = new Intake();
+        intake.Init(intakeServo0, intakeServo1);
+        return intake;
     }
 
     // Called by the FTC framework when the op mode is initialized
@@ -52,6 +78,12 @@ public class Teleop0 {
         this.LastLoopTime = System.currentTimeMillis();
 
         this.drive = this.SetupDrive();
+        this.swivel = this.SetupSwivel();
+        this.hood = this.SetupHood();
+        this.intake = this.SetupIntake();
+
+        telemetry.addData("Status", "Initialized");
+        telemetry.update();
     }
 
     // Called by the FTC framework when the op mode is started
@@ -64,11 +96,51 @@ public class Teleop0 {
         double dt = (System.currentTimeMillis() - this.LastLoopTime) / 1000.0;
         this.LastLoopTime = System.currentTimeMillis();
 
-        this.drive.Loop(dt);
+        telemetry.addData("Delta Time", dt);
+
+//        this.drive.Loop(dt);
+        this.swivel.Loop();
+
+        if (gamepad1.dpad_up) {
+            this.hood.SetAngle(0.0);
+        } else if (gamepad1.dpad_down) {
+            this.hood.SetAngle(1.0);
+        }
+
+        if (gamepad1.dpad_left) {
+            this.hood.SetPosition(HoodPosition.NECTAR);
+        } else if (gamepad1.dpad_right) {
+            this.hood.SetPosition(HoodPosition.POLLEN);
+        }
+
+        if (gamepad1.a) {
+            this.swivel.SetTargetPosition(0);
+        } else if (gamepad1.b) {
+            this.swivel.SetTargetPosition(90);
+        } else if (gamepad1.x) {
+            this.swivel.SetTargetPosition(-90);
+        } else if (gamepad1.y) {
+            this.swivel.SetTargetPosition(180);
+        }
+
+        if (gamepad1.left_bumper) {
+            this.intake.SetSpeed(1.0);
+        } else if (gamepad1.right_bumper) {
+            this.intake.SetSpeed(-1.0);
+        } else {
+            this.intake.SetSpeed(0.0);
+        }
+
+        telemetry.update();
     }
 
     // Called by the FTC framework when the op mode is stopped
     public void stop() {
         this.drive.Stop();
+        this.swivel.Stop();
+        this.intake.Stop();
+
+        telemetry.addData("Status", "Stopped");
+        telemetry.update();
     }
 }

@@ -15,7 +15,18 @@ public class Hood {
         this.angleServo.setPosition(angle);
     }
 
-    public void SetPosition(double position) {
+    public void SetPositionRaw(double position) {
         this.positionServo.setPosition(position);
+    }
+
+    public void SetPosition(HoodPosition position) {
+        switch (position) {
+            case NECTAR:
+                this.positionServo.setPosition(0.0);
+                break;
+            case POLLEN:
+                this.positionServo.setPosition(1.0);
+                break;
+        }
     }
 }
