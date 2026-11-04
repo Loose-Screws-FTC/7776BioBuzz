@@ -98,7 +98,7 @@ public class Teleop0 extends OpMode {
 
         telemetry.addData("Delta Time", dt);
 
-//        this.drive.Loop(dt);
+        this.drive.Loop(dt);
         this.swivel.Loop();
 
         if (gamepad1.dpad_up) {
