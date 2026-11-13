@@ -163,9 +163,9 @@ public class Teleop0 extends OpMode {
             this.hood.SetPosition(HoodPosition.POLLEN);
         }
         if (gamepad1.dpad_left) {
-            this.hood.SetAngle(0.0);
+            this.hood.SetAngle(this.hood.GetTargetAngle() - 0.3 * dt);
         } else if (gamepad1.dpad_right) {
-            this.hood.SetAngle(0.35);
+            this.hood.SetAngle(this.hood.GetTargetAngle() + 0.3 * dt);
         }
 
         Globals.telemetry.addData("Odometry X", this.odometry.GetPosition().GetX());

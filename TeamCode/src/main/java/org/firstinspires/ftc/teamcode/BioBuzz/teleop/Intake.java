@@ -12,7 +12,7 @@ public class Intake {
     }
 
     public void SetPower(double power) {
-        this.intakeServo0.setPower(power);
+        this.intakeServo0.setPower(-power);
         this.intakeServo1.setPower(power);
     }
 
