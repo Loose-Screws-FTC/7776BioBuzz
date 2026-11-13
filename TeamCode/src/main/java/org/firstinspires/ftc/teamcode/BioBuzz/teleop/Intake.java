@@ -11,9 +11,9 @@ public class Intake {
         this.intakeServo1 = _intakeServo1;
     }
 
-    public void SetSpeed(double speed) {
-        this.intakeServo0.setPower(speed);
-        this.intakeServo1.setPower(-speed);
+    public void SetPower(double power) {
+        this.intakeServo0.setPower(power);
+        this.intakeServo1.setPower(power);
     }
 
     public void Stop() {

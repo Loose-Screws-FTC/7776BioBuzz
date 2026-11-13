@@ -37,8 +37,11 @@ public class Teleop0 extends OpMode {
     private Intake intake;
     private Swivel swivel;
     private Hood hood;
+    private Conveyor conveyor;
     private Outtake outtake;
+    private Odometry odometry;
     private double LastLoopTime = 0.0;
+    private boolean aLastPressed = false;
 
     private Drive SetupDrive() {
         DcMotorEx fl = (DcMotorEx)hardwareMap.get(DcMotor.class, "fl");
@@ -79,9 +82,26 @@ public class Teleop0 extends OpMode {
     private Outtake SetupOuttake() {
         DcMotor outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
         CRServo outtakeServo = hardwareMap.get(CRServo.class, "outtakeServo");
+        DcMotor outtakeServoEncoder = hardwareMap.get(DcMotor.class, "fr");
         Outtake outtake = new Outtake();
-        outtake.Init(outtakeMotor, outtakeServo);
+        outtake.Init(outtakeMotor, outtakeServo, outtakeServoEncoder, telemetry);
         return outtake;
+    }
+
+    private Conveyor SetupConveyor() {
+        DcMotor conveyorMotor = hardwareMap.get(DcMotor.class, "conveyorMotor");
+        Conveyor conveyor = new Conveyor();
+        conveyor.Init(conveyorMotor);
+        return conveyor;
+    }
+
+    private Odometry SetupOdometry() {
+        DcMotor pod0 = hardwareMap.get(DcMotor.class, "fl");
+        DcMotor pod1 = hardwareMap.get(DcMotor.class, "br");
+        IMU imu = hardwareMap.get(IMU.class, "imu");
+        Odometry odometry = new Odometry();
+        odometry.Init(pod0, pod1, imu);
+        return odometry;
     }
 
     // Called by the FTC framework when the op mode is initialized
@@ -90,9 +110,11 @@ public class Teleop0 extends OpMode {
 
         this.drive = this.SetupDrive();
 //        this.swivel = this.SetupSwivel();
-//        this.hood = this.SetupHood();
-//        this.intake = this.SetupIntake();
+        this.hood = this.SetupHood();
+        this.intake = this.SetupIntake();
         this.outtake = this.SetupOuttake();
+        this.conveyor = this.SetupConveyor();
+        this.odometry = this.SetupOdometry();
 
         Globals.telemetry = telemetry;
         Globals.telemetry.addData("Status", "Initialized");
@@ -109,59 +131,60 @@ public class Teleop0 extends OpMode {
         double dt = (System.currentTimeMillis() - this.LastLoopTime) / 1000.0;
         this.LastLoopTime = System.currentTimeMillis();
 
-        telemetry.addData("Delta Time", dt);
+        Globals.telemetry.addData("Delta Time", dt);
 
         this.drive.Loop(dt);
-//        this.swivel.Loop();
-//
-//        if (gamepad1.dpad_up) {
-//            this.hood.SetAngle(0.0);
-//        } else if (gamepad1.dpad_down) {
-//            this.hood.SetAngle(1.0);
-//        }
-//
-//        if (gamepad1.dpad_left) {
-//            this.hood.SetPosition(HoodPosition.NECTAR);
-//        } else if (gamepad1.dpad_right) {
-//            this.hood.SetPosition(HoodPosition.POLLEN);
-//        }
-//
-//        if (gamepad1.a) {
-//            this.swivel.SetTargetPosition(0);
-//        } else if (gamepad1.b) {
-//            this.swivel.SetTargetPosition(90);
-//        } else if (gamepad1.x) {
-//            this.swivel.SetTargetPosition(-90);
-//        } else if (gamepad1.y) {
-//            this.swivel.SetTargetPosition(180);
-//        }
-//
-//        if (gamepad1.left_bumper) {
-//            this.intake.SetSpeed(1.0);
-//        } else if (gamepad1.right_bumper) {
-//            this.intake.SetSpeed(-1.0);
-//        } else {
-//            this.intake.SetSpeed(0.0);
-//        }
+        this.outtake.Loop();
+        this.odometry.Loop();
 
         this.outtake.SetMotorPower(gamepad1.left_trigger);
-        if (gamepad1.a) {
-            this.outtake.SetServoPower(-1);
+        if (gamepad1.a && !this.aLastPressed) {
+            this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() - 0.5);
+        }
+        this.aLastPressed = gamepad1.a;
+
+        if (gamepad1.b) {
+            this.conveyor.SetPower(1);
         } else {
-            this.outtake.SetServoPower(0);
+            this.conveyor.SetPower(0);
         }
 
-        telemetry.update();
+        if (gamepad1.x) {
+            this.intake.SetPower(1);
+        } else if (gamepad1.y) {
+            this.intake.SetPower(-1);
+        } else {
+            this.intake.SetPower(0);
+        }
+
+        if (gamepad1.dpad_up) {
+            this.hood.SetPosition(HoodPosition.NECTAR);
+        } else if (gamepad1.dpad_down) {
+            this.hood.SetPosition(HoodPosition.POLLEN);
+        }
+        if (gamepad1.dpad_left) {
+            this.hood.SetAngle(0.0);
+        } else if (gamepad1.dpad_right) {
+            this.hood.SetAngle(0.35);
+        }
+
+        Globals.telemetry.addData("Odometry X", this.odometry.GetPosition().GetX());
+        Globals.telemetry.addData("Odometry Y", this.odometry.GetPosition().GetY());
+        Globals.telemetry.addData("Odometry Yaw", this.odometry.GetYaw());
+
+        Globals.telemetry.update();
     }
 
     // Called by the FTC framework when the op mode is stopped
     public void stop() {
         this.drive.Stop();
 //        this.swivel.Stop();
-//        this.intake.Stop();
+        this.hood.Stop();
+        this.intake.Stop();
         this.outtake.Stop();
+        this.conveyor.Stop();
 
-        telemetry.addData("Status", "Stopped");
-        telemetry.update();
+        Globals.telemetry.addData("Status", "Stopped");
+        Globals.telemetry.update();
     }
 }

@@ -29,4 +29,11 @@ public class Hood {
                 break;
         }
     }
+
+    public void Stop() {
+        double angleServerPosition = this.angleServo.getPosition();
+        double positionServoPosition = this.positionServo.getPosition();
+        this.angleServo.setPosition(angleServerPosition);
+        this.positionServo.setPosition(positionServoPosition);
+    }
 }

@@ -53,7 +53,7 @@ public class Drive {
         return Math.max(min, Math.min(max, value));
     }
 
-    private void DriveFieldSpace(double fieldX, double fieldY, double rotation) {
+    public void DriveFieldSpace(double fieldX, double fieldY, double rotation) {
         targetRotation += rotation;
 
         double robotAngle = -Math.toRadians(imu.getRobotYawPitchRollAngles().getYaw());
@@ -150,10 +150,10 @@ public class Drive {
             this.DriveFieldSpace(driveVector.GetX(), driveVector.GetY(), rotation);
         }
 
-        Globals.telemetry.addData("fl (mA)", this.fl.getCurrent(CurrentUnit.MILLIAMPS));
-        Globals.telemetry.addData("fr (mA)", this.fr.getCurrent(CurrentUnit.MILLIAMPS));
-        Globals.telemetry.addData("bl (mA)", this.bl.getCurrent(CurrentUnit.MILLIAMPS));
-        Globals.telemetry.addData("fr (mA)", this.br.getCurrent(CurrentUnit.MILLIAMPS));
+//        Globals.telemetry.addData("fl (mA)", this.fl.getCurrent(CurrentUnit.MILLIAMPS));
+//        Globals.telemetry.addData("fr (mA)", this.fr.getCurrent(CurrentUnit.MILLIAMPS));
+//        Globals.telemetry.addData("bl (mA)", this.bl.getCurrent(CurrentUnit.MILLIAMPS));
+//        Globals.telemetry.addData("fr (mA)", this.br.getCurrent(CurrentUnit.MILLIAMPS));
     }
 
     public void Loop(double dt) {
