@@ -10,8 +10,8 @@ public class Hood {
     private Servo positionServo;
     private double targetTilt = 0;
 
-    private double pollenCompression = 0.7;
-    private double nectarCompression = 0.46;
+    private double pollenCompression = 0.4;
+    private double nectarCompression = 0.7;
     private HoodPosition position = HoodPosition.POLLEN;
 
 
