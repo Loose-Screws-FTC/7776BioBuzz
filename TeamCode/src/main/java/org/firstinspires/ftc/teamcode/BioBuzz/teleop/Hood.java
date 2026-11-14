@@ -8,7 +8,7 @@ public class Hood {
 
     private Servo tiltServo;
     private Servo positionServo;
-    private double targetTilt = 0;
+    private double targetTilt = MIN_TILT;
 
     private double pollenCompression = 0.4;
     private double nectarCompression = 0.7;
