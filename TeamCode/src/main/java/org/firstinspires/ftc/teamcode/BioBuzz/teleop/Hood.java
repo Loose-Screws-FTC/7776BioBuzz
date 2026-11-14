@@ -49,6 +49,8 @@ public class Hood {
 
     public void Update() {
         Globals.telemetry.addData("target hood angle", GetTargetAngle());
+        Globals.telemetry.addData("pollen compression", pollenCompression);
+        Globals.telemetry.addData("nectar compression", nectarCompression);
     }
 
     public void Stop() {
