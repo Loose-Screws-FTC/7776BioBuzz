@@ -50,6 +50,8 @@ public class Teleop0 extends BioBuzzOpmode {
 
         if (gamepad1.left_trigger > 0.5) {
             this.outtake.SetMotorPower(tempOuttakePower);
+        } else {
+            this.outtake.SetMotorPower(0);
         }
         if (gamepad1.a && !this.aLastPressed) {
             this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() - 0.5);
@@ -63,9 +65,9 @@ public class Teleop0 extends BioBuzzOpmode {
         }
 
         if (gamepad1.x) {
-            this.intake.SetPower(1);
-        } else if (gamepad1.y) {
             this.intake.SetPower(-1);
+        } else if (gamepad1.left_bumper) {
+            this.intake.SetPower(1);
         } else {
             this.intake.SetPower(0);
         }

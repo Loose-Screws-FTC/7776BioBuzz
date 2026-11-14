@@ -145,7 +145,7 @@ public class Drive {
 
     private void LoopTeleOp(double dt) {
         Vector2 driveVector = new Vector2(gamepad1.left_stick_x, -gamepad1.left_stick_y);
-        double rotation = gamepad1.right_stick_x * dt * 2;
+        double rotation = gamepad1.right_stick_x;
         this.DriveFieldSpace(driveVector.GetX(), driveVector.GetY(), rotation);
         if (Double.isNaN(targetRotation)) {
             double angularSpeed = Math.abs(angularVelocity.zRotationRate);
