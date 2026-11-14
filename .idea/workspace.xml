@@ -9,17 +9,9 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5357e724-09ab-4fc7-bd30-f0a7e616ed43" name="Changes" comment="Fixed: rotation by stick, outtake spinning down | Changed: intake controls">
+    <list default="true" id="5357e724-09ab-4fc7-bd30-f0a7e616ed43" name="Changes" comment="Fixed: null pointer on unset swivel">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/BioBuzzOpmode.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/BioBuzzOpmode.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Conveyor.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Conveyor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Drive.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Drive.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/DumbAuto.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/DumbAuto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Hood.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Hood.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Intake.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Intake.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Odometry.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Odometry.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Outtake.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Outtake.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Swivel.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Swivel.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Teleop0.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Teleop0.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -267,6 +259,10 @@
     <MESSAGE value="Updated: to latest FtcRobotController SDK version" />
     <MESSAGE value="Fixed: gradle problems" />
     <MESSAGE value="Fixed: rotation by stick, outtake spinning down | Changed: intake controls" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixed: rotation by stick, outtake spinning down | Changed: intake controls" />
+    <MESSAGE value="Added: Update method on all subsystems" />
+    <MESSAGE value="Added: logging of nectar and pollen compression" />
+    <MESSAGE value="Changed: reversed intake direction" />
+    <MESSAGE value="Fixed: null pointer on unset swivel" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed: null pointer on unset swivel" />
   </component>
 </project>

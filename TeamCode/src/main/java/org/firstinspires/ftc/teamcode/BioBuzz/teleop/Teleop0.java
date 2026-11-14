@@ -74,9 +74,9 @@ public class Teleop0 extends BioBuzzOpmode {
             this.hood.SetPosition(HoodPosition.POLLEN);
         }
         if (gamepad1.dpad_left) {
-            this.hood.SetAngle(this.hood.GetTargetAngle() - 0.3 * dt);
+            this.hood.AdjustTilt(-0.3 * dt);
         } else if (gamepad1.dpad_right) {
-            this.hood.SetAngle(this.hood.GetTargetAngle() + 0.3 * dt);
+            this.hood.AdjustTilt(0.3 * dt);
         }
 
         this.hood.AdjustPollenCompression(this.gamepad2.left_stick_y * dt);

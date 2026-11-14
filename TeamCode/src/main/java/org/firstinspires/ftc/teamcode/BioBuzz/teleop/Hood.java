@@ -3,25 +3,29 @@ package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Hood {
-    private Servo angleServo;
+    private static final double MIN_TILT = 0.34;
+    private static final double MAX_TILT = 0.75;
+
+    private Servo tiltServo;
     private Servo positionServo;
-    private double targetAngle = 0;
+    private double targetTilt = 0;
 
     private double pollenCompression = 0.7;
     private double nectarCompression = 0.46;
+    private HoodPosition position = HoodPosition.POLLEN;
 
-    public void Init(Servo _angleServo, Servo _positionServo) {
-        this.angleServo = _angleServo;
-        this.positionServo = _positionServo;
+
+    public void Init(Servo tiltServo, Servo positionServo) {
+        this.tiltServo = tiltServo;
+        this.positionServo = positionServo;
     }
 
-    public void SetAngle(double angle) {
-        this.targetAngle = angle;
-        this.angleServo.setPosition(angle);
+    public void AdjustTilt(double amount) {
+        this.targetTilt += Math.min(Math.max(amount, MIN_TILT), MAX_TILT);
     }
 
-    public double GetTargetAngle() {
-        return this.targetAngle;
+    public double GetTilt() {
+        return this.targetTilt;
     }
 
     public void SetCompressionRaw(double position) {
@@ -37,6 +41,10 @@ public class Hood {
     }
 
     public void SetPosition(HoodPosition position) {
+        this.position = position;
+    }
+
+    public void Update() {
         switch (position) {
             case NECTAR:
                 this.positionServo.setPosition(nectarCompression);
@@ -45,18 +53,12 @@ public class Hood {
                 this.positionServo.setPosition(pollenCompression);
                 break;
         }
-    }
 
-    public void Update() {
-        Globals.telemetry.addData("target hood angle", GetTargetAngle());
+        this.tiltServo.setPosition(targetTilt);
+        Globals.telemetry.addData("target hood angle", GetTilt());
         Globals.telemetry.addData("pollen compression", pollenCompression);
         Globals.telemetry.addData("nectar compression", nectarCompression);
     }
 
-    public void Stop() {
-        double angleServerPosition = this.angleServo.getPosition();
-        double positionServoPosition = this.positionServo.getPosition();
-        this.angleServo.setPosition(angleServerPosition);
-        this.positionServo.setPosition(positionServoPosition);
-    }
+    public void Stop() {}
 }
