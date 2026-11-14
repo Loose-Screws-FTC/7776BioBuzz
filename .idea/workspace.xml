@@ -9,10 +9,10 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5357e724-09ab-4fc7-bd30-f0a7e616ed43" name="Changes" comment="Improved: teleop angle holding">
+    <list default="true" id="5357e724-09ab-4fc7-bd30-f0a7e616ed43" name="Changes" comment="Added: temp intake control">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/BioBuzzOpmode.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/BioBuzzOpmode.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Intake.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Intake.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Hood.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Hood.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Outtake.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Outtake.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Teleop0.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Teleop0.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -220,13 +220,24 @@
       <option name="project" value="LOCAL" />
       <updated>1794628104964</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Added: temp intake control">
+      <option name="closed" value="true" />
+      <created>1794628489231</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1794628489231</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
+    <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
+    <option name="CHECK_NEW_TODO" value="false" />
     <MESSAGE value="Fixes to drive code and some basic servo control" />
     <MESSAGE value="Removed: files that should not be synched from git" />
     <MESSAGE value="Improved: teleop angle holding" />
-    <option name="LAST_COMMIT_MESSAGE" value="Improved: teleop angle holding" />
+    <MESSAGE value="Added: temp intake control" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added: temp intake control" />
   </component>
 </project>

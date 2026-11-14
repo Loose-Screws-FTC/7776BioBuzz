@@ -18,6 +18,8 @@ public class Outtake {
         this.servoEncoder = _servoEncoder;
         this.telemetry = telemetry;
 
+        this.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
         servoEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
     }
 

@@ -1,18 +1,6 @@
 package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
-
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.Servo;
-
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 // We need:
 // Driving
@@ -34,6 +22,8 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 @TeleOp(name = "Basic TeleOp", group = "Opmode")
 public class Teleop0 extends BioBuzzOpmode {
     private boolean aLastPressed = false;
+
+    double tempOuttakePower = 1;
 
     // Called by the FTC framework when the op mode is initialized
     public void init() {
@@ -58,7 +48,9 @@ public class Teleop0 extends BioBuzzOpmode {
         this.outtake.Loop();
         this.odometry.Loop();
 
-        this.outtake.SetMotorPower(gamepad1.left_trigger);
+        if (gamepad1.left_trigger > 0.5) {
+            this.outtake.SetMotorPower(tempOuttakePower);
+        }
         if (gamepad1.a && !this.aLastPressed) {
             this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() - 0.5);
         }
@@ -88,6 +80,16 @@ public class Teleop0 extends BioBuzzOpmode {
         } else if (gamepad1.dpad_right) {
             this.hood.SetAngle(this.hood.GetTargetAngle() + 0.3 * dt);
         }
+
+        this.hood.AdjustPollenCompression(this.gamepad2.left_stick_y * dt);
+        this.hood.AdjustNectarCompression(this.gamepad2.right_stick_y * dt);
+
+        if (this.gamepad2.dpad_up) {
+            tempOuttakePower += dt * 0.2;
+        } else if (this.gamepad2.dpad_down) {
+            tempOuttakePower -= dt * 0.2;
+        }
+        Globals.telemetry.addData("tempOuttakePower", tempOuttakePower);
 
         this.intake.TempSetIntakePower(gamepad1.right_stick_y);
 
