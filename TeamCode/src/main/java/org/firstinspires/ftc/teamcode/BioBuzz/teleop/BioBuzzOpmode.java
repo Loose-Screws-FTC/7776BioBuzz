@@ -100,7 +100,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.hood.Update();
         this.conveyor.Update();
         this.intake.Update();
-        this.swivel.Update();
+//        this.swivel.Update();
         Globals.telemetry.update();
     }
 }
