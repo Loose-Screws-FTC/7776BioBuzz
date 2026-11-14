@@ -9,7 +9,9 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5357e724-09ab-4fc7-bd30-f0a7e616ed43" name="Changes" comment="Changed: default tilt" />
+    <list default="true" id="5357e724-09ab-4fc7-bd30-f0a7e616ed43" name="Changes" comment="Inverted: intake motor direction">
+      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Teleop0.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Teleop0.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -263,6 +265,8 @@
     <MESSAGE value="Fixed: tilt adjustment with limits" />
     <MESSAGE value="Fixed: default compression" />
     <MESSAGE value="Changed: default tilt" />
-    <option name="LAST_COMMIT_MESSAGE" value="Changed: default tilt" />
+    <MESSAGE value="Changed: pollen compression" />
+    <MESSAGE value="Inverted: intake motor direction" />
+    <option name="LAST_COMMIT_MESSAGE" value="Inverted: intake motor direction" />
   </component>
 </project>

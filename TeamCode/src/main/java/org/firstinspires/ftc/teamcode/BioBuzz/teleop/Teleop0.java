@@ -54,7 +54,7 @@ public class Teleop0 extends BioBuzzOpmode {
         }
         this.aLastPressed = gamepad1.a;
 
-        if (gamepad1.b) {
+        if (gamepad1.right_bumper) {
             this.conveyor.SetPower(1);
         } else {
             this.conveyor.SetPower(0);
