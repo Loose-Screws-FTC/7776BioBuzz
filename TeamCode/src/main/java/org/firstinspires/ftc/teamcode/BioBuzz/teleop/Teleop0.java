@@ -61,9 +61,9 @@ public class Teleop0 extends BioBuzzOpmode {
         }
 
         if (gamepad1.x) {
-            this.intake.SetPower(-1);
-        } else if (gamepad1.left_bumper) {
             this.intake.SetPower(1);
+        } else if (gamepad1.left_bumper) {
+            this.intake.SetPower(-1);
         } else {
             this.intake.SetPower(0);
         }
