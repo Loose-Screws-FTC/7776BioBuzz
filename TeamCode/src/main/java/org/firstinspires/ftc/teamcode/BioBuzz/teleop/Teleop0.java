@@ -89,7 +89,7 @@ public class Teleop0 extends BioBuzzOpmode {
         }
         Globals.telemetry.addData("tempOuttakePower", tempOuttakePower);
 
-        this.intake.TempSetIntakePower(gamepad1.right_stick_y);
+        this.intake.TempSetIntakePower(-gamepad1.right_stick_y);
 
         Globals.telemetry.addData("Odometry X", this.odometry.GetPosition().GetX());
         Globals.telemetry.addData("Odometry Y", this.odometry.GetPosition().GetY());
