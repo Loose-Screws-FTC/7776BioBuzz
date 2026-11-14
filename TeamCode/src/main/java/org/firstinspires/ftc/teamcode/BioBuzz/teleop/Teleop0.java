@@ -89,6 +89,8 @@ public class Teleop0 extends BioBuzzOpmode {
             this.hood.SetAngle(this.hood.GetTargetAngle() + 0.3 * dt);
         }
 
+        this.intake.TempSetIntakePower(gamepad1.right_stick_y);
+
         Globals.telemetry.addData("Odometry X", this.odometry.GetPosition().GetX());
         Globals.telemetry.addData("Odometry Y", this.odometry.GetPosition().GetY());
         Globals.telemetry.addData("Odometry Yaw", this.odometry.GetYaw());

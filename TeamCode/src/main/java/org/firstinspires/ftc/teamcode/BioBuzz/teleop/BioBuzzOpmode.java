@@ -60,10 +60,11 @@ public abstract class BioBuzzOpmode extends OpMode {
     }
 
     protected Intake SetupIntake() {
+        DcMotorEx intakeMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "im");
         CRServo intakeServo0 = hardwareMap.get(CRServo.class, "intake0");
         CRServo intakeServo1 = hardwareMap.get(CRServo.class, "intake1");
         Intake intake = new Intake();
-        intake.Init(intakeServo0, intakeServo1);
+        intake.Init(intakeMotor, intakeServo0, intakeServo1);
         return intake;
     }
 
