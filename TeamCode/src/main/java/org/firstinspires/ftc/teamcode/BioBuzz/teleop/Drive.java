@@ -6,9 +6,13 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.IMU;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.AngularVelocity;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 public class Drive {
+    private static final double TARGET_ANGULAR_VELOCITY = 0.05;
+    private static final double BRAKE_TURN_POWER = 1;
     private DcMotorEx fl;
     private DcMotorEx fr;
     private DcMotorEx bl;
@@ -21,10 +25,11 @@ public class Drive {
 
     private boolean drivingToPosition = false;
     private Vector2 targetPosition = new Vector2(0, 0);
-    private double targetRotation = 0;
+    private double targetRotation = Double.NaN;
 
     private Vector2 currentPosition = new Vector2(0, 0);
     private double currentRotation = 0;
+    private AngularVelocity angularVelocity;
 
     public void Init(DcMotorEx _fl, DcMotorEx _fr, DcMotorEx _bl, DcMotorEx _br, Gamepad _gamepad1, IMU _imu, boolean _runningTeleop) {
         this.fl = _fl;
@@ -53,30 +58,33 @@ public class Drive {
         return Math.max(min, Math.min(max, value));
     }
 
+    private double ComputeTurnPower(double angleDeviation) {
+        return angleDeviation * 0.5;
+    }
+
     public void DriveFieldSpace(double fieldX, double fieldY, double rotation) {
-        targetRotation += rotation;
+        double tempX = fieldX * Math.cos(currentRotation) - fieldY * Math.sin(currentRotation);
+        double tempY = fieldX * Math.sin(currentRotation) + fieldY * Math.cos(currentRotation);
 
-        double robotAngle = -Math.toRadians(imu.getRobotYawPitchRollAngles().getYaw());
-        double tempX = fieldX * Math.cos(robotAngle) - fieldY * Math.sin(robotAngle);
-        double tempY = fieldX * Math.sin(robotAngle) + fieldY * Math.cos(robotAngle);
-
-        Vector2 centerPos = new Vector2(Math.cos(robotAngle), Math.sin(robotAngle));
-        Vector2 rightPos = new Vector2(Math.cos(targetRotation + 0.1), Math.sin(targetRotation + 0.1));
-        Vector2 leftPos = new Vector2(Math.cos(targetRotation - 0.1), Math.sin(targetRotation - 0.1));
-        double rightDist = centerPos.DistanceTo(rightPos);
-        double leftDist = centerPos.DistanceTo(leftPos);
-        double angleDiff = (rightDist - leftDist) * 2.5;
-        double sign = angleDiff > 0 ? 1 : -1;
-        double newDiff = Math.max(Math.abs(angleDiff), 0.1) * sign;
-
-        if (Math.abs(angleDiff) < 0.2) {
-            newDiff = 0;
+        double turnPower;
+        if (rotation != 0) {
+            turnPower = rotation;
+            targetRotation = Double.NaN;
+        } else if (!Double.isNaN(targetRotation)) {
+            double angleDeviation = AngleUnit.normalizeRadians(currentRotation - targetRotation);
+            turnPower = ComputeTurnPower(angleDeviation);
+        } else {
+            if (angularVelocity.zRotationRate > 0) {
+                turnPower = -BRAKE_TURN_POWER;
+            } else {
+                turnPower = BRAKE_TURN_POWER;
+            }
         }
 
-        double flPower = tempY + tempX + newDiff;
-        double frPower = tempY - tempX - newDiff;
-        double blPower = tempY - tempX + newDiff;
-        double brPower = tempY + tempX - newDiff;
+        double flPower = tempY + tempX + turnPower;
+        double frPower = tempY - tempX - turnPower;
+        double blPower = tempY - tempX + turnPower;
+        double brPower = tempY + tempX - turnPower;
         double maxPower = Math.max(
             Math.max(Math.abs(flPower), Math.abs(frPower)),
             Math.max(Math.abs(blPower), Math.abs(brPower))
@@ -137,12 +145,19 @@ public class Drive {
 
     private void LoopTeleOp(double dt) {
         Vector2 driveVector = new Vector2(gamepad1.left_stick_x, -gamepad1.left_stick_y);
-        double rotation = gamepad1.right_stick_x * dt * 2.5;
+        double rotation = gamepad1.right_stick_x * dt * 2;
         this.DriveFieldSpace(driveVector.GetX(), driveVector.GetY(), rotation);
+        if (Double.isNaN(targetRotation)) {
+            double angularSpeed = Math.abs(angularVelocity.zRotationRate);
+            if (angularSpeed < TARGET_ANGULAR_VELOCITY) {
+                targetRotation = currentRotation;
+            }
+        }
     }
 
     private void SubLoop() {
-        this.currentRotation = Math.toRadians(imu.getRobotYawPitchRollAngles().getYaw());
+        this.angularVelocity = imu.getRobotAngularVelocity(AngleUnit.RADIANS);
+        this.currentRotation = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
 
         if (this.drivingToPosition) {
             Vector2 driveVector = new Vector2(this.targetPosition.GetX() - this.currentPosition.GetX(), this.targetPosition.GetY() - this.currentPosition.GetY());
@@ -157,10 +172,10 @@ public class Drive {
     }
 
     public void Loop(double dt) {
+        this.SubLoop();
         if (runningTeleop) {
             this.LoopTeleOp(dt);
         }
-        this.SubLoop();
     }
 
     public void Stop() {
