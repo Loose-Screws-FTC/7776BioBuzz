@@ -2,4 +2,5 @@ local.properties
 .DS_Store
 config.properties
 .idea/dictionaries
-TeamCode/build/intermediates
+TeamCode/build
+.gradle
