@@ -9,9 +9,7 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5357e724-09ab-4fc7-bd30-f0a7e616ed43" name="Changes" comment="Changed: compression updates in real time, tilt adjustment is limited">
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Hood.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Hood.java" afterDir="false" />
-    </list>
+    <list default="true" id="5357e724-09ab-4fc7-bd30-f0a7e616ed43" name="Changes" comment="Changed: default tilt" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -262,6 +260,9 @@
     <MESSAGE value="Changed: reversed intake direction" />
     <MESSAGE value="Fixed: null pointer on unset swivel" />
     <MESSAGE value="Changed: compression updates in real time, tilt adjustment is limited" />
-    <option name="LAST_COMMIT_MESSAGE" value="Changed: compression updates in real time, tilt adjustment is limited" />
+    <MESSAGE value="Fixed: tilt adjustment with limits" />
+    <MESSAGE value="Fixed: default compression" />
+    <MESSAGE value="Changed: default tilt" />
+    <option name="LAST_COMMIT_MESSAGE" value="Changed: default tilt" />
   </component>
 </project>
