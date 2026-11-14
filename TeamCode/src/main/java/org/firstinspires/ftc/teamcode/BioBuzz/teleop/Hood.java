@@ -21,7 +21,8 @@ public class Hood {
     }
 
     public void AdjustTilt(double amount) {
-        this.targetTilt += Math.min(Math.max(amount, MIN_TILT), MAX_TILT);
+        this.targetTilt += amount;
+        this.targetTilt = Math.min(Math.max(this.targetTilt, MIN_TILT), MAX_TILT);
     }
 
     public double GetTilt() {

@@ -9,10 +9,8 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5357e724-09ab-4fc7-bd30-f0a7e616ed43" name="Changes" comment="Fixed: null pointer on unset swivel">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="5357e724-09ab-4fc7-bd30-f0a7e616ed43" name="Changes" comment="Changed: compression updates in real time, tilt adjustment is limited">
       <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Hood.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Hood.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Teleop0.java" beforeDir="false" afterPath="$PROJECT_DIR$/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BioBuzz/teleop/Teleop0.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -263,6 +261,7 @@
     <MESSAGE value="Added: logging of nectar and pollen compression" />
     <MESSAGE value="Changed: reversed intake direction" />
     <MESSAGE value="Fixed: null pointer on unset swivel" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixed: null pointer on unset swivel" />
+    <MESSAGE value="Changed: compression updates in real time, tilt adjustment is limited" />
+    <option name="LAST_COMMIT_MESSAGE" value="Changed: compression updates in real time, tilt adjustment is limited" />
   </component>
 </project>
