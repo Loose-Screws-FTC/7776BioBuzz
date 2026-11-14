@@ -8,7 +8,6 @@ import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AngularVelocity;
-import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 public class Drive {
     private static final double TARGET_ANGULAR_VELOCITY = 0.05;
@@ -171,7 +170,7 @@ public class Drive {
 //        Globals.telemetry.addData("fr (mA)", this.br.getCurrent(CurrentUnit.MILLIAMPS));
     }
 
-    public void Loop(double dt) {
+    public void Update(double dt) {
         this.SubLoop();
         if (runningTeleop) {
             this.LoopTeleOp(dt);

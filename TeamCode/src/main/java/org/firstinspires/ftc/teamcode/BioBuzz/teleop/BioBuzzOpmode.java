@@ -92,4 +92,15 @@ public abstract class BioBuzzOpmode extends OpMode {
         odometry.Init(pod0, pod1, imu);
         return odometry;
     }
+
+    public void Update(double dt) {
+        this.drive.Update(dt);
+        this.outtake.Update();
+        this.odometry.Update();
+        this.hood.Update();
+        this.conveyor.Update();
+        this.intake.Update();
+        this.swivel.Update();
+        Globals.telemetry.update();
+    }
 }

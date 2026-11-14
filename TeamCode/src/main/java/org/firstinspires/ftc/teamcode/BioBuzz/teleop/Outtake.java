@@ -40,7 +40,7 @@ public class Outtake {
         this.targetPosition = position * 8192;
     }
 
-    public void Loop() {
+    public void Update() {
         double currentPosition = this.servoEncoder.getCurrentPosition();
         double diff = this.targetPosition - currentPosition;
 

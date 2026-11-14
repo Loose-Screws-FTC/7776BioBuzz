@@ -44,10 +44,6 @@ public class Teleop0 extends BioBuzzOpmode {
 
         Globals.telemetry.addData("Delta Time", dt);
 
-        this.drive.Loop(dt);
-        this.outtake.Loop();
-        this.odometry.Loop();
-
         if (gamepad1.left_trigger > 0.5) {
             this.outtake.SetMotorPower(tempOuttakePower);
         } else {
@@ -99,7 +95,7 @@ public class Teleop0 extends BioBuzzOpmode {
         Globals.telemetry.addData("Odometry Y", this.odometry.GetPosition().GetY());
         Globals.telemetry.addData("Odometry Yaw", this.odometry.GetYaw());
 
-        Globals.telemetry.update();
+        this.Update(dt);
     }
 
     // Called by the FTC framework when the op mode is stopped

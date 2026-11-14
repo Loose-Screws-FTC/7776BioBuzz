@@ -21,7 +21,8 @@ public class Swivel {
         this.targetPosition = position;
     }
 
-    public void Loop() {
+    public void Update() {
+        /*
         double currentPosition = this.GetCurrentPosition();
         double error = this.targetPosition - currentPosition;
 
@@ -31,6 +32,7 @@ public class Swivel {
         power = Math.max(-1.0, Math.min(1.0, power));
 
         this.swivelMotor.setPower(power);
+         */
     }
 
     public void Stop() {

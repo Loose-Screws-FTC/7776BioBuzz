@@ -13,6 +13,8 @@ public class Conveyor {
         this.motor.setPower(power);
     }
 
+    public void Update() {}
+
     public void Stop() {
 
     }

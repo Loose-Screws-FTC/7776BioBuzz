@@ -18,7 +18,6 @@ public class Hood {
     public void SetAngle(double angle) {
         this.targetAngle = angle;
         this.angleServo.setPosition(angle);
-        Globals.telemetry.addData("target hood angle", angle);
     }
 
     public double GetTargetAngle() {
@@ -46,6 +45,10 @@ public class Hood {
                 this.positionServo.setPosition(pollenCompression);
                 break;
         }
+    }
+
+    public void Update() {
+        Globals.telemetry.addData("target hood angle", GetTargetAngle());
     }
 
     public void Stop() {

@@ -21,6 +21,9 @@ public class Intake {
 
     public void TempSetIntakePower(double power) {
         this.intakeMotor.setPower(power);
+    }
+
+    public void Update() {
         Globals.telemetry.addData("intakePosition", this.intakeMotor.getCurrentPosition());
     }
 

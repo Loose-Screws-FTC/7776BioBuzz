@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.IMU;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+
 public class Odometry {
     private DcMotor pod0; // x at yaw 0
     private DcMotor pod1; // y at yaw 0
@@ -37,7 +39,7 @@ public class Odometry {
         this.currentPosition.AddVector(new Vector2(tempX, tempY));
     }
 
-    public void Loop() {
+    public void Update() {
         double curr0 = this.pod0.getCurrentPosition();
         double curr1 = this.pod1.getCurrentPosition();
         double currYaw = this.imu.getRobotYawPitchRollAngles().getYaw();
@@ -46,12 +48,7 @@ public class Odometry {
         double d1 = curr1 - this.lastPod1;
         double dYaw = currYaw - this.lastYaw;
 
-        while (dYaw > 180) {
-            dYaw -= 360;
-        }
-        while (dYaw < -180) {
-            dYaw += 360;
-        }
+        dYaw = AngleUnit.normalizeDegrees(dYaw);
 
         UpdatePosition(d0, d1, dYaw, currYaw);
 
