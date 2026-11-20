@@ -4,3 +4,6 @@ config.properties
 .idea/dictionaries
 TeamCode/build
 .gradle
+.idea/modules
+.idea/modules.xml
+.idea/workspace.xml
