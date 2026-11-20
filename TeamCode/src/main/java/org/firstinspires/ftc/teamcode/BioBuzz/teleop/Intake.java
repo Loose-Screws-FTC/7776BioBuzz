@@ -12,6 +12,8 @@ public class Intake {
         this.intakeMotor = intakeMotor;
         this.intakeServo0 = _intakeServo0;
         this.intakeServo1 = _intakeServo1;
+
+        this.intakeMotor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
     }
 
     public void SetPower(double power) {

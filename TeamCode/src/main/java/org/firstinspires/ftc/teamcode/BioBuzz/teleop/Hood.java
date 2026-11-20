@@ -29,6 +29,10 @@ public class Hood {
         return this.targetTilt;
     }
 
+    public HoodPosition GetPosition() {
+        return this.position;
+    }
+
     public void SetCompressionRaw(double position) {
         this.positionServo.setPosition(position);
     }

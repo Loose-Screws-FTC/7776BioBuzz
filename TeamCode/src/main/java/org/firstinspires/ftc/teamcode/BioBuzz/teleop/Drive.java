@@ -10,8 +10,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AngularVelocity;
 
 public class Drive {
-    private static final double TARGET_ANGULAR_VELOCITY = 0.05;
-    private static final double BRAKE_TURN_POWER = 1;
+    private static final double TARGET_ANGULAR_VELOCITY = 0.2;
+    private static final double BRAKE_TURN_POWER = 0.1;
     private DcMotorEx fl;
     private DcMotorEx fr;
     private DcMotorEx bl;
@@ -19,8 +19,8 @@ public class Drive {
     private Gamepad gamepad1;
     private IMU imu;
     private boolean runningTeleop = false;
-    private double maxDrivePower = 1.0;
     private boolean slowMode = false;
+    private double reduceTwitch = 0.0;
 
     private boolean drivingToPosition = false;
     private Vector2 targetPosition = new Vector2(0, 0);
@@ -28,7 +28,7 @@ public class Drive {
 
     private Vector2 currentPosition = new Vector2(0, 0);
     private double currentRotation = 0;
-    private AngularVelocity angularVelocity;
+    private AngularVelocity angularVelocity = new AngularVelocity();
 
     public void Init(DcMotorEx _fl, DcMotorEx _fr, DcMotorEx _bl, DcMotorEx _br, Gamepad _gamepad1, IMU _imu, boolean _runningTeleop) {
         this.fl = _fl;
@@ -58,14 +58,14 @@ public class Drive {
     }
 
     private double ComputeTurnPower(double angleDeviation) {
-        return angleDeviation * 0.5;
+        return angleDeviation * 0.35;
     }
 
     public void DriveFieldSpace(double fieldX, double fieldY, double rotation) {
-        double tempX = fieldX * Math.cos(currentRotation) - fieldY * Math.sin(currentRotation);
-        double tempY = fieldX * Math.sin(currentRotation) + fieldY * Math.cos(currentRotation);
+        double tempX = fieldX * Math.cos(-currentRotation) - fieldY * Math.sin(-currentRotation);
+        double tempY = fieldX * Math.sin(-currentRotation) + fieldY * Math.cos(-currentRotation);
 
-        double turnPower;
+        double turnPower = 0;
         if (rotation != 0) {
             turnPower = rotation;
             targetRotation = Double.NaN;
@@ -73,12 +73,13 @@ public class Drive {
             double angleDeviation = AngleUnit.normalizeRadians(currentRotation - targetRotation);
             turnPower = ComputeTurnPower(angleDeviation);
         } else {
-            if (angularVelocity.zRotationRate > 0) {
-                turnPower = -BRAKE_TURN_POWER;
-            } else {
+            if (angularVelocity.xRotationRate > 0) {
                 turnPower = BRAKE_TURN_POWER;
+            } else {
+                turnPower = -BRAKE_TURN_POWER;
             }
         }
+        turnPower *= this.reduceTwitch;
 
         double flPower = tempY + tempX + turnPower;
         double frPower = tempY - tempX - turnPower;
@@ -112,10 +113,6 @@ public class Drive {
         this.slowMode = enabled;
     }
 
-    public void SetMaxDrivePower(double maxPower) {
-        this.maxDrivePower = Clamp(maxPower, 0.0, 1.0);
-    }
-
     public void GoToPosition(Vector2 position, double rotation) {
         this.targetPosition = position;
         this.targetRotation = rotation;
@@ -144,14 +141,16 @@ public class Drive {
 
     private void LoopTeleOp(double dt) {
         Vector2 driveVector = new Vector2(gamepad1.left_stick_x, -gamepad1.left_stick_y);
-        double rotation = gamepad1.right_stick_x;
+        driveVector.MultiplyScalar(this.reduceTwitch);
+        double rotation = gamepad1.right_stick_x * this.reduceTwitch;
         this.DriveFieldSpace(driveVector.GetX(), driveVector.GetY(), rotation);
         if (Double.isNaN(targetRotation)) {
-            double angularSpeed = Math.abs(angularVelocity.zRotationRate);
+            double angularSpeed = Math.abs(angularVelocity.xRotationRate);
             if (angularSpeed < TARGET_ANGULAR_VELOCITY) {
                 targetRotation = currentRotation;
             }
         }
+        this.reduceTwitch = Math.min(1, this.reduceTwitch + dt * 5);
     }
 
     private void SubLoop() {

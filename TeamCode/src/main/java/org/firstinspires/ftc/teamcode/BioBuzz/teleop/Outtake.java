@@ -2,21 +2,25 @@ package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class Outtake {
-    private DcMotor motor;
+    private DcMotorEx motor;
     private CRServo servo;
     private DcMotor servoEncoder;
     private Telemetry telemetry;
     private double targetPosition = 0;
+    private Hood hood;
+    private double lastServoPosition = 0;
 
-    public void Init(DcMotor _motor, CRServo _servo, DcMotor _servoEncoder, Telemetry telemetry) {
+    public void Init(DcMotorEx _motor, CRServo _servo, DcMotor _servoEncoder, Telemetry telemetry, Hood _hood) {
         this.motor = _motor;
         this.servo = _servo;
         this.servoEncoder = _servoEncoder;
         this.telemetry = telemetry;
+        this.hood = _hood;
 
         this.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
@@ -24,8 +28,12 @@ public class Outtake {
         servoEncoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
-    public void SetMotorPower(double power) {
-        this.motor.setPower(power);
+    public void SetMotorSpeed(double speed) {
+        if (hood.GetPosition() == HoodPosition.NECTAR) {
+            speed *= 1.3;
+        }
+        this.motor.setPower(1);
+        this.motor.setVelocity(speed * 6000);
     }
 
     public void SetServoPower(double power) {
@@ -43,8 +51,10 @@ public class Outtake {
     public void Update() {
         double currentPosition = this.servoEncoder.getCurrentPosition();
         double diff = this.targetPosition - currentPosition;
+        double velocity = currentPosition - lastServoPosition;
+//        currentPosition += velocity * 40;
 
-        this.servo.setPower(diff / 8192);
+        this.servo.setPower(diff / 8192 * 1.5);
         this.telemetry.addData("encode pos", currentPosition);
     }
 

@@ -1,6 +1,13 @@
 package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
 
+import android.app.Activity;
+import android.view.View;
+
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.Callable;
 
 // We need:
 // Driving
@@ -22,14 +29,18 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 @TeleOp(name = "Basic TeleOp", group = "Opmode")
 public class Teleop0 extends BioBuzzOpmode {
     private boolean aLastPressed = false;
+    private boolean yLastPressed = false;
+    private Ball[] balls = new Ball[4];
+    private boolean wantsToIntake = false;
+    private Map<String, Boolean> debounces;
 
-    double tempOuttakePower = 1;
+    double tempOuttakeSpeed = 0.25;
 
     // Called by the FTC framework when the op mode is initialized
     public void init() {
         this.LastLoopTime = System.currentTimeMillis();
 
-        this.Setup();
+        this.Setup(true);
     }
 
     // Called by the FTC framework when the op mode is started
@@ -45,17 +56,25 @@ public class Teleop0 extends BioBuzzOpmode {
         Globals.telemetry.addData("Delta Time", dt);
 
         if (gamepad1.left_trigger > 0.5) {
-            this.outtake.SetMotorPower(tempOuttakePower);
+            this.outtake.SetMotorSpeed(tempOuttakeSpeed);
         } else {
-            this.outtake.SetMotorPower(0);
+            this.outtake.SetMotorSpeed(0);
         }
         if (gamepad1.a && !this.aLastPressed) {
             this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() - 0.5);
         }
+        this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() + gamepad2.right_trigger * dt);
+        this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() - gamepad2.left_trigger * dt);
+        if (gamepad1.y && !this.yLastPressed) {
+            this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() + 0.5);
+        }
         this.aLastPressed = gamepad1.a;
+        this.yLastPressed = gamepad1.y;
 
         if (gamepad1.right_bumper) {
             this.conveyor.SetPower(1);
+        } else if (gamepad1.b) {
+            this.conveyor.SetPower(-1);
         } else {
             this.conveyor.SetPower(0);
         }
@@ -68,9 +87,9 @@ public class Teleop0 extends BioBuzzOpmode {
             this.intake.SetPower(0);
         }
 
-        if (gamepad1.dpad_up) {
+        if (gamepad1.dpad_up || gamepad2.a) {
             this.hood.SetPosition(HoodPosition.NECTAR);
-        } else if (gamepad1.dpad_down) {
+        } else if (gamepad1.dpad_down || gamepad2.b) {
             this.hood.SetPosition(HoodPosition.POLLEN);
         }
         if (gamepad1.dpad_left) {
@@ -83,11 +102,11 @@ public class Teleop0 extends BioBuzzOpmode {
         this.hood.AdjustNectarCompression(this.gamepad2.right_stick_y * dt);
 
         if (this.gamepad2.dpad_up) {
-            tempOuttakePower += dt * 0.2;
+            tempOuttakeSpeed += dt * 0.2;
         } else if (this.gamepad2.dpad_down) {
-            tempOuttakePower -= dt * 0.2;
+            tempOuttakeSpeed -= dt * 0.2;
         }
-        Globals.telemetry.addData("tempOuttakePower", tempOuttakePower);
+        Globals.telemetry.addData("tempOuttakeSpeed", tempOuttakeSpeed);
 
         this.intake.TempSetIntakePower(-gamepad1.right_stick_y);
 
@@ -96,6 +115,59 @@ public class Teleop0 extends BioBuzzOpmode {
         Globals.telemetry.addData("Odometry Yaw", this.odometry.GetYaw());
 
         this.Update(dt);
+    }
+
+    private void WaitOnNewThread(int waitTimeMillis, Runnable callback) {
+        Thread thread = new Thread(() -> {
+            try {
+                Thread.sleep(waitTimeMillis);
+                callback.run();
+            } catch (Exception e) {
+                System.out.println("Error in WaitOnNewThread: " + e.getMessage());
+            }
+        });
+        thread.start();
+    }
+
+    private void CycleBallsForwards() {
+        if (this.debounces.getOrDefault("CycleBallsForwards", false)) return;
+
+        this.debounces.put("CycleBallsForwards", true);
+
+        this.conveyor.SetPower(1);
+        this.intake.SetPower(1);
+
+        this.WaitOnNewThread(200, () -> {
+            this.intake.SetPower(0);
+        });
+
+        this.WaitOnNewThread(1000, () -> {
+            this.conveyor.SetPower(-1);
+
+            // Move the balls forwards in the array
+            Ball lastBall = this.balls[3];
+            for (int i = 3; i > 0; i--) {
+                this.balls[i].MoveForwards();
+                this.balls[i] = this.balls[i - 1];
+            }
+            this.balls[0] = lastBall;
+            lastBall.SetPosition(BallPosition.NONE);
+            lastBall.SetType(BallType.NONE);
+
+            this.WaitOnNewThread(100, () -> {
+                this.conveyor.SetPower(0);
+
+                this.debounces.put("CycleBallsForwards", false);
+            });
+        });
+    }
+
+    private void UpdateIntake() {
+        if (this.balls[0].GetPosition() != BallPosition.NONE) return;
+
+        if (this.wantsToIntake) {
+            this.intake.SetPower(1);
+        }
     }
 
     // Called by the FTC framework when the op mode is stopped
