@@ -1,37 +1,58 @@
 package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
 
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.ColorSensor;
 
 public abstract class BioBuzzOpmode extends OpMode {
-    protected Drive drive;
-    protected Intake intake;
-    protected Hood hood;
-    protected Conveyor conveyor;
-    protected Outtake outtake;
-    protected Odometry odometry;
+    public Drive drive;
+    public Intake intake;
+    public Hood hood;
+    public Conveyor conveyor;
+    public Outtake outtake;
+    public Odometry odometry;
+    public Swivel swivel;
+    public Limelight limelight;
+    public ColorSensors colorSensors;
     protected double LastLoopTime = 0.0;
-    private Swivel swivel;
 
-    protected void Setup() {
-        this.drive = this.SetupDrive();
+    protected void Setup(boolean teleop) {
+        this.drive = this.SetupDrive(teleop);
 //        this.swivel = this.SetupSwivel();
         this.hood = this.SetupHood();
         this.intake = this.SetupIntake();
-        this.outtake = this.SetupOuttake();
+        this.outtake = this.SetupOuttake(this.hood);
         this.conveyor = this.SetupConveyor();
         this.odometry = this.SetupOdometry();
-
+        this.limelight = this.SetupLimelight();
+        this.colorSensors = this.SetupColorSensors();
         Globals.telemetry = telemetry;
         Globals.telemetry.addData("Status", "Initialized");
         Globals.telemetry.update();
     }
 
-    protected Drive SetupDrive() {
+    protected ColorSensors SetupColorSensors() {
+        ColorSensor sensor0 = hardwareMap.tryGet(ColorSensor.class, "intakecolor");
+        ColorSensor sensor1 = hardwareMap.tryGet(ColorSensor.class, "startcolor");
+        ColorSensor sensor2 = hardwareMap.tryGet(ColorSensor.class, "endcolor");
+        ColorSensors colorSensors = new ColorSensors();
+        colorSensors.Init(sensor0, sensor1, sensor2);
+        return colorSensors;
+    }
+
+    protected Limelight SetupLimelight() {
+        Limelight3A camera = hardwareMap.tryGet(Limelight3A.class, "limelight");
+        Limelight limelight = new Limelight();
+        limelight.Setup(camera);
+        return limelight;
+    }
+
+    protected Drive SetupDrive(boolean teleop) {
         DcMotorEx fl = (DcMotorEx) hardwareMap.get(DcMotor.class, "fl");
         DcMotorEx fr = (DcMotorEx) hardwareMap.get(DcMotor.class, "fr");
         DcMotorEx bl = (DcMotorEx) hardwareMap.get(DcMotor.class, "bl");
@@ -40,45 +61,45 @@ public abstract class BioBuzzOpmode extends OpMode {
         imu.resetYaw();
 
         Drive drive = new Drive();
-        drive.Init(fl, fr, bl, br, gamepad1, imu, true);
+        drive.Init(fl, fr, bl, br, gamepad1, imu, teleop);
         return drive;
     }
 
     protected Swivel SetupSwivel() {
-        DcMotor swivelMotor = hardwareMap.get(DcMotor.class, "swivel");
+        DcMotor swivelMotor = hardwareMap.get(DcMotor.class, "turret");
         Swivel swivel = new Swivel();
         swivel.Init(swivelMotor);
         return swivel;
     }
 
     protected Hood SetupHood() {
-        Servo hoodPositionServo = hardwareMap.get(Servo.class, "hood");
-        Servo hoodAngleServo = hardwareMap.get(Servo.class, "hoodAngle");
+        Servo compressionServo = hardwareMap.get(Servo.class, "cam");
+        Servo hoodAngleServo = hardwareMap.get(Servo.class, "tilt");
         Hood hood = new Hood();
-        hood.Init(hoodAngleServo, hoodPositionServo);
+        hood.Init(hoodAngleServo, compressionServo);
         return hood;
     }
 
     protected Intake SetupIntake() {
-        DcMotorEx intakeMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "im");
-        CRServo intakeServo0 = hardwareMap.get(CRServo.class, "intake0");
-        CRServo intakeServo1 = hardwareMap.get(CRServo.class, "intake1");
+        DcMotorEx intakeMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "reacher");
+        CRServo intakeServo0 = hardwareMap.get(CRServo.class, "intakel");
+        CRServo intakeServo1 = hardwareMap.get(CRServo.class, "intaker");
         Intake intake = new Intake();
         intake.Init(intakeMotor, intakeServo0, intakeServo1);
         return intake;
     }
 
-    protected Outtake SetupOuttake() {
-        DcMotor outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
-        CRServo outtakeServo = hardwareMap.get(CRServo.class, "outtakeServo");
-        DcMotor outtakeServoEncoder = hardwareMap.get(DcMotor.class, "fr");
+    protected Outtake SetupOuttake(Hood hood) {
+        DcMotorEx outtakeMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "shooter");
+        CRServo lifterServo = hardwareMap.get(CRServo.class, "lifter");
+        DcMotor lifterServoEncoder = hardwareMap.get(DcMotor.class, "fr");
         Outtake outtake = new Outtake();
-        outtake.Init(outtakeMotor, outtakeServo, outtakeServoEncoder, telemetry);
+        outtake.Init(outtakeMotor, lifterServo, lifterServoEncoder, hood);
         return outtake;
     }
 
     protected Conveyor SetupConveyor() {
-        DcMotor conveyorMotor = hardwareMap.get(DcMotor.class, "conveyorMotor");
+        DcMotor conveyorMotor = hardwareMap.get(DcMotor.class, "conveyor");
         Conveyor conveyor = new Conveyor();
         conveyor.Init(conveyorMotor);
         return conveyor;
@@ -100,6 +121,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.hood.Update();
         this.conveyor.Update();
         this.intake.Update();
+        this.colorSensors.Update();
 //        this.swivel.Update();
         Globals.telemetry.update();
     }
