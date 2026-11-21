@@ -9,13 +9,15 @@ import java.util.List;
 public class Limelight {
     private Limelight3A camera;
 
-    public void Setup(Limelight3A _camera) {
-        this.camera = _camera;
+    public void Setup(Limelight3A camera) {
+        this.camera = camera;
+        if (this.camera == null) return;
         this.camera.pipelineSwitch(1);
         this.camera.start();
     }
 
     public LLResultTypes.FiducialResult GetAprilTagResult(int tagId) {
+        if (this.camera == null) return null;
         LLResult result = this.camera.getLatestResult();
         for (LLResultTypes.FiducialResult tag : result.getFiducialResults()) {
             if (tag.getFiducialId() == tagId) {
@@ -26,6 +28,7 @@ public class Limelight {
     }
 
     public Vector2 GetAprilTagPixelPosition(int tagId) {
+        if (this.camera == null) return null;
         LLResultTypes.FiducialResult tag = this.GetAprilTagResult(tagId);
         if (tag != null)
             return new Vector2(tag.getTargetXPixels(), tag.getTargetYPixels());

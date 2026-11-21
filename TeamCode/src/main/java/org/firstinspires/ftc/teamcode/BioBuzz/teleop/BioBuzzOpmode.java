@@ -37,16 +37,16 @@ public abstract class BioBuzzOpmode extends OpMode {
     }
 
     protected ColorSensors SetupColorSensors() {
-        ColorSensor sensor0 = hardwareMap.get(ColorSensor.class, "color0");
-        ColorSensor sensor1 = hardwareMap.get(ColorSensor.class, "color1");
-        ColorSensor sensor2 = hardwareMap.get(ColorSensor.class, "color2");
+        ColorSensor sensor0 = hardwareMap.tryGet(ColorSensor.class, "intakecolor");
+        ColorSensor sensor1 = hardwareMap.tryGet(ColorSensor.class, "startcolor");
+        ColorSensor sensor2 = hardwareMap.tryGet(ColorSensor.class, "endcolor");
         ColorSensors colorSensors = new ColorSensors();
         colorSensors.Init(sensor0, sensor1, sensor2);
         return colorSensors;
     }
 
     protected Limelight SetupLimelight() {
-        Limelight3A camera = hardwareMap.get(Limelight3A.class, "limelight");
+        Limelight3A camera = hardwareMap.tryGet(Limelight3A.class, "limelight");
         Limelight limelight = new Limelight();
         limelight.Setup(camera);
         return limelight;
@@ -66,40 +66,40 @@ public abstract class BioBuzzOpmode extends OpMode {
     }
 
     protected Swivel SetupSwivel() {
-        DcMotor swivelMotor = hardwareMap.get(DcMotor.class, "swivel");
+        DcMotor swivelMotor = hardwareMap.get(DcMotor.class, "turret");
         Swivel swivel = new Swivel();
         swivel.Init(swivelMotor);
         return swivel;
     }
 
     protected Hood SetupHood() {
-        Servo hoodPositionServo = hardwareMap.get(Servo.class, "hood");
-        Servo hoodAngleServo = hardwareMap.get(Servo.class, "hoodAngle");
+        Servo compressionServo = hardwareMap.get(Servo.class, "cam");
+        Servo hoodAngleServo = hardwareMap.get(Servo.class, "tilt");
         Hood hood = new Hood();
-        hood.Init(hoodAngleServo, hoodPositionServo);
+        hood.Init(hoodAngleServo, compressionServo);
         return hood;
     }
 
     protected Intake SetupIntake() {
-        DcMotorEx intakeMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "im");
-        CRServo intakeServo0 = hardwareMap.get(CRServo.class, "intake0");
-        CRServo intakeServo1 = hardwareMap.get(CRServo.class, "intake1");
+        DcMotorEx intakeMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "reacher");
+        CRServo intakeServo0 = hardwareMap.get(CRServo.class, "intakel");
+        CRServo intakeServo1 = hardwareMap.get(CRServo.class, "intaker");
         Intake intake = new Intake();
         intake.Init(intakeMotor, intakeServo0, intakeServo1);
         return intake;
     }
 
     protected Outtake SetupOuttake(Hood hood) {
-        DcMotorEx outtakeMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "outtakeMotor");
-        CRServo outtakeServo = hardwareMap.get(CRServo.class, "outtakeServo");
-        DcMotor outtakeServoEncoder = hardwareMap.get(DcMotor.class, "fr");
+        DcMotorEx outtakeMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "shooter");
+        CRServo lifterServo = hardwareMap.get(CRServo.class, "lifter");
+        DcMotor lifterServoEncoder = hardwareMap.get(DcMotor.class, "fr");
         Outtake outtake = new Outtake();
-        outtake.Init(outtakeMotor, outtakeServo, outtakeServoEncoder, telemetry, hood);
+        outtake.Init(outtakeMotor, lifterServo, lifterServoEncoder, hood);
         return outtake;
     }
 
     protected Conveyor SetupConveyor() {
-        DcMotor conveyorMotor = hardwareMap.get(DcMotor.class, "conveyorMotor");
+        DcMotor conveyorMotor = hardwareMap.get(DcMotor.class, "conveyor");
         Conveyor conveyor = new Conveyor();
         conveyor.Init(conveyorMotor);
         return conveyor;

@@ -17,9 +17,9 @@ public class ColorSensors {
     }
 
     public void Update() {
-        Globals.telemetry.addData("ColorSensor0", this.sensor0.red() + " " + this.sensor0.green() + " " + this.sensor0.blue());
-        Globals.telemetry.addData("ColorSensor1", this.sensor1.red() + " " + this.sensor1.green() + " " + this.sensor1.blue());
-        Globals.telemetry.addData("ColorSensor2", this.sensor2.red() + " " + this.sensor2.green() + " " + this.sensor2.blue());
+//        Globals.telemetry.addData("ColorSensor0", this.sensor0.red() + " " + this.sensor0.green() + " " + this.sensor0.blue());
+//        Globals.telemetry.addData("ColorSensor1", this.sensor1.red() + " " + this.sensor1.green() + " " + this.sensor1.blue());
+//        Globals.telemetry.addData("ColorSensor2", this.sensor2.red() + " " + this.sensor2.green() + " " + this.sensor2.blue());
     }
 
     public boolean IsBallOnSensor(int sensorIndex) {

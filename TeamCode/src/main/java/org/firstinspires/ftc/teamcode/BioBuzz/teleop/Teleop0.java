@@ -106,9 +106,8 @@ public class Teleop0 extends BioBuzzOpmode {
         } else if (this.gamepad2.dpad_down) {
             tempOuttakeSpeed -= dt * 0.2;
         }
-        Globals.telemetry.addData("tempOuttakeSpeed", tempOuttakeSpeed);
 
-        this.intake.TempSetIntakePower(-gamepad1.right_stick_y);
+        this.intake.AdjustTargetPosition(gamepad1.right_stick_y * dt * -2000);
 
         Globals.telemetry.addData("Odometry X", this.odometry.GetPosition().GetX());
         Globals.telemetry.addData("Odometry Y", this.odometry.GetPosition().GetY());

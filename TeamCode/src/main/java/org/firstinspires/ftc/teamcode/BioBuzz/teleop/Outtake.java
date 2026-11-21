@@ -10,17 +10,15 @@ public class Outtake {
     private DcMotorEx motor;
     private CRServo servo;
     private DcMotor servoEncoder;
-    private Telemetry telemetry;
     private double targetPosition = 0;
     private Hood hood;
     private double lastServoPosition = 0;
 
-    public void Init(DcMotorEx _motor, CRServo _servo, DcMotor _servoEncoder, Telemetry telemetry, Hood _hood) {
-        this.motor = _motor;
-        this.servo = _servo;
-        this.servoEncoder = _servoEncoder;
-        this.telemetry = telemetry;
-        this.hood = _hood;
+    public void Init(DcMotorEx motor, CRServo servo, DcMotor servoEncoder, Hood hood) {
+        this.motor = motor;
+        this.servo = servo;
+        this.servoEncoder = servoEncoder;
+        this.hood = hood;
 
         this.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
@@ -55,7 +53,7 @@ public class Outtake {
 //        currentPosition += velocity * 40;
 
         this.servo.setPower(diff / 8192 * 1.5);
-        this.telemetry.addData("encode pos", currentPosition);
+        Globals.telemetry.addData("encode pos", currentPosition);
     }
 
     public void Stop() {

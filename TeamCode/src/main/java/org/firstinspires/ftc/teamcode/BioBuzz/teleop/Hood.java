@@ -7,7 +7,7 @@ public class Hood {
     private static final double MAX_TILT = 0.75;
 
     private Servo tiltServo;
-    private Servo positionServo;
+    private Servo compressionServo;
     private double targetTilt = MIN_TILT;
 
     private double pollenCompression = 0.35;
@@ -15,9 +15,9 @@ public class Hood {
     private HoodPosition position = HoodPosition.POLLEN;
 
 
-    public void Init(Servo tiltServo, Servo positionServo) {
+    public void Init(Servo tiltServo, Servo compressionServo) {
         this.tiltServo = tiltServo;
-        this.positionServo = positionServo;
+        this.compressionServo = compressionServo;
     }
 
     public void AdjustTilt(double amount) {
@@ -34,7 +34,7 @@ public class Hood {
     }
 
     public void SetCompressionRaw(double position) {
-        this.positionServo.setPosition(position);
+        this.compressionServo.setPosition(position);
     }
 
     public void AdjustPollenCompression(double amount) {
@@ -52,10 +52,10 @@ public class Hood {
     public void Update() {
         switch (position) {
             case NECTAR:
-                this.positionServo.setPosition(nectarCompression);
+                this.compressionServo.setPosition(nectarCompression);
                 break;
             case POLLEN:
-                this.positionServo.setPosition(pollenCompression);
+                this.compressionServo.setPosition(pollenCompression);
                 break;
         }
 
