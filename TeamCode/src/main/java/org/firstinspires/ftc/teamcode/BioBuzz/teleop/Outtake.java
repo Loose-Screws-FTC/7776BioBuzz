@@ -4,15 +4,17 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
-
 public class Outtake {
     private DcMotorEx motor;
     private CRServo servo;
     private DcMotor servoEncoder;
-    private double targetPosition = 0;
+    PIDFController servoController;
     private Hood hood;
-    private double lastServoPosition = 0;
+
+    // in half turns
+    private int lifterCycles = 0;
+    // in (-1, 1), as a fraction of a rotation
+    private double lifterOffset = 0;
 
     public void Init(DcMotorEx motor, CRServo servo, DcMotor servoEncoder, Hood hood) {
         this.motor = motor;
@@ -24,6 +26,12 @@ public class Outtake {
 
         servoEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         servoEncoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        servoController = new PIDFController(
+                1.5 / 8192, 0, 0, 0,
+                () -> this.servoEncoder.getCurrentPosition(),
+                (double power) -> this.servo.setPower(power)
+        );
     }
 
     public void SetMotorSpeed(double speed) {
@@ -34,26 +42,18 @@ public class Outtake {
         this.motor.setVelocity(speed * 6000);
     }
 
-    public void SetServoPower(double power) {
-        this.servo.setPower(power);
+    public void AddLifterCycles(int cycles) {
+        this.lifterCycles += cycles;
+        this.lifterOffset = 0;
     }
 
-    public double GetServoTargetPosition() {
-        return this.targetPosition / 8192;
+    public void AddLifterOffset(double offset) {
+        this.lifterOffset += offset;
     }
 
-    public void RunServoToPosition(double position) {
-        this.targetPosition = position * 8192;
-    }
-
-    public void Update() {
-        double currentPosition = this.servoEncoder.getCurrentPosition();
-        double diff = this.targetPosition - currentPosition;
-        double velocity = currentPosition - lastServoPosition;
-//        currentPosition += velocity * 40;
-
-        this.servo.setPower(diff / 8192 * 1.5);
-        Globals.telemetry.addData("encode pos", currentPosition);
+    public void Update(double dt) {
+        this.servoController.SetTarget(this.lifterCycles * 4096 + this.lifterOffset * 8192);
+        this.servoController.Update(dt);
     }
 
     public void Stop() {

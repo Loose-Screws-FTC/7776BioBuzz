@@ -1,14 +1,16 @@
 package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
 
+import android.graphics.Color;
+
 import com.qualcomm.robotcore.hardware.ColorSensor;
 
 public class ColorSensors {
+    private static final int BALL_ALPHA_CUTOFF = 100;
+    private static final double NECTAR_BLUE_MULTIPLIER = 1.5;
+    private static final double NECTAR_RED_MULTIPLIER = 1.5;
     ColorSensor sensor0;
     ColorSensor sensor1;
     ColorSensor sensor2;
-    BallType sensor0BallType;
-    BallType sensor1BallType;
-    BallType sensor2BallType;
 
     public void Init(ColorSensor _sensor0, ColorSensor _sensor1, ColorSensor _sensor2) {
         this.sensor0 = _sensor0;
@@ -16,33 +18,35 @@ public class ColorSensors {
         this.sensor2 = _sensor2;
     }
 
-    public void Update() {
-//        Globals.telemetry.addData("ColorSensor0", this.sensor0.red() + " " + this.sensor0.green() + " " + this.sensor0.blue());
-//        Globals.telemetry.addData("ColorSensor1", this.sensor1.red() + " " + this.sensor1.green() + " " + this.sensor1.blue());
-//        Globals.telemetry.addData("ColorSensor2", this.sensor2.red() + " " + this.sensor2.green() + " " + this.sensor2.blue());
+    public void Update() {}
+
+    public ColorSensor GetSensor(SensorPosition position) {
+        switch (position) {
+            case INTAKE:
+                return this.sensor0;
+            case CONVEYOR_START:
+                return this.sensor1;
+            case CONVEYOR_END:
+                return this.sensor2;
+        }
+        return null;
     }
 
-    public boolean IsBallOnSensor(int sensorIndex) {
-        ColorSensor sensor;
-        switch (sensorIndex) {
-            case 0:
-                sensor = this.sensor0;
-                break;
-            case 1:
-                sensor = this.sensor1;
-                break;
-            case 2:
-                sensor = this.sensor2;
-                break;
-            default:
-                return false;
+    public BallType GetBallAt(SensorPosition position) {
+        ColorSensor sensor = GetSensor(position);
+        if (sensor == null) return BallType.NONE;
+        int color = sensor.argb();
+
+        if (Color.alpha(color) < BALL_ALPHA_CUTOFF) {
+            return BallType.NONE;
         }
 
-        int red = sensor.red();
-        int green = sensor.green();
-        int blue = sensor.blue();
-
-        // Simple threshold to detect a ball based on color intensity
-        return (red + green + blue) > 100; // Adjust the threshold as needed
+        if (Color.blue(color) > NECTAR_BLUE_MULTIPLIER * Color.green(color)) {
+            return BallType.BLUE_NECTAR;
+        } else if (Color.red(color) > NECTAR_RED_MULTIPLIER * Color.green(color)) {
+            return BallType.RED_NECTAR;
+        } else {
+            return BallType.POLLEN;
+        }
     }
 }

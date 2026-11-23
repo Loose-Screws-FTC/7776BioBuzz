@@ -61,12 +61,12 @@ public class Teleop0 extends BioBuzzOpmode {
             this.outtake.SetMotorSpeed(0);
         }
         if (gamepad1.a && !this.aLastPressed) {
-            this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() - 0.5);
+            this.outtake.AddLifterCycles(-1);
         }
-        this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() + gamepad2.right_trigger * dt);
-        this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() - gamepad2.left_trigger * dt);
+        this.outtake.AddLifterOffset(gamepad2.right_trigger * dt);
+        this.outtake.AddLifterOffset(-gamepad2.left_trigger * dt);
         if (gamepad1.y && !this.yLastPressed) {
-            this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() + 0.5);
+            this.outtake.AddLifterCycles(1);
         }
         this.aLastPressed = gamepad1.a;
         this.yLastPressed = gamepad1.y;
