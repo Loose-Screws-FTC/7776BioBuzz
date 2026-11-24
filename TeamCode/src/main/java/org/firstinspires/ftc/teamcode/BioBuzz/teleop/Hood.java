@@ -25,6 +25,11 @@ public class Hood {
         this.targetTilt = Math.min(Math.max(this.targetTilt, MIN_TILT), MAX_TILT);
     }
 
+    // currently a stub, could be a heuristic
+    public boolean IsActuating() {
+        return false;
+    }
+
     public double GetTilt() {
         return this.targetTilt;
     }

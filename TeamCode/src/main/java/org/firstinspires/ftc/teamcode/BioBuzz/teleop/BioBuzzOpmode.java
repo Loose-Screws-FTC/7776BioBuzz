@@ -8,6 +8,9 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ColorSensor;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
+
+import java.util.HashMap;
 
 public abstract class BioBuzzOpmode extends OpMode {
     public Drive drive;
@@ -19,21 +22,33 @@ public abstract class BioBuzzOpmode extends OpMode {
     public Swivel swivel;
     public Limelight limelight;
     public ColorSensors colorSensors;
+    public IntakeRamp ramp;
+
+    public TargetingHandler targeting;
+
     protected double LastLoopTime = 0.0;
 
     protected void Setup(boolean teleop) {
+        Globals.telemetry = telemetry;
+        Globals.telemetry.addData("Status", "Initialized");
+        Globals.telemetry.update();
+        Globals.voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
         this.drive = this.SetupDrive(teleop);
-//        this.swivel = this.SetupSwivel();
+        this.swivel = this.SetupSwivel();
         this.hood = this.SetupHood();
         this.intake = this.SetupIntake();
-        this.outtake = this.SetupOuttake(this.hood);
+        this.outtake = this.SetupOuttake();
         this.conveyor = this.SetupConveyor();
         this.odometry = this.SetupOdometry();
         this.limelight = this.SetupLimelight();
         this.colorSensors = this.SetupColorSensors();
-        Globals.telemetry = telemetry;
-        Globals.telemetry.addData("Status", "Initialized");
-        Globals.telemetry.update();
+        this.ramp = this.SetupIntakeRamp();
+        this.targeting = new TargetingHandler(limelight, outtake, hood, swivel);
+    }
+
+    protected IntakeRamp SetupIntakeRamp() {
+        Servo rampServo = hardwareMap.tryGet(Servo.class, "ramp");
+        return new IntakeRamp(rampServo);
     }
 
     protected ColorSensors SetupColorSensors() {
@@ -41,7 +56,9 @@ public abstract class BioBuzzOpmode extends OpMode {
         ColorSensor sensor1 = hardwareMap.tryGet(ColorSensor.class, "startcolor");
         ColorSensor sensor2 = hardwareMap.tryGet(ColorSensor.class, "endcolor");
         ColorSensors colorSensors = new ColorSensors();
-        colorSensors.Init(sensor0, sensor1, sensor2);
+        colorSensors.RegisterSensor(SensorPosition.INTAKE, sensor0);
+        colorSensors.RegisterSensor(SensorPosition.CONVEYOR_START, sensor1);
+        colorSensors.RegisterSensor(SensorPosition.CONVEYOR_END, sensor2);
         return colorSensors;
     }
 
@@ -66,7 +83,7 @@ public abstract class BioBuzzOpmode extends OpMode {
     }
 
     protected Swivel SetupSwivel() {
-        DcMotor swivelMotor = hardwareMap.get(DcMotor.class, "turret");
+        DcMotorEx swivelMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "turret");
         Swivel swivel = new Swivel();
         swivel.Init(swivelMotor);
         return swivel;
@@ -89,12 +106,12 @@ public abstract class BioBuzzOpmode extends OpMode {
         return intake;
     }
 
-    protected Outtake SetupOuttake(Hood hood) {
+    protected Outtake SetupOuttake() {
         DcMotorEx outtakeMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "shooter");
         CRServo lifterServo = hardwareMap.get(CRServo.class, "lifter");
         DcMotor lifterServoEncoder = hardwareMap.get(DcMotor.class, "fr");
         Outtake outtake = new Outtake();
-        outtake.Init(outtakeMotor, lifterServo, lifterServoEncoder, hood);
+        outtake.Init(outtakeMotor, lifterServo, lifterServoEncoder);
         return outtake;
     }
 
@@ -115,14 +132,16 @@ public abstract class BioBuzzOpmode extends OpMode {
     }
 
     public void Update(double dt) {
+        this.targeting.Update();
         this.drive.Update(dt);
-        this.outtake.Update();
+        this.outtake.Update(dt);
         this.odometry.Update();
         this.hood.Update();
         this.conveyor.Update();
         this.intake.Update();
         this.colorSensors.Update();
-//        this.swivel.Update();
+        this.ramp.Update();
+        this.swivel.Update();
         Globals.telemetry.update();
     }
 }

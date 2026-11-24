@@ -34,11 +34,12 @@ public class Teleop0 extends BioBuzzOpmode {
     private boolean wantsToIntake = false;
     private Map<String, Boolean> debounces;
 
-    double tempOuttakeSpeed = 0.25;
-
     // Called by the FTC framework when the op mode is initialized
     public void init() {
         this.LastLoopTime = System.currentTimeMillis();
+
+        Globals.gamepad1 = gamepad1;
+        Globals.gamepad2 = gamepad2;
 
         this.Setup(true);
     }
@@ -55,18 +56,14 @@ public class Teleop0 extends BioBuzzOpmode {
 
         Globals.telemetry.addData("Delta Time", dt);
 
-        if (gamepad1.left_trigger > 0.5) {
-            this.outtake.SetMotorSpeed(tempOuttakeSpeed);
-        } else {
-            this.outtake.SetMotorSpeed(0);
-        }
+        this.targeting.SetPreparingToFire(gamepad1.left_trigger > 0.5);
         if (gamepad1.a && !this.aLastPressed) {
-            this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() - 0.5);
+            this.outtake.AddLifterCycles(-1);
         }
-        this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() + gamepad2.right_trigger * dt);
-        this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() - gamepad2.left_trigger * dt);
+        this.outtake.AddLifterOffset(gamepad2.right_trigger * dt);
+        this.outtake.AddLifterOffset(-gamepad2.left_trigger * dt);
         if (gamepad1.y && !this.yLastPressed) {
-            this.outtake.RunServoToPosition(this.outtake.GetServoTargetPosition() + 0.5);
+            this.outtake.AddLifterCycles(1);
         }
         this.aLastPressed = gamepad1.a;
         this.yLastPressed = gamepad1.y;
@@ -100,12 +97,6 @@ public class Teleop0 extends BioBuzzOpmode {
 
         this.hood.AdjustPollenCompression(this.gamepad2.left_stick_y * dt);
         this.hood.AdjustNectarCompression(this.gamepad2.right_stick_y * dt);
-
-        if (this.gamepad2.dpad_up) {
-            tempOuttakeSpeed += dt * 0.2;
-        } else if (this.gamepad2.dpad_down) {
-            tempOuttakeSpeed -= dt * 0.2;
-        }
 
         this.intake.AdjustTargetPosition(gamepad1.right_stick_y * dt * -2000);
 
@@ -172,11 +163,12 @@ public class Teleop0 extends BioBuzzOpmode {
     // Called by the FTC framework when the op mode is stopped
     public void stop() {
         this.drive.Stop();
-//        this.swivel.Stop();
+        this.swivel.Stop();
         this.hood.Stop();
         this.intake.Stop();
         this.outtake.Stop();
         this.conveyor.Stop();
+        this.ramp.Stop();
 
         Globals.telemetry.addData("Status", "Stopped");
         Globals.telemetry.update();
