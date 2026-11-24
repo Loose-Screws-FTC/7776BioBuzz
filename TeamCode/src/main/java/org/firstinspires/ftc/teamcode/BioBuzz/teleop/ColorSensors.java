@@ -4,32 +4,23 @@ import android.graphics.Color;
 
 import com.qualcomm.robotcore.hardware.ColorSensor;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class ColorSensors {
     private static final int BALL_ALPHA_CUTOFF = 100;
     private static final double NECTAR_BLUE_MULTIPLIER = 1.5;
     private static final double NECTAR_RED_MULTIPLIER = 1.5;
-    ColorSensor sensor0;
-    ColorSensor sensor1;
-    ColorSensor sensor2;
+    Map<SensorPosition, ColorSensor> sensors = new HashMap<>();
 
-    public void Init(ColorSensor _sensor0, ColorSensor _sensor1, ColorSensor _sensor2) {
-        this.sensor0 = _sensor0;
-        this.sensor1 = _sensor1;
-        this.sensor2 = _sensor2;
+    public void RegisterSensor(SensorPosition position, ColorSensor sensor) {
+        this.sensors.put(position, sensor);
     }
 
     public void Update() {}
 
     public ColorSensor GetSensor(SensorPosition position) {
-        switch (position) {
-            case INTAKE:
-                return this.sensor0;
-            case CONVEYOR_START:
-                return this.sensor1;
-            case CONVEYOR_END:
-                return this.sensor2;
-        }
-        return null;
+        return this.sensors.get(position);
     }
 
     public BallType GetBallAt(SensorPosition position) {

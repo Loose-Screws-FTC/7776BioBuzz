@@ -50,18 +50,19 @@ public class Intake {
         return Math.abs(MIN_INTAKE_POSITION - this.intakeMotor.getCurrentPosition());
     }
 
-    public double GetIntakePower() {
+    private void UpdateIntakeSlidePower() {
         double limitDistance;
         if (this.intakeMotor.getTargetPosition() < this.intakeMotor.getCurrentPosition()) {
             limitDistance = IntakeStartLimitDistance();
         } else {
             limitDistance = IntakeEndLimitDistance();
         }
-        return Math.min(limitDistance / 50 + 0.5, 1);
+        double power = Math.min(limitDistance / 50 + 0.5, 1);
+        this.intakeMotor.setPower(power);
     }
 
     public void Update() {
-        this.intakeMotor.setPower(GetIntakePower());
+        UpdateIntakeSlidePower();
         this.intakeMotor.setTargetPosition((int)this.targetPosition);
         Globals.telemetry.addData("targetintake", this.targetPosition);
         Globals.telemetry.addData("intakePosition", this.intakeMotor.getCurrentPosition());
