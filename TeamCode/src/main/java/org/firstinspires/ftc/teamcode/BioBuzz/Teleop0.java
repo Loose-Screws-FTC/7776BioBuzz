@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
+package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import android.app.Activity;
 import android.view.View;
@@ -60,21 +60,24 @@ public class Teleop0 extends BioBuzzOpmode {
         if (gamepad1.a && !this.aLastPressed) {
             this.outtake.AddLifterCycles(-1);
         }
-        this.outtake.AddLifterOffset(gamepad2.right_trigger * dt);
-        this.outtake.AddLifterOffset(-gamepad2.left_trigger * dt);
+        if (gamepad1.b) {
+            this.targeting.RequestFire();
+        }
+//        this.outtake.AddLifterOffset(gamepad2.right_trigger * dt);
+//        this.outtake.AddLifterOffset(-gamepad2.left_trigger * dt);
         if (gamepad1.y && !this.yLastPressed) {
             this.outtake.AddLifterCycles(1);
         }
         this.aLastPressed = gamepad1.a;
         this.yLastPressed = gamepad1.y;
 
-        if (gamepad1.right_bumper) {
-            this.conveyor.SetPower(1);
-        } else if (gamepad1.b) {
-            this.conveyor.SetPower(-1);
-        } else {
-            this.conveyor.SetPower(0);
-        }
+//        if (gamepad1.right_bumper) {
+//            this.conveyor.SetPower(1);
+//        } else if (gamepad1.b) {
+//            this.conveyor.SetPower(-1);
+//        } else {
+//            this.conveyor.SetPower(0);
+//        }
 
         if (gamepad1.x) {
             this.intake.SetPower(1);

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
+package org.firstinspires.ftc.teamcode.BioBuzz;
 
 public class TargetingHandler {
     private static final double SAFE_FIRING_VELOCITY = 0.05;
@@ -27,39 +27,33 @@ public class TargetingHandler {
 
     public boolean IsReadyToFire() {
         if (!this.preparingToFire) return false;
+        Globals.telemetry.addData("preparing", true);
         if (!locatedTag) return false;
-        if (this.GetOuttakeBall() == BallType.NONE) return false;
+        Globals.telemetry.addData("outtake ball", Inventory.OuttakeBall);
+        if (Inventory.OuttakeBall == BallType.NONE) return false;
+        Globals.telemetry.addData("swivel velocity", Math.abs(this.swivel.GetAngularVelocity()));
         if (Math.abs(this.swivel.GetAngularVelocity()) > SAFE_FIRING_VELOCITY) return false;
         double swivelAngleDeviation = Math.abs(this.swivel.GetCurrentAngle() - this.swivel.GetTargetAngle());
+        Globals.telemetry.addData("swivel deviation", swivelAngleDeviation);
         if (swivelAngleDeviation > SAFE_SWIVEL_ANGLE_DEVIATION) return false;
-        double RPMDeviation = this.outtake.GetOuttakeRPM() / this.outtake.GetTargetRPM();
+        double RPMDeviation = Math.abs(this.outtake.GetOuttakeRPM() - this.outtake.GetTargetRPM());
+        Globals.telemetry.addData("RPMDeviation", RPMDeviation);
         if (RPMDeviation > SAFE_RPM_DEVIATION) return false;
+        Globals.telemetry.addData("actuating", this.hood.IsActuating());
         if (this.hood.IsActuating()) return false;
         return true;
     }
 
     public void RequestFire() {
         if (IsReadyToFire()) {
-            // TODO: set the outtake ball to none, as there isn't a next ball in the outtake yet
+            Inventory.OuttakeBall = BallType.NONE;
+            Inventory.NextBall = BallType.NONE;
             this.outtake.AddLifterCycles(1);
         }
     }
 
-    // the next ball to be fired, but may still be in transfer
-    private BallType GetNextBall() {
-        // TODO: pull this info from system looking at color sensor
-        return BallType.POLLEN;
-    }
-
-    // the ball currently in the outtake, ready to be fired
-    // this is either the same as GetNextBall() or BallType.NONE
-    private BallType GetOuttakeBall() {
-        // TODO: pull this info from system looking at color sensor
-        return BallType.POLLEN;
-    }
-
     private double ComputeOuttakeRPM(double apriltagDistance) {
-        if (GetNextBall().IsNectar()) {
+        if (Inventory.NextBall.IsNectar()) {
             return 1800;
         } else {
             return 1600;
@@ -67,7 +61,7 @@ public class TargetingHandler {
     }
 
     public void Update() {
-        this.hood.SetPosition(HoodPosition.FromBallType(GetNextBall()));
+        this.hood.SetPosition(HoodPosition.FromBallType(Inventory.NextBall));
 
         if (!this.preparingToFire) {
             this.outtake.SetOuttakeRPM(0);
@@ -82,7 +76,7 @@ public class TargetingHandler {
             // and the distance
             double apriltagDistance = 0;
 
-            this.swivel.SetTargetAngle(this.swivel.GetCurrentAngle() + apriltagAngle);
+//            this.swivel.SetTargetAngle(this.swivel.GetCurrentAngle() + apriltagAngle);
 
             this.outtake.SetOuttakeRPM(ComputeOuttakeRPM(apriltagDistance));
 

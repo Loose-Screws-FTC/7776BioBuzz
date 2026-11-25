@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
+package org.firstinspires.ftc.teamcode.BioBuzz;
 
 public enum BallType {
     NONE,

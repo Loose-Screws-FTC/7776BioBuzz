@@ -1,14 +1,16 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
+package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import android.graphics.Color;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.hardware.ColorSensor;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class ColorSensors {
-    private static final int BALL_ALPHA_CUTOFF = 100;
+    private static final int BALL_ALPHA_CUTOFF = 3;
     private static final double NECTAR_BLUE_MULTIPLIER = 1.5;
     private static final double NECTAR_RED_MULTIPLIER = 1.5;
     Map<SensorPosition, ColorSensor> sensors = new HashMap<>();
@@ -27,6 +29,13 @@ public class ColorSensors {
         ColorSensor sensor = GetSensor(position);
         if (sensor == null) return BallType.NONE;
         int color = sensor.argb();
+
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("red " + position.name(), Color.red(color));
+        packet.put("green " + position.name(), Color.green(color));
+        packet.put("blue " + position.name(), Color.blue(color));
+        packet.put("alpha " + position.name(), Color.alpha(color));
+        FtcDashboard.getInstance().sendTelemetryPacket(packet);
 
         if (Color.alpha(color) < BALL_ALPHA_CUTOFF) {
             return BallType.NONE;

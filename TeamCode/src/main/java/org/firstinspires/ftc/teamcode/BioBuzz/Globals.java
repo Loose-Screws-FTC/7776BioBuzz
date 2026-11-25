@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
+package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.VoltageSensor;

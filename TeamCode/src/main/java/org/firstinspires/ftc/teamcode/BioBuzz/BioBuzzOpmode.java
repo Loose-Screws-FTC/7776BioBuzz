@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
+package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -25,6 +25,7 @@ public abstract class BioBuzzOpmode extends OpMode {
     public IntakeRamp ramp;
 
     public TargetingHandler targeting;
+    public TransferHandler transfer;
 
     protected double LastLoopTime = 0.0;
 
@@ -33,6 +34,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         Globals.telemetry.addData("Status", "Initialized");
         Globals.telemetry.update();
         Globals.voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
+        Inventory.Clear();
         this.drive = this.SetupDrive(teleop);
         this.swivel = this.SetupSwivel();
         this.hood = this.SetupHood();
@@ -44,6 +46,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.colorSensors = this.SetupColorSensors();
         this.ramp = this.SetupIntakeRamp();
         this.targeting = new TargetingHandler(limelight, outtake, hood, swivel);
+        this.transfer = new TransferHandler(colorSensors, conveyor, intake, outtake);
     }
 
     protected IntakeRamp SetupIntakeRamp() {
@@ -132,6 +135,7 @@ public abstract class BioBuzzOpmode extends OpMode {
     }
 
     public void Update(double dt) {
+        this.transfer.Update();
         this.targeting.Update();
         this.drive.Update(dt);
         this.outtake.Update(dt);

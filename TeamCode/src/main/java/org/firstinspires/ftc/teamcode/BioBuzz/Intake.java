@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.teleop;
+package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -15,6 +15,7 @@ public class Intake {
     private CRServo intakeServo1;
 
     private double targetPosition = 0;
+    private double intakePower = 0;
 
     public void Init(DcMotorEx intakeMotor, CRServo _intakeServo0, CRServo _intakeServo1) {
         this.intakeMotor = intakeMotor;
@@ -26,13 +27,10 @@ public class Intake {
         this.intakeMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
     }
 
-    public void SetPower(double power) {
-        this.intakeServo0.setPower(-power);
-        this.intakeServo1.setPower(power);
-    }
-
-    public void TempSetIntakePower(double power) {
-        this.intakeMotor.setPower(power);
+    public void SetPower(double newPower) {
+        if (Math.abs(newPower) > Math.abs(intakePower)) {
+            intakePower = newPower;
+        }
     }
 
     public void AdjustTargetPosition(double amount) {
@@ -66,6 +64,10 @@ public class Intake {
         this.intakeMotor.setTargetPosition((int)this.targetPosition);
         Globals.telemetry.addData("targetintake", this.targetPosition);
         Globals.telemetry.addData("intakePosition", this.intakeMotor.getCurrentPosition());
+
+        this.intakeServo0.setPower(-intakePower);
+        this.intakeServo1.setPower(intakePower);
+        intakePower = 0;
     }
 
     public void Stop() {

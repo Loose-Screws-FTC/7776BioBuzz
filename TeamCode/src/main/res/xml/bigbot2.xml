@@ -8,9 +8,9 @@
             <goBILDA5202SeriesMotor name="reacher" port="3" />
             <LynxColorSensor name="startcolor" port="0" bus="0" />
             <LynxColorSensor name="endcolor" port="0" bus="1" />
-            <LynxColorSensor name="intakesensor" port="0" bus="2" />
         </LynxModule>
         <LynxModule name="Control Hub" port="173">
+            <LynxColorSensor name="intakecolor" port="0" bus="0" />
             <goBILDA5202SeriesMotor name="fr" port="0" />
             <goBILDA5202SeriesMotor name="bl" port="1" />
             <goBILDA5202SeriesMotor name="conveyor" port="2" />
