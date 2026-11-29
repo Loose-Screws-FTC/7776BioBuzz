@@ -37,7 +37,6 @@ public class IntakeRamp {
     public void TestExtend() {
         this.servoController = null;
         this.servo.setPower(0.025);
-        Globals.telemetry.addData("intake ramp", this.servoEncoder.getCurrentPosition());
     }
 
     public void Extend() {
@@ -46,6 +45,7 @@ public class IntakeRamp {
     }
 
     public void Update(double dt) {
+        Globals.telemetry.addData("intake ramp", this.servoEncoder.getCurrentPosition());
         if (this.servoController != null) this.servoController.Update(dt);
     }
     
