@@ -26,7 +26,7 @@ public class IntakeRamp {
     }
 
     public void SetPosition(double position) {
-        this.servoController.SetTarget(position);
+        if (this.servoController != null) this.servoController.SetTarget(position);
     }
 
     public void Retract() {
