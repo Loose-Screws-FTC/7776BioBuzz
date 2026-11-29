@@ -36,12 +36,12 @@ public class IntakeRamp {
 
     public void TestExtend() {
         this.servoController = null;
-        this.servo.setPower(0.025);
+        this.servo.setPower(0.5);
     }
 
     public void Extend() {
         SetPosition(RAMP_EXTEND_TICKS);
-        this.servo.setPower(-0.025);
+        this.servo.setPower(-0.5);
     }
 
     public void Update(double dt) {
