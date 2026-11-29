@@ -98,9 +98,9 @@ public class Teleop0 extends BioBuzzOpmode {
             this.hood.AdjustTilt(0.3 * dt);
         }
 
-        if (gamepad1.touchpad_finger_1) {
+        if (gamepad1.dpad_up) {
             this.ramp.Extend();
-        } else if (gamepad1.touchpad_finger_1 && gamepad1.touchpad_finger_2) {
+        } else if (gamepad1.dpad_down) {
             this.ramp.TestExtend();
         } else {
             this.ramp.Retract();
