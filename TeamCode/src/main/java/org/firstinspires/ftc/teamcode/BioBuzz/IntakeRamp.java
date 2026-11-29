@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import java.util.Set;
 
 public class IntakeRamp {
-    private static final int RAMP_EXTEND_TICKS = 8192;
+    private static final int RAMP_EXTEND_TICKS = -13000;
     private CRServo servo;
     private DcMotor servoEncoder;
     private PIDFController servoController;
@@ -31,17 +31,14 @@ public class IntakeRamp {
 
     public void Retract() {
         SetPosition(0);
-        this.servo.setPower(0);
     }
 
     public void TestExtend() {
         this.servoController = null;
-        this.servo.setPower(0.5);
     }
 
     public void Extend() {
         SetPosition(RAMP_EXTEND_TICKS);
-        this.servo.setPower(-0.5);
     }
 
     public void Update(double dt) {
