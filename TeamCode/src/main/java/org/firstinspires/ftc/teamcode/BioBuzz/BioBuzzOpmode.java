@@ -10,8 +10,6 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
-import java.util.HashMap;
-
 public abstract class BioBuzzOpmode extends OpMode {
     public Drive drive;
     public Intake intake;
@@ -50,8 +48,9 @@ public abstract class BioBuzzOpmode extends OpMode {
     }
 
     protected IntakeRamp SetupIntakeRamp() {
-        Servo rampServo = hardwareMap.tryGet(Servo.class, "ramp");
-        return new IntakeRamp(rampServo);
+        CRServo rampServo = hardwareMap.tryGet(CRServo.class, "ramp");
+        DcMotor rampServoEncoder = hardwareMap.get(DcMotor.class, "fl");
+        return new IntakeRamp(rampServo, rampServoEncoder);
     }
 
     protected ColorSensors SetupColorSensors() {
@@ -144,7 +143,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.conveyor.Update();
         this.intake.Update();
         this.colorSensors.Update();
-        this.ramp.Update();
+        this.ramp.Update(dt);
         this.swivel.Update();
         Globals.telemetry.update();
     }

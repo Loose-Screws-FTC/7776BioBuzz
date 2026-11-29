@@ -1,15 +1,51 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
-import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotor;
+
+import java.util.Set;
 
 public class IntakeRamp {
-    private Servo servo;
+    private static final int RAMP_EXTEND_TICKS = 8192;
+    private CRServo servo;
+    private DcMotor servoEncoder;
+    private PIDFController servoController;
 
-    public IntakeRamp(Servo servo) {
+    public IntakeRamp(CRServo servo, DcMotor servoEncoder) {
         this.servo = servo;
+        this.servoEncoder = servoEncoder;
+
+        servoEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        servoEncoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        servoController = new PIDFController(
+                -2.0 / 8192, 0, 0, 0,
+                () -> this.servoEncoder.getCurrentPosition(),
+                (double power) -> this.servo.setPower(power)
+        );
     }
 
-    public void Update() {}
+    public void SetPosition(double position) {
+        this.servoController.SetTarget(position);
+    }
+
+    public void Retract() {
+        SetPosition(0);
+    }
+
+    public void TestExtend() {
+        this.servoController = null;
+        this.servo.setPower(0.1);
+        Globals.telemetry.addData("intake ramp", this.servoEncoder.getCurrentPosition());
+    }
+
+    public void Extend() {
+        SetPosition(RAMP_EXTEND_TICKS);
+    }
+
+    public void Update(double dt) {
+        if (this.servoController != null) this.servoController.Update(dt);
+    }
     
     public void Stop() {}
 }
