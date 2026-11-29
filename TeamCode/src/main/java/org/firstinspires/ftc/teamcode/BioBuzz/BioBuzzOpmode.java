@@ -110,10 +110,8 @@ public abstract class BioBuzzOpmode extends OpMode {
 
     protected Outtake SetupOuttake() {
         DcMotorEx outtakeMotor = (DcMotorEx) hardwareMap.get(DcMotor.class, "shooter");
-        CRServo lifterServo = hardwareMap.get(CRServo.class, "lifter");
-        DcMotor lifterServoEncoder = hardwareMap.get(DcMotor.class, "fr");
         Outtake outtake = new Outtake();
-        outtake.Init(outtakeMotor, lifterServo, lifterServoEncoder);
+        outtake.Init(outtakeMotor);
         return outtake;
     }
 

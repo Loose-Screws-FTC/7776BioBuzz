@@ -12,9 +12,6 @@ public class Outtake {
     private static final double powerPerRPM = 0.1 / 6000.0;
     private static final double basePower = 0.025;
     private DcMotorEx motor;
-    private CRServo servo;
-    private DcMotor servoEncoder;
-    PIDFController servoController;
 
     private double motorP;
     private double motorI;
@@ -28,23 +25,12 @@ public class Outtake {
 
     private double targetRPM = 0;
 
-    public void Init(DcMotorEx motor, CRServo servo, DcMotor servoEncoder) {
+    public void Init(DcMotorEx motor) {
         this.motor = motor;
-        this.servo = servo;
-        this.servoEncoder = servoEncoder;
 
         this.motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         this.motor.setPower(1);
         this.motor.setVelocity(0);
-
-        servoEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        servoEncoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-        servoController = new PIDFController(
-                -2.0 / 8192, 0, 0, 0,
-                () -> this.servoEncoder.getCurrentPosition(),
-                (double power) -> this.servo.setPower(power)
-        );
     }
 
     public double GetOuttakeRPM() {
@@ -86,12 +72,9 @@ public class Outtake {
 //            motorP * voltageMultiplier, motorI * voltageMultiplier,
 //            motorD * voltageMultiplier, motorF * voltageMultiplier
 //        );
-        this.servoController.SetTarget(-this.lifterCycles * 4096 + -this.lifterOffset * 8192);
-        this.servoController.Update(dt);
     }
 
     public void Stop() {
         this.motor.setPower(0);
-        this.servo.setPower(0);
     }
 }
