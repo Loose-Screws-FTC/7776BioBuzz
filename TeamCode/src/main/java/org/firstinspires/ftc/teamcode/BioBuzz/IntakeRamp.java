@@ -31,16 +31,18 @@ public class IntakeRamp {
 
     public void Retract() {
         SetPosition(0);
+        this.servo.setPower(0);
     }
 
     public void TestExtend() {
         this.servoController = null;
-        this.servo.setPower(0.1);
+        this.servo.setPower(0.025);
         Globals.telemetry.addData("intake ramp", this.servoEncoder.getCurrentPosition());
     }
 
     public void Extend() {
         SetPosition(RAMP_EXTEND_TICKS);
+        this.servo.setPower(-0.025);
     }
 
     public void Update(double dt) {
