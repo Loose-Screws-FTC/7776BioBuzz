@@ -26,15 +26,11 @@ public class IntakeRamp {
     }
 
     public void SetPosition(double position) {
-        if (this.servoController != null) this.servoController.SetTarget(position);
+        this.servoController.SetTarget(position);
     }
 
     public void Retract() {
         SetPosition(0);
-    }
-
-    public void TestExtend() {
-        this.servoController = null;
     }
 
     public void Extend() {
@@ -43,7 +39,7 @@ public class IntakeRamp {
 
     public void Update(double dt) {
         Globals.telemetry.addData("intake ramp", this.servoEncoder.getCurrentPosition());
-        if (this.servoController != null) this.servoController.Update(dt);
+       this.servoController.Update(dt);
     }
     
     public void Stop() {}

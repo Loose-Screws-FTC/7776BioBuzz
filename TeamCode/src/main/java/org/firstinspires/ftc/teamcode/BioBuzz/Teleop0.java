@@ -100,8 +100,6 @@ public class Teleop0 extends BioBuzzOpmode {
 
         if (gamepad1.dpad_up) {
             this.ramp.Extend();
-        } else if (gamepad1.dpad_down) {
-            this.ramp.TestExtend();
         } else {
             this.ramp.Retract();
         }
