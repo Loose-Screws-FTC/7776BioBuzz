@@ -21,6 +21,7 @@ public abstract class BioBuzzOpmode extends OpMode {
     public Limelight limelight;
     public ColorSensors colorSensors;
     public IntakeRamp ramp;
+    public Lifter lifter;
 
     public TargetingHandler targeting;
     public TransferHandler transfer;
@@ -43,8 +44,15 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.limelight = this.SetupLimelight();
         this.colorSensors = this.SetupColorSensors();
         this.ramp = this.SetupIntakeRamp();
-        this.targeting = new TargetingHandler(limelight, outtake, hood, swivel);
-        this.transfer = new TransferHandler(colorSensors, conveyor, intake, outtake);
+        this.lifter = this.SetupLifter();
+        this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel);
+        this.transfer = new TransferHandler(colorSensors, conveyor, intake, lifter);
+    }
+
+    protected Lifter SetupLifter() {
+        Servo leftServo = hardwareMap.tryGet(Servo.class, "llifter");
+        Servo rightServo = hardwareMap.tryGet(Servo.class, "rlifter");
+        return new Lifter(leftServo, rightServo);
     }
 
     protected IntakeRamp SetupIntakeRamp() {
@@ -136,6 +144,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.targeting.Update();
         this.drive.Update(dt);
         this.outtake.Update(dt);
+        this.lifter.Update();
         this.odometry.Update();
         this.hood.Update();
         this.conveyor.Update();

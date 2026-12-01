@@ -58,7 +58,7 @@ public class Teleop0 extends BioBuzzOpmode {
 
         this.targeting.SetPreparingToFire(gamepad1.left_trigger > 0.5);
         if (gamepad1.a && !this.aLastPressed) {
-            this.outtake.AddLifterCycles(-1);
+            this.lifter.SetRaised(true);
         }
         if (gamepad1.b) {
             this.targeting.RequestFire();
@@ -66,7 +66,7 @@ public class Teleop0 extends BioBuzzOpmode {
 //        this.outtake.AddLifterOffset(gamepad2.right_trigger * dt);
 //        this.outtake.AddLifterOffset(-gamepad2.left_trigger * dt);
         if (gamepad1.y && !this.yLastPressed) {
-            this.outtake.AddLifterCycles(1);
+            this.lifter.SetRaised(false);
         }
         this.aLastPressed = gamepad1.a;
         this.yLastPressed = gamepad1.y;

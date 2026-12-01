@@ -5,14 +5,14 @@ public class TransferHandler {
     private final ColorSensors sensors;
     private final Conveyor conveyor;
     private final Intake intake;
-    private final Outtake outtake;
+    private final Lifter lifter;
 
 
-    public TransferHandler(ColorSensors sensors, Conveyor conveyor, Intake intake, Outtake outtake) {
+    public TransferHandler(ColorSensors sensors, Conveyor conveyor, Intake intake, Lifter lifter) {
         this.sensors = sensors;
         this.conveyor = conveyor;
         this.intake = intake;
-        this.outtake = outtake;
+        this.lifter = lifter;
     }
 
     public void Update() {
@@ -25,7 +25,6 @@ public class TransferHandler {
             Inventory.NextBall = endBall;
         } else if (Inventory.NextBall.IsBall() && Inventory.OuttakeBall == BallType.NONE) {
             Inventory.OuttakeBall = Inventory.NextBall;
-            this.outtake.SetLifterOffset(LIFTER_OFFSET);
         }
 
         if (endBall.IsBall() && Inventory.OuttakeBall.IsBall()) {

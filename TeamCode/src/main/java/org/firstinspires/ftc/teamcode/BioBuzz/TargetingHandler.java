@@ -8,15 +8,17 @@ public class TargetingHandler {
 
     private final Limelight limelight;
     private final Outtake outtake;
+    private final Lifter lifter;
     private final Hood hood;
     private final Swivel swivel;
 
     private boolean preparingToFire = false;
     private boolean locatedTag = false;
 
-    public TargetingHandler(Limelight limelight, Outtake outtake, Hood hood, Swivel swivel) {
+    public TargetingHandler(Limelight limelight, Outtake outtake, Lifter lifter, Hood hood, Swivel swivel) {
         this.limelight = limelight;
         this.outtake = outtake;
+        this.lifter = lifter;
         this.hood = hood;
         this.swivel = swivel;
     }
@@ -48,7 +50,7 @@ public class TargetingHandler {
         if (IsReadyToFire()) {
             Inventory.OuttakeBall = BallType.NONE;
             Inventory.NextBall = BallType.NONE;
-            this.outtake.AddLifterCycles(1);
+            this.lifter.SetRaised(true);
         }
     }
 

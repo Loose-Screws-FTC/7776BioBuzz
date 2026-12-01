@@ -18,11 +18,6 @@ public class Outtake {
     private double motorD;
     private double motorF;
 
-    // in half turns
-    private int lifterCycles = 0;
-    // in (-1, 1), as a fraction of a rotation
-    private double lifterOffset = 0;
-
     private double targetRPM = 0;
 
     public void Init(DcMotorEx motor) {
@@ -54,15 +49,6 @@ public class Outtake {
         motorD = 0;
         motorF = 0; // RPM * powerPerRPM + basePower;
         this.motor.setVelocity(RPM * RPMToPPS);
-    }
-
-    public void AddLifterCycles(int cycles) {
-        this.lifterCycles += cycles;
-        this.lifterOffset = 0;
-    }
-
-    public void SetLifterOffset(double offset) {
-        this.lifterOffset = offset;
     }
 
     public void Update(double dt) {
