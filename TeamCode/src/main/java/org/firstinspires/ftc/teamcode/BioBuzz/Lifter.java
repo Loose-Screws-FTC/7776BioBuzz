@@ -3,8 +3,8 @@ package org.firstinspires.ftc.teamcode.BioBuzz;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Lifter {
-    private static final double LOWERED_POSITION = 0;
-    private static final double RAISED_POSITION = 0.1733;
+    private static final double LOWERED_POSITION = 1;
+    private static final double RAISED_POSITION = 0.8;
     Servo leftLifter;
     Servo rightLifter;
 
