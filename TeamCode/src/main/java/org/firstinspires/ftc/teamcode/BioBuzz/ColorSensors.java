@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ColorSensors {
-    private static final int BALL_ALPHA_CUTOFF = 3;
+    private static final int BALL_ALPHA_CUTOFF = 4;
     private static final double NECTAR_BLUE_MULTIPLIER = 1.5;
     private static final double NECTAR_RED_MULTIPLIER = 1.5;
     Map<SensorPosition, ColorSensor> sensors = new HashMap<>();

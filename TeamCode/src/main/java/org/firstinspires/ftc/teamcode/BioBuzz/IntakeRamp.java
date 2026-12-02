@@ -1,12 +1,20 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
+import android.graphics.Color;
+
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 import java.util.Set;
 
+@Config
 public class IntakeRamp {
-    private static final int RAMP_EXTEND_TICKS = -13000;
+    public static double BaseFF = 0.05;
+    public static double RotFF = 0.05;
+    public static int RAMP_EXTEND_TICKS = 11500;
     private CRServo servo;
     private DcMotor servoEncoder;
     private PIDFController servoController;
@@ -19,7 +27,7 @@ public class IntakeRamp {
         servoEncoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         servoController = new PIDFController(
-                -2.0 / 8192, 0, 0, 0,
+                -0.0001, 0, 0, 0.1,
                 () -> this.servoEncoder.getCurrentPosition(),
                 (double power) -> this.servo.setPower(power)
         );
@@ -27,6 +35,7 @@ public class IntakeRamp {
 
     public void SetPosition(double position) {
         this.servoController.SetTarget(position);
+        this.servoController.F = BaseFF + (position / 8192) * RotFF;
     }
 
     public void Retract() {
@@ -38,8 +47,13 @@ public class IntakeRamp {
     }
 
     public void Update(double dt) {
+        Globals.telemetry.addData("irf", this.servoController.F);
         Globals.telemetry.addData("intake ramp", this.servoEncoder.getCurrentPosition());
-       this.servoController.Update(dt);
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("irf", this.servoController.F);
+        packet.put("irp", this.servoEncoder.getCurrentPosition());
+        FtcDashboard.getInstance().sendTelemetryPacket(packet);
+        this.servoController.Update(dt);
     }
     
     public void Stop() {}
