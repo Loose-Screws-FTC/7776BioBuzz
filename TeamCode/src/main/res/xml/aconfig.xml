@@ -23,6 +23,7 @@
             <ContinuousRotationServo name="intaker" port="4" />
             <ControlHubImuBHI260AP name="imu" port="0" bus="0" />
             <LynxColorSensor name="intakecolor" port="0" bus="0" />
+            <AnalogInput name="sonar" port="1" />
         </LynxModule>
     </LynxUsbDevice>
 </Robot>

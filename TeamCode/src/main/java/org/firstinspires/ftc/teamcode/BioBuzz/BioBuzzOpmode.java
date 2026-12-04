@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.AnalogInput;
+import com.qualcomm.robotcore.hardware.AnalogSensor;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -26,6 +28,7 @@ public abstract class BioBuzzOpmode extends OpMode {
 
     public TargetingHandler targeting;
     public TransferHandler transfer;
+    public Sonar sonar;
 
     protected double LastLoopTime = 0.0;
 
@@ -49,6 +52,14 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.lifter = this.SetupLifter();
         this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel, drive);
         this.transfer = new TransferHandler(colorSensors, conveyor, intake, lifter);
+        this.sonar = this.SetupSonar();
+    }
+
+    protected Sonar SetupSonar() {
+        Sonar sonar = new Sonar();
+        AnalogInput sensor = hardwareMap.get(AnalogInput.class, "sonar");
+        sonar.Setup(sensor);
+        return sonar;
     }
 
     protected Lifter SetupLifter() {
