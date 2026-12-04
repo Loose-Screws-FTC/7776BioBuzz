@@ -36,8 +36,6 @@ public class Teleop0 extends BioBuzzOpmode {
 
     // Called by the FTC framework when the op mode is initialized
     public void init() {
-        this.LastLoopTime = System.currentTimeMillis();
-
         Globals.gamepad1 = gamepad1;
         Globals.gamepad2 = gamepad2;
 
@@ -51,8 +49,9 @@ public class Teleop0 extends BioBuzzOpmode {
 
     // Called by the FTC framework when the op mode is looping
     public void loop() {
-        double dt = (System.currentTimeMillis() - this.LastLoopTime) / 1000.0;
-        this.LastLoopTime = System.currentTimeMillis();
+        Globals.now = getRuntime();
+        double dt = Globals.now - this.LastLoopTime;
+        this.LastLoopTime = Globals.now;
 
         Globals.telemetry.addData("Delta Time", dt);
 
@@ -87,11 +86,6 @@ public class Teleop0 extends BioBuzzOpmode {
             this.intake.SetPower(0);
         }
 
-        if (gamepad1.dpad_up || gamepad2.a) {
-            this.hood.SetPosition(HoodPosition.NECTAR);
-        } else if (gamepad1.dpad_down || gamepad2.b) {
-            this.hood.SetPosition(HoodPosition.POLLEN);
-        }
         if (gamepad1.dpad_left) {
             this.hood.AdjustTilt(-0.3 * dt);
         } else if (gamepad1.dpad_right) {

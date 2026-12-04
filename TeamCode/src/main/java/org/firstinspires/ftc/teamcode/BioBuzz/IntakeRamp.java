@@ -12,7 +12,7 @@ import java.util.Set;
 
 @Config
 public class IntakeRamp {
-    public static double BaseFF = 0.05;
+    public static double BaseFF = 0;
     public static double RotFF = 0.05;
     public static int RAMP_EXTEND_TICKS = 11500;
     private CRServo servo;

@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
@@ -33,6 +34,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         Globals.telemetry.addData("Status", "Initialized");
         Globals.telemetry.update();
         Globals.voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
+        Globals.now = 0;
         Inventory.Clear();
         this.drive = this.SetupDrive(teleop);
         this.swivel = this.SetupSwivel();
@@ -45,7 +47,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.colorSensors = this.SetupColorSensors();
         this.ramp = this.SetupIntakeRamp();
         this.lifter = this.SetupLifter();
-        this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel);
+        this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel, drive);
         this.transfer = new TransferHandler(colorSensors, conveyor, intake, lifter);
     }
 
@@ -62,13 +64,16 @@ public abstract class BioBuzzOpmode extends OpMode {
     }
 
     protected ColorSensors SetupColorSensors() {
-        ColorSensor sensor0 = hardwareMap.tryGet(ColorSensor.class, "intakecolor");
-        ColorSensor sensor1 = hardwareMap.tryGet(ColorSensor.class, "startcolor");
-        ColorSensor sensor2 = hardwareMap.tryGet(ColorSensor.class, "endcolor");
+        NormalizedColorSensor sensor0 = hardwareMap.tryGet(NormalizedColorSensor.class, "intakecolor");
+        NormalizedColorSensor sensor1 = hardwareMap.tryGet(NormalizedColorSensor.class, "startcolor");
+        NormalizedColorSensor sensor2 = hardwareMap.tryGet(NormalizedColorSensor.class, "endcolor");
         ColorSensors colorSensors = new ColorSensors();
-        colorSensors.RegisterSensor(SensorPosition.INTAKE, sensor0);
-        colorSensors.RegisterSensor(SensorPosition.CONVEYOR_START, sensor1);
-        colorSensors.RegisterSensor(SensorPosition.CONVEYOR_END, sensor2);
+        colorSensors.RegisterSensor(SensorPosition.INTAKE,
+                new SensorRecord(sensor0, SensorRecord.DetectType.LIGHT_ON));
+        colorSensors.RegisterSensor(SensorPosition.CONVEYOR_START,
+                new SensorRecord(sensor1, SensorRecord.DetectType.LIGHT_ON));
+        colorSensors.RegisterSensor(SensorPosition.CONVEYOR_END,
+                new SensorRecord(sensor2, SensorRecord.DetectType.LIGHT_ON));
         return colorSensors;
     }
 

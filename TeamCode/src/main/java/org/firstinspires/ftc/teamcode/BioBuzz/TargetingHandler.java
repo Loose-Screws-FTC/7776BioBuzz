@@ -1,26 +1,35 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
+import com.acmerobotics.dashboard.config.Config;
+
+@Config
 public class TargetingHandler {
-    private static final double SAFE_FIRING_VELOCITY = 0.05;
-    private static final double SAFE_SWIVEL_ANGLE_DEVIATION = Math.toRadians(2);
-    private static final double SAFE_RPM_DEVIATION = 20;
-    public static final double WARM_RPM = 1000;
+    public static double TEMP_RPM = 5000;
+    public static double LIFTER_RAISE_TIME = 0.25;
+    public static double SAFE_FIRING_VELOCITY = 0.05;
+    public static double SAFE_SWIVEL_ANGLE_DEVIATION = Math.toRadians(2);
+    public static double SAFE_RPM_DEVIATION = 20;
+    public static double WARM_RPM = 1000;
 
     private final Limelight limelight;
     private final Outtake outtake;
     private final Lifter lifter;
     private final Hood hood;
     private final Swivel swivel;
+    private final Drive drive;
 
     private boolean preparingToFire = false;
     private boolean locatedTag = false;
 
-    public TargetingHandler(Limelight limelight, Outtake outtake, Lifter lifter, Hood hood, Swivel swivel) {
+    private double lastOuttakeTime = Double.NEGATIVE_INFINITY;
+
+    public TargetingHandler(Limelight limelight, Outtake outtake, Lifter lifter, Hood hood, Swivel swivel, Drive drive) {
         this.limelight = limelight;
         this.outtake = outtake;
         this.lifter = lifter;
         this.hood = hood;
         this.swivel = swivel;
+        this.drive = drive;
     }
 
     public void SetPreparingToFire(boolean preparing) {
@@ -43,27 +52,29 @@ public class TargetingHandler {
         if (RPMDeviation > SAFE_RPM_DEVIATION) return false;
         Globals.telemetry.addData("actuating", this.hood.IsActuating());
         if (this.hood.IsActuating()) return false;
+        Globals.telemetry.addData("raised", this.lifter.IsRaised());
+        if (this.lifter.IsRaised()) return false;
         return true;
     }
 
     public void RequestFire() {
         if (IsReadyToFire()) {
-            Inventory.OuttakeBall = BallType.NONE;
-            Inventory.NextBall = BallType.NONE;
+            Inventory.RemoveOuttakeBall();
+            lastOuttakeTime = Globals.now;
             this.lifter.SetRaised(true);
         }
     }
 
     private double ComputeOuttakeRPM(double apriltagDistance) {
-        if (Inventory.NextBall.IsNectar()) {
-            return 1800;
+        if (Inventory.GetNextBall().IsNectar()) {
+            return TEMP_RPM;
         } else {
-            return 1600;
+            return TEMP_RPM;
         }
     }
 
     public void Update() {
-        this.hood.SetPosition(HoodPosition.FromBallType(Inventory.NextBall));
+        this.hood.SetPosition(HoodPosition.FromBallType(Inventory.GetNextBall()));
 
         if (!this.preparingToFire) {
             this.outtake.SetOuttakeRPM(0);
@@ -85,6 +96,11 @@ public class TargetingHandler {
             // TODO: set the hood's tilt
         } else {
             this.outtake.SetOuttakeRPM(WARM_RPM);
+        }
+
+        if (lastOuttakeTime + LIFTER_RAISE_TIME < Globals.now) {
+            lastOuttakeTime = Double.NEGATIVE_INFINITY;
+            this.lifter.SetRaised(false);
         }
     }
 }

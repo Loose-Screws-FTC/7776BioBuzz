@@ -54,6 +54,7 @@ public class Outtake {
     public void Update(double dt) {
         double voltageMultiplier = 12.0 / Globals.voltageSensor.getVoltage();
         Globals.telemetry.addData("voltageMultiplier", voltageMultiplier);
+
 //        this.motor.setVelocityPIDFCoefficients(
 //            motorP * voltageMultiplier, motorI * voltageMultiplier,
 //            motorD * voltageMultiplier, motorF * voltageMultiplier

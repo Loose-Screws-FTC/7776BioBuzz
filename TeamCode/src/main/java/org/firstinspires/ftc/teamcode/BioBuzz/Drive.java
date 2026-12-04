@@ -169,6 +169,14 @@ public class Drive {
 //        Globals.telemetry.addData("fr (mA)", this.br.getCurrent(CurrentUnit.MILLIAMPS));
     }
 
+    public double GetRotation() {
+        return this.currentRotation;
+    }
+
+    public AngularVelocity GetAngularVelocity() {
+        return this.angularVelocity;
+    }
+
     public void Update(double dt) {
         this.SubLoop();
         if (runningTeleop) {

@@ -10,4 +10,5 @@ public class Globals {
     public static Gamepad gamepad1 = null;
     public static Gamepad gamepad2 = null;
     public static VoltageSensor voltageSensor;
+    public static double now = 0;
 }
