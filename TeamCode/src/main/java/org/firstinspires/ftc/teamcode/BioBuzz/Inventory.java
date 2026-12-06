@@ -4,33 +4,33 @@ import com.acmerobotics.dashboard.config.Config;
 
 @Config
 public class Inventory {
-    public static BallType IntakeBall = BallType.NONE;
+    public static BallType StartBall = BallType.NONE;
     public static BallType OuttakeBall = BallType.NONE;
-    public static BallType TwoBall = BallType.NONE;
-    public static int BallCount = 0;
+    public static BallType EndBall = BallType.NONE;
+    public static int TransferCount = 0;
 
     public static void Clear() {
-        IntakeBall = BallType.NONE;
+        StartBall = BallType.NONE;
         OuttakeBall = BallType.NONE;
-        TwoBall = BallType.NONE;
-        BallCount = 0;
+        EndBall = BallType.NONE;
+        TransferCount = 0;
     }
 
     public static BallType GetNextBall() {
         if (OuttakeBall.IsBall()) {
             return OuttakeBall;
         } else {
-            return TwoBall;
+            return EndBall;
         }
     }
 
     public static void RemoveOuttakeBall() {
-        BallCount--;
+        TransferCount--;
         OuttakeBall = BallType.NONE;
     }
 
-    public static void AddIntakeBall(BallType ball) {
-        BallCount++;
-        IntakeBall = ball;
+    public static void AddStartBall(BallType ball) {
+        TransferCount++;
+        StartBall = ball;
     }
 }

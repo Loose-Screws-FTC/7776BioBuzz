@@ -51,7 +51,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.ramp = this.SetupIntakeRamp();
         this.lifter = this.SetupLifter();
         this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel, drive);
-        this.transfer = new TransferHandler(colorSensors, conveyor, intake, lifter);
+        this.transfer = new TransferHandler(colorSensors, conveyor, intake, lifter, ramp);
         this.sonar = this.SetupSonar();
     }
 

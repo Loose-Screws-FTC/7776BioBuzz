@@ -15,6 +15,7 @@ public class IntakeRamp {
     public static double BaseFF = 0;
     public static double RotFF = 0.05;
     public static int RAMP_EXTEND_TICKS = 11500;
+    public static int ENDPOINT_MARGIN_TICKS = 200;
     private CRServo servo;
     private DcMotor servoEncoder;
     private PIDFController servoController;
@@ -40,6 +41,12 @@ public class IntakeRamp {
 
     public void Retract() {
         SetPosition(0);
+    }
+
+    public boolean IsAtEndpoint() {
+        double position = this.servoEncoder.getCurrentPosition();
+        double target = this.servoController.GetTarget();
+        return Math.abs(position - target) < ENDPOINT_MARGIN_TICKS;
     }
 
     public void Extend() {
