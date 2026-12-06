@@ -7,6 +7,8 @@ public class TransferHandler {
     private final Lifter lifter;
     private final IntakeRamp ramp;
 
+    private double lifterDownTime = 0;
+
     public TransferHandler(ColorSensors sensors, Conveyor conveyor, Intake intake, Lifter lifter, IntakeRamp ramp) {
         this.sensors = sensors;
         this.conveyor = conveyor;

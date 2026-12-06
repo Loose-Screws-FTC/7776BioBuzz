@@ -52,8 +52,9 @@ public class TargetingHandler {
         if (RPMDeviation > SAFE_RPM_DEVIATION) return false;
         Globals.telemetry.addData("actuating", this.hood.IsActuating());
         if (this.hood.IsActuating()) return false;
-        Globals.telemetry.addData("raised", this.lifter.IsRaised());
-        if (this.lifter.IsRaised()) return false;
+        boolean lifterRaised = this.lifter.GetPosition() == Lifter.Position.HIGH;
+        Globals.telemetry.addData("raised", lifterRaised);
+        if (lifterRaised) return false;
         return true;
     }
 
@@ -61,7 +62,7 @@ public class TargetingHandler {
         if (IsReadyToFire()) {
             Inventory.RemoveOuttakeBall();
             lastOuttakeTime = Globals.now;
-            this.lifter.SetRaised(true);
+            this.lifter.SetPosition(Lifter.Position.HIGH);
         }
     }
 
@@ -89,7 +90,7 @@ public class TargetingHandler {
             // and the distance
             double apriltagDistance = 0;
 
-//            this.swivel.SetTargetAngle(this.swivel.GetCurrentAngle() + apriltagAngle);
+            this.swivel.SetTargetAngle(this.swivel.GetCurrentAngle() + apriltagAngle);
 
             this.outtake.SetOuttakeRPM(ComputeOuttakeRPM(apriltagDistance));
 
@@ -100,7 +101,7 @@ public class TargetingHandler {
 
         if (lastOuttakeTime + LIFTER_RAISE_TIME < Globals.now) {
             lastOuttakeTime = Double.NEGATIVE_INFINITY;
-            this.lifter.SetRaised(false);
+            this.lifter.SetPosition(Lifter.Position.LOW);
         }
     }
 }

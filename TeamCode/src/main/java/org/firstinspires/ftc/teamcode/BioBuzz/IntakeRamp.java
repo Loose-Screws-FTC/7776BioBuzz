@@ -53,14 +53,14 @@ public class IntakeRamp {
         SetPosition(RAMP_EXTEND_TICKS);
     }
 
-    public void Update(double dt) {
+    public void Update() {
         Globals.telemetry.addData("irf", this.servoController.F);
         Globals.telemetry.addData("intake ramp", this.servoEncoder.getCurrentPosition());
         TelemetryPacket packet = new TelemetryPacket();
         packet.put("irf", this.servoController.F);
         packet.put("irp", this.servoEncoder.getCurrentPosition());
         FtcDashboard.getInstance().sendTelemetryPacket(packet);
-        this.servoController.Update(dt);
+        this.servoController.Update(Globals.dt);
     }
     
     public void Stop() {}

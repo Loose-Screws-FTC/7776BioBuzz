@@ -177,10 +177,10 @@ public class Drive {
         return this.angularVelocity;
     }
 
-    public void Update(double dt) {
+    public void Update() {
         this.SubLoop();
         if (runningTeleop) {
-            this.LoopTeleOp(dt);
+            this.LoopTeleOp(Globals.dt);
         }
     }
 

@@ -28,11 +28,6 @@ import java.util.concurrent.Callable;
 
 @TeleOp(name = "Basic TeleOp", group = "Opmode")
 public class Teleop0 extends BioBuzzOpmode {
-    private boolean aLastPressed = false;
-    private boolean yLastPressed = false;
-    private Ball[] balls = new Ball[4];
-    private boolean wantsToIntake = false;
-    private Map<String, Boolean> debounces;
 
     // Called by the FTC framework when the op mode is initialized
     public void init() {
@@ -44,31 +39,26 @@ public class Teleop0 extends BioBuzzOpmode {
 
     // Called by the FTC framework when the op mode is started
     public void start() {
-        // Nothing for now
+        this.Update();
     }
 
     // Called by the FTC framework when the op mode is looping
     public void loop() {
-        Globals.now = getRuntime();
-        double dt = Globals.now - this.LastLoopTime;
-        this.LastLoopTime = Globals.now;
-
+        double dt = Globals.dt;
         Globals.telemetry.addData("Delta Time", dt);
 
         this.targeting.SetPreparingToFire(gamepad1.left_trigger > 0.5);
-        if (gamepad1.a && !this.aLastPressed) {
-            this.lifter.SetRaised(true);
+        if (gamepad1.aWasPressed()) {
+            this.lifter.SetPosition(Lifter.Position.HIGH);
         }
         if (gamepad1.b) {
             this.targeting.RequestFire();
         }
 //        this.outtake.AddLifterOffset(gamepad2.right_trigger * dt);
 //        this.outtake.AddLifterOffset(-gamepad2.left_trigger * dt);
-        if (gamepad1.y && !this.yLastPressed) {
-            this.lifter.SetRaised(false);
+        if (gamepad1.yWasPressed()) {
+            this.lifter.SetPosition(Lifter.Position.LOW);
         }
-        this.aLastPressed = gamepad1.a;
-        this.yLastPressed = gamepad1.y;
 
 //        if (gamepad1.right_bumper) {
 //            this.conveyor.SetPower(1);
@@ -109,60 +99,7 @@ public class Teleop0 extends BioBuzzOpmode {
 
         Globals.telemetry.addData("Sonar dist", this.sonar.GetDistance());
 
-        this.Update(dt);
-    }
-
-    private void WaitOnNewThread(int waitTimeMillis, Runnable callback) {
-        Thread thread = new Thread(() -> {
-            try {
-                Thread.sleep(waitTimeMillis);
-                callback.run();
-            } catch (Exception e) {
-                System.out.println("Error in WaitOnNewThread: " + e.getMessage());
-            }
-        });
-        thread.start();
-    }
-
-    private void CycleBallsForwards() {
-        if (this.debounces.getOrDefault("CycleBallsForwards", false)) return;
-
-        this.debounces.put("CycleBallsForwards", true);
-
-        this.conveyor.SetPower(1);
-        this.intake.SetPower(1);
-
-        this.WaitOnNewThread(200, () -> {
-            this.intake.SetPower(0);
-        });
-
-        this.WaitOnNewThread(1000, () -> {
-            this.conveyor.SetPower(-1);
-
-            // Move the balls forwards in the array
-            Ball lastBall = this.balls[3];
-            for (int i = 3; i > 0; i--) {
-                this.balls[i].MoveForwards();
-                this.balls[i] = this.balls[i - 1];
-            }
-            this.balls[0] = lastBall;
-            lastBall.SetPosition(BallPosition.NONE);
-            lastBall.SetType(BallType.NONE);
-
-            this.WaitOnNewThread(100, () -> {
-                this.conveyor.SetPower(0);
-
-                this.debounces.put("CycleBallsForwards", false);
-            });
-        });
-    }
-
-    private void UpdateIntake() {
-        if (this.balls[0].GetPosition() != BallPosition.NONE) return;
-
-        if (this.wantsToIntake) {
-            this.intake.SetPower(1);
-        }
+        this.Update();
     }
 
     // Called by the FTC framework when the op mode is stopped

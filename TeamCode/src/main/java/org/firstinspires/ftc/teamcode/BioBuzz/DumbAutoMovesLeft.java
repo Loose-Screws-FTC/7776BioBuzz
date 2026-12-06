@@ -4,29 +4,24 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 @Autonomous(name = "Dumb Auto Moves Left", group = "Opmode")
 public class DumbAutoMovesLeft extends BioBuzzOpmode {
-    private double LastLoopTime = 0.0;
-    private double startTime = 0.0;
+    private double loopStartTime;
 
     // Called by the FTC framework when the op mode is initialized
     public void init() {
-        this.LastLoopTime = getRuntime();
-
         this.Setup(false);
     }
 
     // Called by the FTC framework when the op mode is started
     public void start() {
-        this.startTime = getRuntime();
+        this.Update();
+        loopStartTime = Globals.now;
     }
 
     // Called by the FTC framework when the op mode is looping
     public void loop() {
-        double timeNow = getRuntime();
-        double dt = (timeNow - this.LastLoopTime) / 1000.0;
-        this.LastLoopTime = timeNow;
-        double loopRunTime = timeNow - this.startTime;
+        Globals.telemetry.addData("Delta Time", Globals.dt);
 
-        Globals.telemetry.addData("Delta Time", dt);
+        double loopRunTime = Globals.now - loopStartTime;
 
         if (loopRunTime < 0.4) {
             this.drive.DriveFieldSpace(0, 0.2, 0);
@@ -42,7 +37,7 @@ public class DumbAutoMovesLeft extends BioBuzzOpmode {
 //        Globals.telemetry.addData("Odometry Y", this.odometry.GetPosition().GetY());
 //        Globals.telemetry.addData("Odometry Yaw", this.odometry.GetYaw());
 
-        this.Update(dt);
+        this.Update();
     }
 
     // Called by the FTC framework when the op mode is stopped

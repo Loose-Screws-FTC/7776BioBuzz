@@ -35,7 +35,7 @@ public class Swivel {
     public void SetTargetAngle(double angle) {
         if (angle < MIN_ANGLE) angle = MIN_ANGLE;
         if (angle > MAX_ANGLE) angle = MAX_ANGLE;
-        this.targetAngle = angle * pointsPerRadian;
+        this.targetAngle = angle;
     }
 
     public double GetAngularVelocity() {
@@ -43,18 +43,8 @@ public class Swivel {
     }
 
     public void Update() {
-        /*
-        double currentPosition = this.GetCurrentPosition();
-        double error = this.targetPosition - currentPosition;
-
-        double kP = 0.01;
-        double power = kP * error;
-
-        power = Math.max(-1.0, Math.min(1.0, power));
-
-        this.swivelMotor.setPower(power);
-         */
-        this.swivelMotor.setTargetPosition((int)this.targetAngle);
+        int targetPosition = (int)(this.targetAngle * pointsPerRadian);
+        this.swivelMotor.setTargetPosition(targetPosition);
     }
 
     public void Stop() {

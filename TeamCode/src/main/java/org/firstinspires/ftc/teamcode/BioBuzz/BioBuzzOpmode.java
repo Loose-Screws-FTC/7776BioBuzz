@@ -155,18 +155,22 @@ public abstract class BioBuzzOpmode extends OpMode {
         return odometry;
     }
 
-    public void Update(double dt) {
+    public void Update() {
+        Globals.now = getRuntime();
+        Globals.dt = Globals.now - this.LastLoopTime;
+        this.LastLoopTime = Globals.now;
+
         this.transfer.Update();
         this.targeting.Update();
-        this.drive.Update(dt);
-        this.outtake.Update(dt);
+        this.drive.Update();
+        this.outtake.Update();
         this.lifter.Update();
         this.odometry.Update();
         this.hood.Update();
         this.conveyor.Update();
         this.intake.Update();
         this.colorSensors.Update();
-        this.ramp.Update(dt);
+        this.ramp.Update();
         this.swivel.Update();
         Globals.telemetry.update();
     }
