@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import java.util.HashMap;
 import java.util.Map;
 
-public class ColorSensors {
+public class ColorSensors implements Component {
     Map<SensorPosition, SensorRecord> sensors = new HashMap<>();
 
     public void RegisterSensor(SensorPosition position, SensorRecord sensor) {
@@ -30,4 +30,6 @@ public class ColorSensors {
         if (sensor == null) return BallType.NONE;
         return sensor.GetBall(position);
     }
+
+    public void Stop() {}
 }

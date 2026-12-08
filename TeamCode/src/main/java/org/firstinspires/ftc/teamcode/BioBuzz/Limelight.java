@@ -6,7 +6,7 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 
 import java.util.List;
 
-public class Limelight {
+public class Limelight implements Component {
     private Limelight3A camera;
 
     public void Setup(Limelight3A camera) {
@@ -34,4 +34,10 @@ public class Limelight {
             return new Vector2(tag.getTargetXPixels(), tag.getTargetYPixels());
         return new Vector2(0, 0);
     }
+
+    public void Update() {
+
+    }
+
+    public void Stop() {}
 }

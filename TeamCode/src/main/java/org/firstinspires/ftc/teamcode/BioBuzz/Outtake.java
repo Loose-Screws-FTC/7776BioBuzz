@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
-public class Outtake {
+public class Outtake implements Component {
     private static final double RPMToPPS = 28.0 / 60.0;
     // complete guess
     private static final double powerPerRPM = 0.1 / 6000.0;

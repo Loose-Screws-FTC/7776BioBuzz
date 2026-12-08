@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import java.util.Set;
 
 @Config
-public class IntakeRamp {
+public class IntakeRamp implements Component {
     public static double BaseFF = 0;
     public static double RotFF = 0.05;
     public static int RAMP_EXTEND_TICKS = 11500;

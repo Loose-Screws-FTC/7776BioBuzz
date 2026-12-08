@@ -42,13 +42,6 @@ public class DumbAutoMovesLeft extends BioBuzzOpmode {
 
     // Called by the FTC framework when the op mode is stopped
     public void stop() {
-        this.drive.Stop();
-//        this.swivel.Stop();
-//        this.intake.Stop();
-//        this.outtake.Stop();
-//        this.conveyor.Stop();
-
-        Globals.telemetry.addData("Status", "Stopped");
-        Globals.telemetry.update();
+        this.Stop();
     }
 }

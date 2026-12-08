@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.configuration.ConfigurationType;
 import com.qualcomm.robotcore.hardware.configuration.typecontainers.MotorConfigurationType;
 
-public class Intake {
+public class Intake implements Component {
     private static final double MIN_INTAKE_POSITION = 0;
     private static final double MAX_INTAKE_POSITION = 570;
 

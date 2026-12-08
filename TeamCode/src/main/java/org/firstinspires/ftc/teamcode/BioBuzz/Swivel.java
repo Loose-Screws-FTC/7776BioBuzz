@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-public class Swivel {
+public class Swivel implements Component {
     private final static double MIN_ANGLE = Math.toRadians(-30);
     private final static double MAX_ANGLE = Math.toRadians(-30);
     // get a real value for this number

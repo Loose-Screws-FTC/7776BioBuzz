@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
-public class Odometry {
+public class Odometry implements Component {
     private DcMotor pod0; // x at yaw 0
     private DcMotor pod1; // y at yaw 0
     private double pod0DistAwayFromCenter = 0.0;
@@ -64,4 +64,6 @@ public class Odometry {
     public double GetYaw() {
         return this.imu.getRobotYawPitchRollAngles().getYaw();
     }
+
+    public void Stop() {}
 }

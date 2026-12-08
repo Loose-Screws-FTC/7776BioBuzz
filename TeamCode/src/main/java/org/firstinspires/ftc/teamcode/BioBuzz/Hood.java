@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.qualcomm.robotcore.hardware.Servo;
 
-public class Hood {
+public class Hood implements Component {
     private static final double MIN_TILT = 0.34;
     private static final double MAX_TILT = 0.75;
 

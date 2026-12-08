@@ -13,6 +13,9 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class BioBuzzOpmode extends OpMode {
     public Drive drive;
     public Intake intake;
@@ -28,7 +31,10 @@ public abstract class BioBuzzOpmode extends OpMode {
 
     public TargetingHandler targeting;
     public TransferHandler transfer;
+
     public Sonar sonar;
+
+    List<Component> components;
 
     protected double LastLoopTime = 0.0;
 
@@ -53,6 +59,20 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel, drive);
         this.transfer = new TransferHandler(colorSensors, conveyor, intake, lifter, ramp);
         this.sonar = this.SetupSonar();
+        this.components = new ArrayList<>();
+        this.components.add(targeting);
+        this.components.add(transfer);
+        this.components.add(drive);
+        this.components.add(swivel);
+        this.components.add(hood);
+        this.components.add(intake);
+        this.components.add(outtake);
+        this.components.add(conveyor);
+        this.components.add(odometry);
+        this.components.add(limelight);
+        this.components.add(colorSensors);
+        this.components.add(ramp);
+        this.components.add(lifter);
     }
 
     protected Sonar SetupSonar() {
@@ -160,18 +180,19 @@ public abstract class BioBuzzOpmode extends OpMode {
         Globals.dt = Globals.now - this.LastLoopTime;
         this.LastLoopTime = Globals.now;
 
-        this.transfer.Update();
-        this.targeting.Update();
-        this.drive.Update();
-        this.outtake.Update();
-        this.lifter.Update();
-        this.odometry.Update();
-        this.hood.Update();
-        this.conveyor.Update();
-        this.intake.Update();
-        this.colorSensors.Update();
-        this.ramp.Update();
-        this.swivel.Update();
+        for (Component component : this.components) {
+            component.Update();
+        }
+
+        Globals.telemetry.update();
+    }
+
+    public void Stop() {
+        for (Component component : this.components) {
+            component.Stop();
+        }
+
+        Globals.telemetry.addData("Status", "Stopped");
         Globals.telemetry.update();
     }
 }

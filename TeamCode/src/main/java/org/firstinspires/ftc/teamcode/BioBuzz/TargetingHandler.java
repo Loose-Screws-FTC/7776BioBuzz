@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.BioBuzz;
 import com.acmerobotics.dashboard.config.Config;
 
 @Config
-public class TargetingHandler {
+public class TargetingHandler implements Component {
     public static double TEMP_RPM = 5000;
     public static double LIFTER_RAISE_TIME = 0.25;
     public static double SAFE_FIRING_VELOCITY = 0.05;
@@ -104,4 +104,6 @@ public class TargetingHandler {
             this.lifter.SetPosition(Lifter.Position.LOW);
         }
     }
+
+    public void Stop() {}
 }

@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-public class Conveyor {
+public class Conveyor implements Component {
     private DcMotor motor;
 
     public void Init(DcMotor _motor) {
@@ -15,7 +15,5 @@ public class Conveyor {
 
     public void Update() {}
 
-    public void Stop() {
-
-    }
+    public void Stop() {}
 }

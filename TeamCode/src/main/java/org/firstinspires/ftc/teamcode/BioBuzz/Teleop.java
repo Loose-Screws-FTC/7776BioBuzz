@@ -1,13 +1,6 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
-import android.app.Activity;
-import android.view.View;
-
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.Callable;
 
 // We need:
 // Driving
@@ -26,8 +19,8 @@ import java.util.concurrent.Callable;
 // Two servos 360deg to lower a ramp to get balls out of the flower
 // In theory: one servo for a flower hood, to make shooter the balls into the flower easier
 
-@TeleOp(name = "Basic TeleOp", group = "Opmode")
-public class Teleop0 extends BioBuzzOpmode {
+@TeleOp(name = "TeleOp", group = "Opmode")
+public class Teleop extends BioBuzzOpmode {
 
     // Called by the FTC framework when the op mode is initialized
     public void init() {
@@ -104,15 +97,6 @@ public class Teleop0 extends BioBuzzOpmode {
 
     // Called by the FTC framework when the op mode is stopped
     public void stop() {
-        this.drive.Stop();
-        this.swivel.Stop();
-        this.hood.Stop();
-        this.intake.Stop();
-        this.outtake.Stop();
-        this.conveyor.Stop();
-        this.ramp.Stop();
-
-        Globals.telemetry.addData("Status", "Stopped");
-        Globals.telemetry.update();
+        this.Stop();
     }
 }

@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AngularVelocity;
 
-public class Drive {
+public class Drive implements Component {
     private static final double TARGET_ANGULAR_VELOCITY = 0.2;
     private static final double BRAKE_TURN_POWER = 0.1;
     private DcMotorEx fl;

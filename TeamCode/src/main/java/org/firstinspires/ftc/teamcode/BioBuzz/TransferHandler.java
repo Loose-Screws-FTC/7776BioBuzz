@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
-public class TransferHandler {
+public class TransferHandler implements Component {
     private final ColorSensors sensors;
     private final Conveyor conveyor;
     private final Intake intake;
