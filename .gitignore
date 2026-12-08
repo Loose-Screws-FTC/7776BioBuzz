@@ -5,4 +5,4 @@ TeamCode/build
 .gradle
 .idea
 /build
-/FtcRobotController/build/generated/source/buildConfig/debug/com/qualcomm/ftcrobotcontroller/BuildConfig.java
+/FtcRobotController/build/
