@@ -81,8 +81,10 @@ public class Teleop extends BioBuzzOpmode {
             this.ramp.Retract();
         }
 
-        this.hood.AdjustPollenCompression(this.gamepad2.left_stick_y * dt);
-        this.hood.AdjustNectarCompression(this.gamepad2.right_stick_y * dt);
+        this.swivel.SetTargetAngle(gamepad2.left_stick_x * 2 * dt + this.swivel.GetTargetAngle());
+
+        this.hood.AdjustPollenCompression(gamepad2.left_stick_y * dt);
+        this.hood.AdjustNectarCompression(gamepad2.right_stick_y * dt);
 
         this.intake.AdjustTargetPosition(gamepad1.right_stick_y * dt * -2000);
 

@@ -56,7 +56,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.colorSensors = this.SetupColorSensors();
         this.ramp = this.SetupIntakeRamp();
         this.lifter = this.SetupLifter();
-        this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel, drive);
+        this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel, odometry);
         this.transfer = new TransferHandler(colorSensors, conveyor, intake, lifter, ramp);
         this.sonar = this.SetupSonar();
         this.components = new ArrayList<>();
@@ -68,11 +68,11 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.components.add(intake);
         this.components.add(outtake);
         this.components.add(conveyor);
-        this.components.add(odometry);
         this.components.add(limelight);
         this.components.add(colorSensors);
         this.components.add(ramp);
         this.components.add(lifter);
+        this.components.add(odometry);
     }
 
     protected Sonar SetupSonar() {

@@ -4,6 +4,10 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
+import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 public class Odometry implements Component {
     private DcMotor pod0; // x at yaw 0
@@ -15,6 +19,8 @@ public class Odometry implements Component {
     private double lastPod1 = 0;
     private double lastYaw = 0;
     private Vector2 currentPosition = new Vector2(0, 0);
+    private YawPitchRollAngles angles = new YawPitchRollAngles(
+            AngleUnit.RADIANS, 0, 0, 0, 0);
 
     public void Init(DcMotor _pod0, DcMotor _pod1, IMU _imu) {
         this.pod0 = _pod0;
@@ -29,12 +35,12 @@ public class Odometry implements Component {
     }
 
     private void UpdatePosition(double d0, double d1, double dYaw, double yaw) {
-        double robotAngle = -Math.toRadians(yaw);
+        double robotAngle = -yaw;
         double tempX = d0 * Math.cos(robotAngle) - d1 * Math.sin(robotAngle);
         double tempY = d0 * Math.sin(robotAngle) + d1 * Math.cos(robotAngle);
 
-        tempX += this.pod0DistAwayFromCenter * Math.toRadians(dYaw);
-        tempY += this.pod1DistAwayFromCenter * Math.toRadians(dYaw);
+        tempX += this.pod0DistAwayFromCenter * dYaw;
+        tempY += this.pod1DistAwayFromCenter * dYaw;
 
         this.currentPosition.AddVector(new Vector2(tempX, tempY));
     }
@@ -42,13 +48,12 @@ public class Odometry implements Component {
     public void Update() {
         double curr0 = this.pod0.getCurrentPosition();
         double curr1 = this.pod1.getCurrentPosition();
-        double currYaw = this.imu.getRobotYawPitchRollAngles().getYaw();
+        angles = this.imu.getRobotYawPitchRollAngles();
+        double currYaw = angles.getYaw();
 
         double d0 = curr0 - this.lastPod0;
         double d1 = curr1 - this.lastPod1;
         double dYaw = currYaw - this.lastYaw;
-
-        dYaw = AngleUnit.normalizeDegrees(dYaw);
 
         UpdatePosition(d0, d1, dYaw, currYaw);
 
@@ -62,7 +67,17 @@ public class Odometry implements Component {
     }
 
     public double GetYaw() {
-        return this.imu.getRobotYawPitchRollAngles().getYaw();
+        return this.angles.getYaw();
+    }
+
+    public void UpdatePose(Pose3D pose) {
+        this.currentPosition.Set(pose.getPosition().x, pose.getPosition().y);
+    }
+
+    public Pose3D GetPose() {
+        Position position = new Position(
+                DistanceUnit.MM, this.currentPosition.GetX(), this.currentPosition.GetY(), 0, 0);
+        return new Pose3D(position, this.angles);
     }
 
     public void Stop() {}

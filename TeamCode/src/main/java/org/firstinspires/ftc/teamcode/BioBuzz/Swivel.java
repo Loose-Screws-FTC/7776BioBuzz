@@ -1,12 +1,16 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+@Config
 public class Swivel implements Component {
-    private final static double MIN_ANGLE = Math.toRadians(-30);
-    private final static double MAX_ANGLE = Math.toRadians(-30);
+    private final static double MIN_ANGLE = Math.toRadians(-180);
+    private final static double MAX_ANGLE = Math.toRadians(180);
     // get a real value for this number
-    private final static double pointsPerRadian = 100;
+    public static double pointsPerRadian = 145.1 / (Math.PI * 2);
 
     DcMotorEx swivelMotor;
     double targetAngle = 0;
@@ -45,6 +49,9 @@ public class Swivel implements Component {
     public void Update() {
         int targetPosition = (int)(this.targetAngle * pointsPerRadian);
         this.swivelMotor.setTargetPosition(targetPosition);
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("swivelangle", Math.toDegrees(this.targetAngle));
+        FtcDashboard.getInstance().sendTelemetryPacket(packet);
     }
 
     public void Stop() {

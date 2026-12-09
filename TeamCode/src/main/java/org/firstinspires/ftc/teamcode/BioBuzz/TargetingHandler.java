@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.acmerobotics.dashboard.config.Config;
 
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+
 @Config
 public class TargetingHandler implements Component {
     public static double TEMP_RPM = 5000;
@@ -16,20 +18,20 @@ public class TargetingHandler implements Component {
     private final Lifter lifter;
     private final Hood hood;
     private final Swivel swivel;
-    private final Drive drive;
+    private final Odometry odometry;
 
     private boolean preparingToFire = false;
     private boolean locatedTag = false;
 
     private double lastOuttakeTime = Double.NEGATIVE_INFINITY;
 
-    public TargetingHandler(Limelight limelight, Outtake outtake, Lifter lifter, Hood hood, Swivel swivel, Drive drive) {
+    public TargetingHandler(Limelight limelight, Outtake outtake, Lifter lifter, Hood hood, Swivel swivel, Odometry odometry) {
         this.limelight = limelight;
         this.outtake = outtake;
         this.lifter = lifter;
         this.hood = hood;
         this.swivel = swivel;
-        this.drive = drive;
+        this.odometry = odometry;
     }
 
     public void SetPreparingToFire(boolean preparing) {
@@ -75,6 +77,12 @@ public class TargetingHandler implements Component {
     }
 
     public void Update() {
+        this.limelight.UpdateYaw(odometry.GetYaw());
+        Pose3D pose = limelight.GetPose();
+        if (pose != null) {
+            this.odometry.UpdatePose(pose);
+        }
+
         this.hood.SetPosition(HoodPosition.FromBallType(Inventory.GetNextBall()));
 
         if (!this.preparingToFire) {
@@ -83,7 +91,8 @@ public class TargetingHandler implements Component {
         }
 
         // TODO: use readings from the limelight to check whether we see a tag
-        locatedTag = true;
+        locatedTag = false;
+
         if (locatedTag) {
             // use the limelight to get the angle to the april tag
             double apriltagAngle = 0;

@@ -4,6 +4,8 @@ import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+
 import java.util.List;
 
 public class Limelight implements Component {
@@ -14,6 +16,11 @@ public class Limelight implements Component {
         if (this.camera == null) return;
         this.camera.pipelineSwitch(1);
         this.camera.start();
+    }
+
+    public void UpdateYaw(double yaw) {
+        if (this.camera == null) return;
+        this.camera.updateRobotOrientation(yaw);
     }
 
     public LLResultTypes.FiducialResult GetAprilTagResult(int tagId) {
@@ -35,9 +42,13 @@ public class Limelight implements Component {
         return new Vector2(0, 0);
     }
 
-    public void Update() {
-
+    public Pose3D GetPose() {
+        if (this.camera == null) return null;
+        LLResult result = this.camera.getLatestResult();
+        return result.getBotpose_MT2();
     }
+
+    public void Update() {}
 
     public void Stop() {}
 }
