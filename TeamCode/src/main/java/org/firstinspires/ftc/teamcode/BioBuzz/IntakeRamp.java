@@ -56,10 +56,8 @@ public class IntakeRamp implements Component {
     public void Update() {
         Globals.telemetry.addData("irf", this.servoController.F);
         Globals.telemetry.addData("intake ramp", this.servoEncoder.getCurrentPosition());
-        TelemetryPacket packet = new TelemetryPacket();
-        packet.put("irf", this.servoController.F);
-        packet.put("irp", this.servoEncoder.getCurrentPosition());
-        FtcDashboard.getInstance().sendTelemetryPacket(packet);
+        Globals.packet.put("irf", this.servoController.F);
+        Globals.packet.put("irp", this.servoEncoder.getCurrentPosition());
         this.servoController.Update(Globals.dt);
     }
     

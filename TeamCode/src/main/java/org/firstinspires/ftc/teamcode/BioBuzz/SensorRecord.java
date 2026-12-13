@@ -50,12 +50,10 @@ public class SensorRecord {
     public BallType GetBall(SensorPosition position) {
         NormalizedRGBA color = sensor.getNormalizedColors();
 
-        TelemetryPacket packet = new TelemetryPacket();
-        packet.put("red " + position.name(), color.red);
-        packet.put("green " + position.name(), color.green);
-        packet.put("blue " + position.name(), color.blue);
-        packet.put("alpha " + position.name(), color.alpha);
-        FtcDashboard.getInstance().sendTelemetryPacket(packet);
+        Globals.packet.put("B " + position.name() + " red", color.red);
+        Globals.packet.put("C " + position.name() + " green", color.green);
+        Globals.packet.put("A " + position.name() + " blue", color.blue);
+        Globals.packet.put("D " + position.name() + " alpha", color.alpha);
 
         return type.GetBall(color);
     }

@@ -1,35 +1,41 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
-import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
-import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 @Config
 public class Swivel implements Component {
-    private final static double MIN_ANGLE = Math.toRadians(-180);
-    private final static double MAX_ANGLE = Math.toRadians(180);
-    // get a real value for this number
-    public static double pointsPerRadian = 145.1 / (Math.PI * 2);
+    private static double MIN_ANGLE = Math.toRadians(-185);
+    private static double MAX_ANGLE = Math.toRadians(185);
+    public static double pointsPerRadian = 145.1 / (Math.PI * 2) * (156.0/24.0);
+    // points per revolution of 1150 rpm gobilda motor converted to radians * tooth ratio of pulley
 
-    DcMotorEx swivelMotor;
+    public static double VelP = 40;
+    public static double VelI = 0;
+    public static double VelD = 0;
+
+    DcMotorEx motor;
+    PIDFController controller;
     double targetAngle = 0;
 
     public void Init(DcMotorEx swivelMotor) {
-        this.swivelMotor = swivelMotor;
+        this.motor = swivelMotor;
 
-        // made up numbers, should be replaced
-        this.swivelMotor.setPositionPIDFCoefficients(15);
-        this.swivelMotor.setVelocityPIDFCoefficients(15, 0, 5, 0);
+        this.controller = new PIDFController(0, 0, 0, 0,
+                () -> -this.motor.getCurrentPosition(),
+                (double power) -> this.motor.setPower(power));
 
-        this.swivelMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-        this.swivelMotor.setTargetPosition(0);
-        this.swivelMotor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
-        this.swivelMotor.setPower(1);
+        this.motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+//        this.motor.setTargetPosition(0);
+//        this.motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
+        this.motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     public double GetCurrentAngle() {
-        return this.swivelMotor.getCurrentPosition() / pointsPerRadian;
+        return this.motor.getCurrentPosition() / pointsPerRadian;
     }
 
     public double GetTargetAngle() {
@@ -37,24 +43,40 @@ public class Swivel implements Component {
     }
 
     public void SetTargetAngle(double angle) {
-        if (angle < MIN_ANGLE) angle = MIN_ANGLE;
-        if (angle > MAX_ANGLE) angle = MAX_ANGLE;
-        this.targetAngle = angle;
+        double currentAngle = this.GetCurrentAngle();
+        double normalizedTarget = AngleUnit.normalizeRadians(angle);
+        double TwoPi = 2 * Math.PI;
+        double revolutions = Math.ceil(Math.abs(currentAngle) / TwoPi);
+        double upperTarget = revolutions * TwoPi + normalizedTarget;
+        double lowerTarget = upperTarget - TwoPi;
+        double upperDeviation = Math.abs(upperTarget - currentAngle);
+        double lowerDeviation = Math.abs(lowerTarget - currentAngle);
+        boolean upperAcceptable = upperTarget <= MAX_ANGLE;
+        boolean lowerAcceptable = lowerTarget >= MIN_ANGLE;
+        if (!lowerAcceptable || (upperDeviation < lowerDeviation && upperAcceptable)) {
+            this.targetAngle = upperTarget;
+        } else {
+            this.targetAngle = lowerTarget;
+        }
     }
 
     public double GetAngularVelocity() {
-        return this.swivelMotor.getVelocity() / pointsPerRadian;
+        return this.motor.getVelocity() / pointsPerRadian;
     }
 
     public void Update() {
-        int targetPosition = (int)(this.targetAngle * pointsPerRadian);
-        this.swivelMotor.setTargetPosition(targetPosition);
-        TelemetryPacket packet = new TelemetryPacket();
-        packet.put("swivelangle", Math.toDegrees(this.targetAngle));
-        FtcDashboard.getInstance().sendTelemetryPacket(packet);
+//        this.motor.setTargetPosition(targetPosition);
+        this.controller.SetTarget(this.targetAngle * pointsPerRadian);
+        this.controller.Update(Globals.dt);
+        Globals.packet.put("swivelpos", this.motor.getCurrentPosition());
+        Globals.packet.put("swiveltarget", this.targetAngle * pointsPerRadian);
+        Globals.packet.put("swivelangle", Math.toDegrees(this.targetAngle));
+        this.controller.P = VelP;
+        this.controller.I = VelI;
+        this.controller.D = VelD;
     }
 
     public void Stop() {
-        this.swivelMotor.setPower(0);
+        this.motor.setPower(0);
     }
 }

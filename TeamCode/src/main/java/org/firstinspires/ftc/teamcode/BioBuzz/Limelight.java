@@ -6,13 +6,12 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 
-import java.util.List;
-
 public class Limelight implements Component {
     private Limelight3A camera;
 
     public void Setup(Limelight3A camera) {
         this.camera = camera;
+        Globals.telemetry.addData("camera", camera);
         if (this.camera == null) return;
         this.camera.pipelineSwitch(1);
         this.camera.start();
@@ -21,6 +20,10 @@ public class Limelight implements Component {
     public void UpdateYaw(double yaw) {
         if (this.camera == null) return;
         this.camera.updateRobotOrientation(yaw);
+    }
+
+    public void UpdatePosition(double swivelAngle) {
+
     }
 
     public LLResultTypes.FiducialResult GetAprilTagResult(int tagId) {

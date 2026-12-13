@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.acmerobotics.dashboard.config.Config;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 
@@ -9,7 +11,7 @@ public class TargetingHandler implements Component {
     public static double TEMP_RPM = 5000;
     public static double LIFTER_RAISE_TIME = 0.25;
     public static double SAFE_FIRING_VELOCITY = 0.05;
-    public static double SAFE_SWIVEL_ANGLE_DEVIATION = Math.toRadians(2);
+    public static double SAFE_SWIVEL_ANGLE_DEVIATION = Math.toRadians(5);
     public static double SAFE_RPM_DEVIATION = 20;
     public static double WARM_RPM = 1000;
 
@@ -77,6 +79,7 @@ public class TargetingHandler implements Component {
     }
 
     public void Update() {
+        this.limelight.UpdatePosition(this.swivel.GetCurrentAngle());
         this.limelight.UpdateYaw(odometry.GetYaw());
         Pose3D pose = limelight.GetPose();
         if (pose != null) {
@@ -90,20 +93,23 @@ public class TargetingHandler implements Component {
             return;
         }
 
-        // TODO: use readings from the limelight to check whether we see a tag
-        locatedTag = false;
+        LLResultTypes.FiducialResult result = limelight.GetAprilTagResult(31);
+        locatedTag = result != null;
+        Globals.packet.put("targetxangle", result != null ? result.getTargetXDegrees() : 0);
 
         if (locatedTag) {
+            Pose3D relativePose = result.getTargetPoseRobotSpace();
             // use the limelight to get the angle to the april tag
-            double apriltagAngle = 0;
+            double apriltagAngle = Math.toRadians(result.getTargetXDegrees());
             // and the distance
-            double apriltagDistance = 0;
+            double relX = relativePose.getPosition().x;
+            double relY = relativePose.getPosition().y;
+            double relZ = relativePose.getPosition().z;
+            double apriltagDistance = Math.sqrt(relX * relX + relY * relY + relZ * relZ);
 
             this.swivel.SetTargetAngle(this.swivel.GetCurrentAngle() + apriltagAngle);
 
             this.outtake.SetOuttakeRPM(ComputeOuttakeRPM(apriltagDistance));
-
-            // TODO: set the hood's tilt
         } else {
             this.outtake.SetOuttakeRPM(WARM_RPM);
         }

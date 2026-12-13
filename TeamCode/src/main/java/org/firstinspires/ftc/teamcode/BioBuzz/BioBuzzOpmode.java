@@ -1,6 +1,9 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.AnalogSensor;
@@ -14,9 +17,12 @@ import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public abstract class BioBuzzOpmode extends OpMode {
+    public List<LynxModule> allHubs = Collections.emptyList();
+
     public Drive drive;
     public Intake intake;
     public Hood hood;
@@ -42,9 +48,16 @@ public abstract class BioBuzzOpmode extends OpMode {
         Globals.telemetry = telemetry;
         Globals.telemetry.addData("Status", "Initialized");
         Globals.telemetry.update();
+        Globals.packet = new TelemetryPacket();
         Globals.voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
         Globals.now = 0;
         Inventory.Clear();
+
+        this.allHubs = hardwareMap.getAll(LynxModule.class);
+        for (LynxModule hub : this.allHubs) {
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+        }
+
         this.drive = this.SetupDrive(teleop);
         this.swivel = this.SetupSwivel();
         this.hood = this.SetupHood();
@@ -180,11 +193,18 @@ public abstract class BioBuzzOpmode extends OpMode {
         Globals.dt = Globals.now - this.LastLoopTime;
         this.LastLoopTime = Globals.now;
 
+        for (LynxModule hub : this.allHubs) {
+            hub.clearBulkCache();
+        }
+
         for (Component component : this.components) {
             component.Update();
         }
 
         Globals.telemetry.update();
+
+        FtcDashboard.getInstance().sendTelemetryPacket(Globals.packet);
+        Globals.packet = new TelemetryPacket();
     }
 
     public void Stop() {
