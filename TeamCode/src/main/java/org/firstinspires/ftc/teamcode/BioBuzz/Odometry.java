@@ -17,8 +17,6 @@ public class Odometry implements Component {
     private IMU imu;
     private double lastPod0 = 0;
     private double lastPod1 = 0;
-    private double lastYaw = 0;
-    private Vector2 currentPosition = new Vector2(0, 0);
     private YawPitchRollAngles angles = new YawPitchRollAngles(
             AngleUnit.RADIANS, 0, 0, 0, 0);
 
@@ -34,7 +32,7 @@ public class Odometry implements Component {
         this.pod1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
-    private void UpdatePosition(double d0, double d1, double dYaw, double yaw) {
+    private Position UpdatePosition(double d0, double d1, double dYaw, double yaw) {
         double robotAngle = -yaw;
         double tempX = d0 * Math.cos(robotAngle) - d1 * Math.sin(robotAngle);
         double tempY = d0 * Math.sin(robotAngle) + d1 * Math.cos(robotAngle);
@@ -42,7 +40,12 @@ public class Odometry implements Component {
         tempX += this.pod0DistAwayFromCenter * dYaw;
         tempY += this.pod1DistAwayFromCenter * dYaw;
 
-        this.currentPosition.AddVector(new Vector2(tempX, tempY));
+        Position lastPosition = this.GetPosition();
+        return new Position(
+                DistanceUnit.MM,
+                lastPosition.x + tempX, lastPosition.y + tempY, 0.0,
+                0
+        );
     }
 
     public void Update() {
@@ -53,31 +56,29 @@ public class Odometry implements Component {
 
         double d0 = curr0 - this.lastPod0;
         double d1 = curr1 - this.lastPod1;
-        double dYaw = currYaw - this.lastYaw;
+        double dYaw = currYaw - Globals.getYaw();
 
-        UpdatePosition(d0, d1, dYaw, currYaw);
+        Position position = this.UpdatePosition(d0, d1, dYaw, currYaw);
 
         this.lastPod0 = curr0;
         this.lastPod1 = curr1;
-        this.lastYaw = currYaw;
+
+        Globals.pose = new Pose3D(
+                position,
+                new YawPitchRollAngles(
+                        AngleUnit.RADIANS,
+                        currYaw, 0.0, 0.0,
+                        0
+                )
+        );
     }
 
-    public Vector2 GetPosition() {
-        return this.currentPosition;
+    public Position GetPosition() {
+        return Globals.pose.getPosition();
     }
 
     public double GetYaw() {
         return this.angles.getYaw();
-    }
-
-    public void UpdatePose(Pose3D pose) {
-        this.currentPosition.Set(pose.getPosition().x, pose.getPosition().y);
-    }
-
-    public Pose3D GetPose() {
-        Position position = new Position(
-                DistanceUnit.MM, this.currentPosition.GetX(), this.currentPosition.GetY(), 0, 0);
-        return new Pose3D(position, this.angles);
     }
 
     public void Stop() {}

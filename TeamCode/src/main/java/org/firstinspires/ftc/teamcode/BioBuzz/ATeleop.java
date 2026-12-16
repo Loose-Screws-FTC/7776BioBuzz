@@ -19,8 +19,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 // Two servos 360deg to lower a ramp to get balls out of the flower
 // In theory: one servo for a flower hood, to make shooter the balls into the flower easier
 
-@TeleOp(name = "TeleOp", group = "Opmode")
-public class Teleop extends BioBuzzOpmode {
+@TeleOp(name = "ATeleop", group = "Opmode")
+public class ATeleop extends BioBuzzOpmode {
 
     // Called by the FTC framework when the op mode is initialized
     public void init() {

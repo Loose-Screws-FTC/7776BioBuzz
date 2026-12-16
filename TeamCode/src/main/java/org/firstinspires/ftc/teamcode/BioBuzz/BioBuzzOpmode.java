@@ -69,7 +69,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.colorSensors = this.SetupColorSensors();
         this.ramp = this.SetupIntakeRamp();
         this.lifter = this.SetupLifter();
-        this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel, odometry);
+        this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel, drive);
         this.transfer = new TransferHandler(colorSensors, conveyor, intake, lifter, ramp);
         this.sonar = this.SetupSonar();
         this.components = new ArrayList<>();
@@ -180,7 +180,7 @@ public abstract class BioBuzzOpmode extends OpMode {
     }
 
     protected Odometry SetupOdometry() {
-        DcMotor pod0 = hardwareMap.get(DcMotor.class, "fl");
+        DcMotor pod0 = hardwareMap.get(DcMotor.class, "fr");
         DcMotor pod1 = hardwareMap.get(DcMotor.class, "br");
         IMU imu = hardwareMap.get(IMU.class, "imu");
         Odometry odometry = new Odometry();
@@ -203,6 +203,14 @@ public abstract class BioBuzzOpmode extends OpMode {
 
         Globals.telemetry.update();
 
+        double x = Globals.pose.getPosition().x;
+        double y = Globals.pose.getPosition().y;
+        Globals.packet.put("x", x);
+        Globals.packet.put("y", y);
+        Globals.packet.put("yaw", Globals.getYaw());
+        Globals.packet.fieldOverlay()
+                .setFill("blue")
+                .fillCircle(x / 25.4, y / 25.4, 1);
         FtcDashboard.getInstance().sendTelemetryPacket(Globals.packet);
         Globals.packet = new TelemetryPacket();
     }

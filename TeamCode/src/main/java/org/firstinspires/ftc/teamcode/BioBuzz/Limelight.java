@@ -33,6 +33,7 @@ public class Limelight implements Component {
             if (tag.getFiducialId() == tagId) {
                 return tag;
             }
+            Globals.packet.put("fps", tag.getRobotPoseFieldSpace().toString());
         }
         return null;
     }
@@ -46,9 +47,15 @@ public class Limelight implements Component {
     }
 
     public Pose3D GetPose() {
-        if (this.camera == null) return null;
+//        if (this.camera == null) return null;
+//        LLResult result = this.camera.getLatestResult();
+//        return result.getBotpose_MT2();
+
         LLResult result = this.camera.getLatestResult();
-        return result.getBotpose_MT2();
+        for (LLResultTypes.FiducialResult tag : result.getFiducialResults()) {
+            Globals.packet.put("fps " + tag.getFiducialId(), tag.getRobotPoseFieldSpace().toString());
+        }
+        return null;
     }
 
     public void Update() {}

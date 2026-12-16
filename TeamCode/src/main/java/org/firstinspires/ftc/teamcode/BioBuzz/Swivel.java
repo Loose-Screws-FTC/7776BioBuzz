@@ -8,8 +8,10 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 @Config
 public class Swivel implements Component {
-    private static double MIN_ANGLE = Math.toRadians(-185);
-    private static double MAX_ANGLE = Math.toRadians(185);
+//    private static double MIN_ANGLE = Math.toRadians(-185);
+//    private static double MAX_ANGLE = Math.toRadians(185);
+    private static double MIN_ANGLE = Math.toRadians(-10);
+    private static double MAX_ANGLE = Math.toRadians(10);
     public static double pointsPerRadian = 145.1 / (Math.PI * 2) * (156.0/24.0);
     // points per revolution of 1150 rpm gobilda motor converted to radians * tooth ratio of pulley
 
@@ -43,21 +45,28 @@ public class Swivel implements Component {
     }
 
     public void SetTargetAngle(double angle) {
-        double currentAngle = this.GetCurrentAngle();
-        double normalizedTarget = AngleUnit.normalizeRadians(angle);
-        double TwoPi = 2 * Math.PI;
-        double revolutions = Math.ceil(Math.abs(currentAngle) / TwoPi);
-        double upperTarget = revolutions * TwoPi + normalizedTarget;
-        double lowerTarget = upperTarget - TwoPi;
-        double upperDeviation = Math.abs(upperTarget - currentAngle);
-        double lowerDeviation = Math.abs(lowerTarget - currentAngle);
-        boolean upperAcceptable = upperTarget <= MAX_ANGLE;
-        boolean lowerAcceptable = lowerTarget >= MIN_ANGLE;
-        if (!lowerAcceptable || (upperDeviation < lowerDeviation && upperAcceptable)) {
-            this.targetAngle = upperTarget;
-        } else {
-            this.targetAngle = lowerTarget;
+        angle = AngleUnit.normalizeRadians(angle);
+        if (angle > MAX_ANGLE) {
+            angle = MAX_ANGLE;
+        } else if (angle < MIN_ANGLE) {
+            angle = MIN_ANGLE;
         }
+        this.targetAngle = angle;
+//        double currentAngle = this.GetCurrentAngle();
+//        double normalizedTarget = AngleUnit.normalizeRadians(angle);
+//        double TwoPi = 2 * Math.PI;
+//        double revolutions = Math.ceil(Math.abs(currentAngle) / TwoPi);
+//        double upperTarget = revolutions * TwoPi + normalizedTarget;
+//        double lowerTarget = upperTarget - TwoPi;
+//        double upperDeviation = Math.abs(upperTarget - currentAngle);
+//        double lowerDeviation = Math.abs(lowerTarget - currentAngle);
+//        boolean upperAcceptable = upperTarget <= MAX_ANGLE;
+//        boolean lowerAcceptable = lowerTarget >= MIN_ANGLE;
+//        if (!lowerAcceptable || (upperDeviation < lowerDeviation && upperAcceptable)) {
+//            this.targetAngle = upperTarget;
+//        } else {
+//            this.targetAngle = lowerTarget;
+//        }
     }
 
     public double GetAngularVelocity() {

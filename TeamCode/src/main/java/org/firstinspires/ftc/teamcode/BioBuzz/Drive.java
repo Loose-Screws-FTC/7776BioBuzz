@@ -125,6 +125,10 @@ public class Drive implements Component {
         return positionalDistance + rotationalDistance;
     }
 
+    public void SetTargetAngle(double angle) {
+        this.targetRotation = angle;
+    }
+
     private double GetFastestRouteToRotation(double targetRotation) {
         double currRot = this.currentRotation;
         Vector2 leftPoint = new Vector2(Math.cos(currRot - 1), Math.sin(currRot - 1));

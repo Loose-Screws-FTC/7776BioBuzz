@@ -4,7 +4,10 @@ import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
 @Config
 public class TargetingHandler implements Component {
@@ -20,20 +23,20 @@ public class TargetingHandler implements Component {
     private final Lifter lifter;
     private final Hood hood;
     private final Swivel swivel;
-    private final Odometry odometry;
+    private final Drive drive;
 
     private boolean preparingToFire = false;
     private boolean locatedTag = false;
 
     private double lastOuttakeTime = Double.NEGATIVE_INFINITY;
 
-    public TargetingHandler(Limelight limelight, Outtake outtake, Lifter lifter, Hood hood, Swivel swivel, Odometry odometry) {
+    public TargetingHandler(Limelight limelight, Outtake outtake, Lifter lifter, Hood hood, Swivel swivel, Drive drive) {
         this.limelight = limelight;
         this.outtake = outtake;
         this.lifter = lifter;
         this.hood = hood;
         this.swivel = swivel;
-        this.odometry = odometry;
+        this.drive = drive;
     }
 
     public void SetPreparingToFire(boolean preparing) {
@@ -78,12 +81,48 @@ public class TargetingHandler implements Component {
         }
     }
 
+    public Position GetHivePosition() {
+        double yOff;
+        switch (Globals.alliance) {
+            case RED:
+                yOff = -336.55;
+                break;
+            case BLUE:
+                yOff = 336.55;
+                break;
+            default:
+                return null;
+        }
+        double xOff;
+        double myX = Globals.pose.getPosition().x;
+        if (myX > 508) {
+            xOff = 355.6;
+        } else if (myX < -508) {
+            xOff = -355.6;
+        } else {
+            return null;
+        }
+        return new Position(
+                DistanceUnit.MM,
+                xOff,
+                yOff,
+                1371.6,
+                0
+        );
+    }
+
     public void Update() {
+        if (lastOuttakeTime + LIFTER_RAISE_TIME < Globals.now) {
+            lastOuttakeTime = Double.NEGATIVE_INFINITY;
+            this.lifter.SetPosition(Lifter.Position.LOW);
+        }
+
         this.limelight.UpdatePosition(this.swivel.GetCurrentAngle());
-        this.limelight.UpdateYaw(odometry.GetYaw());
+        double yaw = Globals.getYaw();
+        this.limelight.UpdateYaw(yaw);
         Pose3D pose = limelight.GetPose();
         if (pose != null) {
-            this.odometry.UpdatePose(pose);
+            Globals.pose = pose;
         }
 
         this.hood.SetPosition(HoodPosition.FromBallType(Inventory.GetNextBall()));
@@ -93,31 +132,42 @@ public class TargetingHandler implements Component {
             return;
         }
 
-        LLResultTypes.FiducialResult result = limelight.GetAprilTagResult(31);
-        locatedTag = result != null;
-        Globals.packet.put("targetxangle", result != null ? result.getTargetXDegrees() : 0);
+        Position hivePos = this.GetHivePosition();
+        if (hivePos != null) {
+            double relX = (hivePos.x - Globals.pose.getPosition().x);
+            double relY = (hivePos.y - Globals.pose.getPosition().y);
 
-        if (locatedTag) {
-            Pose3D relativePose = result.getTargetPoseRobotSpace();
-            // use the limelight to get the angle to the april tag
-            double apriltagAngle = Math.toRadians(result.getTargetXDegrees());
-            // and the distance
-            double relX = relativePose.getPosition().x;
-            double relY = relativePose.getPosition().y;
-            double relZ = relativePose.getPosition().z;
-            double apriltagDistance = Math.sqrt(relX * relX + relY * relY + relZ * relZ);
+            double absAngle = Math.atan2(relY, relX);
+            double swivelAngle = absAngle - Globals.getYaw();
 
-            this.swivel.SetTargetAngle(this.swivel.GetCurrentAngle() + apriltagAngle);
-
-            this.outtake.SetOuttakeRPM(ComputeOuttakeRPM(apriltagDistance));
-        } else {
-            this.outtake.SetOuttakeRPM(WARM_RPM);
+            this.swivel.SetTargetAngle(swivelAngle);
+            this.drive.SetTargetAngle(absAngle);
         }
 
-        if (lastOuttakeTime + LIFTER_RAISE_TIME < Globals.now) {
-            lastOuttakeTime = Double.NEGATIVE_INFINITY;
-            this.lifter.SetPosition(Lifter.Position.LOW);
-        }
+//        LLResultTypes.FiducialResult result = limelight.GetAprilTagResult(31);
+//        locatedTag = result != null;
+//        Globals.packet.put("targetxangle", result != null ? result.getTargetXDegrees() : 0);
+//
+//        if (locatedTag) {
+//            Pose3D relativePose = result.getTargetPoseRobotSpace();
+//            // use the limelight to get the angle to the april tag
+//            double apriltagAngle = Math.toRadians(result.getTargetXDegrees());
+//            // and the distance
+//            double relX = relativePose.getPosition().x;
+//            double relY = relativePose.getPosition().y;
+//            double relZ = relativePose.getPosition().z;
+//            double apriltagDistance = Math.sqrt(relX * relX + relY * relY + relZ * relZ);
+//
+//            double swivelAngle = this.swivel.GetCurrentAngle() + apriltagAngle;
+//            double absAngle = Globals.getYaw() + swivelAngle;
+//
+//            this.swivel.SetTargetAngle(swivelAngle);
+//            this.drive.SetTargetAngle(absAngle);
+//
+//            this.outtake.SetOuttakeRPM(ComputeOuttakeRPM(apriltagDistance));
+//        } else {
+//            this.outtake.SetOuttakeRPM(WARM_RPM);
+//        }
     }
 
     public void Stop() {}
