@@ -54,6 +54,8 @@ public class Hood implements Component {
         this.position = position;
     }
 
+    public void Start() {}
+
     public void Update() {
         switch (position) {
             case NECTAR:

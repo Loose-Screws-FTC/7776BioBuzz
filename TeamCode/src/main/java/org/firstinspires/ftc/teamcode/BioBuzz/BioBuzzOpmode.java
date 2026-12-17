@@ -44,13 +44,14 @@ public abstract class BioBuzzOpmode extends OpMode {
 
     protected double LastLoopTime = 0.0;
 
-    protected void Setup(boolean teleop) {
+    protected void Setup() {
         Globals.telemetry = telemetry;
         Globals.telemetry.addData("Status", "Initialized");
         Globals.telemetry.update();
         Globals.packet = new TelemetryPacket();
         Globals.voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
         Globals.now = 0;
+        Globals.dt = 0;
         Inventory.Clear();
 
         this.allHubs = hardwareMap.getAll(LynxModule.class);
@@ -58,7 +59,7 @@ public abstract class BioBuzzOpmode extends OpMode {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
         }
 
-        this.drive = this.SetupDrive(teleop);
+        this.drive = this.SetupDrive();
         this.swivel = this.SetupSwivel();
         this.hood = this.SetupHood();
         this.intake = this.SetupIntake();
@@ -113,11 +114,11 @@ public abstract class BioBuzzOpmode extends OpMode {
         NormalizedColorSensor sensor2 = hardwareMap.tryGet(NormalizedColorSensor.class, "endcolor");
         ColorSensors colorSensors = new ColorSensors();
         colorSensors.RegisterSensor(SensorPosition.INTAKE,
-                new SensorRecord(sensor0, SensorRecord.DetectType.LIGHT_ON));
+                new SensorRecord(sensor0, SensorRecord.DetectType.V3));
         colorSensors.RegisterSensor(SensorPosition.CONVEYOR_START,
-                new SensorRecord(sensor1, SensorRecord.DetectType.LIGHT_ON));
+                new SensorRecord(sensor1, SensorRecord.DetectType.V2));
         colorSensors.RegisterSensor(SensorPosition.CONVEYOR_END,
-                new SensorRecord(sensor2, SensorRecord.DetectType.LIGHT_ON));
+                new SensorRecord(sensor2, SensorRecord.DetectType.V2));
         return colorSensors;
     }
 
@@ -128,7 +129,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         return limelight;
     }
 
-    protected Drive SetupDrive(boolean teleop) {
+    protected Drive SetupDrive() {
         DcMotorEx fl = (DcMotorEx) hardwareMap.get(DcMotor.class, "fl");
         DcMotorEx fr = (DcMotorEx) hardwareMap.get(DcMotor.class, "fr");
         DcMotorEx bl = (DcMotorEx) hardwareMap.get(DcMotor.class, "bl");
@@ -137,7 +138,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         imu.resetYaw();
 
         Drive drive = new Drive();
-        drive.Init(fl, fr, bl, br, gamepad1, imu, teleop);
+        drive.Init(fl, fr, bl, br, gamepad1, imu);
         return drive;
     }
 
@@ -186,6 +187,20 @@ public abstract class BioBuzzOpmode extends OpMode {
         Odometry odometry = new Odometry();
         odometry.Init(pod0, pod1, imu);
         return odometry;
+    }
+
+    public void Start() {
+        Globals.now = getRuntime();
+
+        for (LynxModule hub : this.allHubs) {
+            hub.clearBulkCache();
+        }
+
+        for (Component component : this.components) {
+            component.Start();
+        }
+
+        this.Update();
     }
 
     public void Update() {

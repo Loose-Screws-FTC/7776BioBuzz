@@ -4,9 +4,14 @@ import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
 public class Limelight implements Component {
+    public static double ACCEPTABLE_PITCH_DEVIATION = Math.toRadians(5);
+
     private Limelight3A camera;
 
     public void Setup(Limelight3A camera) {
@@ -47,16 +52,25 @@ public class Limelight implements Component {
     }
 
     public Pose3D GetPose() {
-//        if (this.camera == null) return null;
-//        LLResult result = this.camera.getLatestResult();
-//        return result.getBotpose_MT2();
-
+        if (this.camera == null) return null;
         LLResult result = this.camera.getLatestResult();
         for (LLResultTypes.FiducialResult tag : result.getFiducialResults()) {
-            Globals.packet.put("fps " + tag.getFiducialId(), tag.getRobotPoseFieldSpace().toString());
+            double myPitch = tag.getRobotPoseFieldSpace().getOrientation()
+                    .getPitch(AngleUnit.RADIANS);
+            if (Math.abs(myPitch) > ACCEPTABLE_PITCH_DEVIATION) {
+                return null;
+            }
         }
-        return null;
+        return result.getBotpose_MT2();
+
+//        LLResult result = this.camera.getLatestResult();
+//        for (LLResultTypes.FiducialResult tag : result.getFiducialResults()) {
+//            Globals.packet.put("fps " + tag.getFiducialId(), tag.getRobotPoseFieldSpace().toString());
+//        }
+//        return null;
     }
+
+    public void Start() {}
 
     public void Update() {}
 

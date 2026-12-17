@@ -18,6 +18,7 @@ public class Globals {
     public static double dt = 0;
     public static Pose3D pose;
     public static Alliance alliance;
+    public static OpmodeType opmodeType;
     public static final double FIELD_SIZE = 3580.0;
 
     public static double getYaw() {

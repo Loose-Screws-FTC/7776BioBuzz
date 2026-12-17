@@ -18,7 +18,6 @@ public class Drive implements Component {
     private DcMotorEx br;
     private Gamepad gamepad1;
     private IMU imu;
-    private boolean runningTeleop = false;
     private boolean slowMode = false;
     private double reduceTwitch = 0.0;
 
@@ -30,14 +29,13 @@ public class Drive implements Component {
     private double currentRotation = 0;
     private AngularVelocity angularVelocity = new AngularVelocity();
 
-    public void Init(DcMotorEx _fl, DcMotorEx _fr, DcMotorEx _bl, DcMotorEx _br, Gamepad _gamepad1, IMU _imu, boolean _runningTeleop) {
+    public void Init(DcMotorEx _fl, DcMotorEx _fr, DcMotorEx _bl, DcMotorEx _br, Gamepad _gamepad1, IMU _imu) {
         this.fl = _fl;
         this.fr = _fr;
         this.bl = _bl;
         this.br = _br;
         this.gamepad1 = _gamepad1;
         this.imu = _imu;
-        this.runningTeleop = _runningTeleop;
 
         this.fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         this.fr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -173,9 +171,11 @@ public class Drive implements Component {
 //        Globals.telemetry.addData("fr (mA)", this.br.getCurrent(CurrentUnit.MILLIAMPS));
     }
 
+    public void Start() {}
+
     public void Update() {
         this.SubLoop();
-        if (runningTeleop) {
+        if (Globals.opmodeType == OpmodeType.TELEOP) {
             this.LoopTeleOp(Globals.dt);
         }
     }

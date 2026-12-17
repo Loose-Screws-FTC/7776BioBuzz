@@ -21,18 +21,20 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp(name = "ATeleop", group = "Opmode")
 public class ATeleop extends BioBuzzOpmode {
+    private boolean multifire = false;
 
     // Called by the FTC framework when the op mode is initialized
     public void init() {
         Globals.gamepad1 = gamepad1;
         Globals.gamepad2 = gamepad2;
+        Globals.opmodeType = OpmodeType.TELEOP;
 
-        this.Setup(true);
+        this.Setup();
     }
 
     // Called by the FTC framework when the op mode is started
     public void start() {
-        this.Update();
+        this.Start();
     }
 
     // Called by the FTC framework when the op mode is looping
@@ -40,11 +42,11 @@ public class ATeleop extends BioBuzzOpmode {
         double dt = Globals.dt;
         Globals.telemetry.addData("Delta Time", dt);
 
-        this.targeting.SetPreparingToFire(gamepad1.left_trigger > 0.5);
+        this.targeting.SetPreparingToFire(gamepad1.left_trigger > 0.5 || multifire);
         if (gamepad1.aWasPressed()) {
             this.lifter.SetPosition(Lifter.Position.HIGH);
         }
-        if (gamepad1.b) {
+        if (gamepad1.b || multifire) {
             this.targeting.RequestFire();
         }
 //        this.outtake.AddLifterOffset(gamepad2.right_trigger * dt);
@@ -93,6 +95,14 @@ public class ATeleop extends BioBuzzOpmode {
 //        Globals.telemetry.addData("Odometry Yaw", this.odometry.GetYaw());
 
         Globals.telemetry.addData("Sonar dist", this.sonar.GetDistance());
+
+        if (gamepad1.guide) {
+            multifire = true;
+        }
+
+        if (multifire && Inventory.TransferCount == 0) {
+            multifire = false;
+        }
 
         this.Update();
     }

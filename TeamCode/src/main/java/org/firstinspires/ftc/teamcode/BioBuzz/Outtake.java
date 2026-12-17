@@ -28,6 +28,8 @@ public class Outtake implements Component {
         this.motor.setVelocity(0);
     }
 
+    public void Start() {}
+
     public double GetOuttakeRPM() {
         return this.motor.getVelocity() / RPMToPPS;
     }

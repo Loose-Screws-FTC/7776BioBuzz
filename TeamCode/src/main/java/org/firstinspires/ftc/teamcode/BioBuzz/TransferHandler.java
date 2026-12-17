@@ -1,13 +1,15 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
 public class TransferHandler implements Component {
+    public static double PARTIAL_LIFT_DELAY = 0.2;
+
     private final ColorSensors sensors;
     private final Conveyor conveyor;
     private final Intake intake;
     private final Lifter lifter;
     private final IntakeRamp ramp;
 
-    private double lifterDownTime = 0;
+    private double partialLiftTime = Double.NaN;
 
     public TransferHandler(ColorSensors sensors, Conveyor conveyor, Intake intake, Lifter lifter, IntakeRamp ramp) {
         this.sensors = sensors;
@@ -16,6 +18,8 @@ public class TransferHandler implements Component {
         this.lifter = lifter;
         this.ramp = ramp;
     }
+
+    public void Start() {}
 
     public void Update() {
         BallType intakeBall = sensors.GetBallAt(SensorPosition.INTAKE);
@@ -39,6 +43,7 @@ public class TransferHandler implements Component {
             if (Inventory.EndBall.IsBall()) {
                 if (Inventory.OuttakeBall == BallType.NONE) {
                     Inventory.OuttakeBall = Inventory.EndBall;
+                    partialLiftTime = Globals.now + PARTIAL_LIFT_DELAY;
                 }
                 Inventory.EndBall = BallType.NONE;
             }
@@ -55,6 +60,19 @@ public class TransferHandler implements Component {
         }
 
         this.conveyor.SetPower(transferring ? 1 : 0);
+
+        if (Inventory.OuttakeBall == BallType.NONE) {
+            this.partialLiftTime = Double.NaN;
+        }
+
+        if (!Double.isNaN(this.partialLiftTime)) {
+            if (Globals.now >= this.partialLiftTime) {
+                if (this.lifter.GetPosition() == Lifter.Position.LOW) {
+                    this.lifter.SetPosition(Lifter.Position.MID);
+                }
+                this.partialLiftTime = Double.NaN;
+            }
+        }
     }
 
     public void Stop() {}

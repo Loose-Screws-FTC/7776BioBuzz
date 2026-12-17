@@ -36,6 +36,10 @@ public class Swivel implements Component {
         this.motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
+    public boolean HasFullRange() {
+        return MIN_ANGLE <= Math.PI && MAX_ANGLE >= Math.PI;
+    }
+
     public double GetCurrentAngle() {
         return this.motor.getCurrentPosition() / pointsPerRadian;
     }
@@ -45,33 +49,38 @@ public class Swivel implements Component {
     }
 
     public void SetTargetAngle(double angle) {
-        angle = AngleUnit.normalizeRadians(angle);
-        if (angle > MAX_ANGLE) {
-            angle = MAX_ANGLE;
-        } else if (angle < MIN_ANGLE) {
-            angle = MIN_ANGLE;
+        if (this.HasFullRange()) {
+            double currentAngle = this.GetCurrentAngle();
+            double normalizedTarget = AngleUnit.normalizeRadians(angle);
+            double TwoPi = 2 * Math.PI;
+            double revolutions = Math.ceil(Math.abs(currentAngle) / TwoPi);
+            double upperTarget = revolutions * TwoPi + normalizedTarget;
+            double lowerTarget = upperTarget - TwoPi;
+            double upperDeviation = Math.abs(upperTarget - currentAngle);
+            double lowerDeviation = Math.abs(lowerTarget - currentAngle);
+            boolean upperAcceptable = upperTarget <= MAX_ANGLE;
+            boolean lowerAcceptable = lowerTarget >= MIN_ANGLE;
+            if (!lowerAcceptable || (upperDeviation < lowerDeviation && upperAcceptable)) {
+                this.targetAngle = upperTarget;
+            } else {
+                this.targetAngle = lowerTarget;
+            }
+        } else {
+            angle = AngleUnit.normalizeRadians(angle);
+            if (angle > MAX_ANGLE) {
+                angle = MAX_ANGLE;
+            } else if (angle < MIN_ANGLE) {
+                angle = MIN_ANGLE;
+            }
+            this.targetAngle = angle;
         }
-        this.targetAngle = angle;
-//        double currentAngle = this.GetCurrentAngle();
-//        double normalizedTarget = AngleUnit.normalizeRadians(angle);
-//        double TwoPi = 2 * Math.PI;
-//        double revolutions = Math.ceil(Math.abs(currentAngle) / TwoPi);
-//        double upperTarget = revolutions * TwoPi + normalizedTarget;
-//        double lowerTarget = upperTarget - TwoPi;
-//        double upperDeviation = Math.abs(upperTarget - currentAngle);
-//        double lowerDeviation = Math.abs(lowerTarget - currentAngle);
-//        boolean upperAcceptable = upperTarget <= MAX_ANGLE;
-//        boolean lowerAcceptable = lowerTarget >= MIN_ANGLE;
-//        if (!lowerAcceptable || (upperDeviation < lowerDeviation && upperAcceptable)) {
-//            this.targetAngle = upperTarget;
-//        } else {
-//            this.targetAngle = lowerTarget;
-//        }
     }
 
     public double GetAngularVelocity() {
         return this.motor.getVelocity() / pointsPerRadian;
     }
+
+    public void Start() {}
 
     public void Update() {
 //        this.motor.setTargetPosition(targetPosition);

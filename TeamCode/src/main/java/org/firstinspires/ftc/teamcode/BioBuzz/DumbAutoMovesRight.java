@@ -8,7 +8,9 @@ public class DumbAutoMovesRight extends BioBuzzOpmode {
 
     // Called by the FTC framework when the op mode is initialized
     public void init() {
-        this.Setup(false);
+        Globals.opmodeType = OpmodeType.AUTO;
+
+        this.Setup();
     }
 
     // Called by the FTC framework when the op mode is started

@@ -53,6 +53,8 @@ public class IntakeRamp implements Component {
         SetPosition(RAMP_EXTEND_TICKS);
     }
 
+    public void Start() {}
+
     public void Update() {
         Globals.telemetry.addData("irf", this.servoController.F);
         Globals.telemetry.addData("intake ramp", this.servoEncoder.getCurrentPosition());

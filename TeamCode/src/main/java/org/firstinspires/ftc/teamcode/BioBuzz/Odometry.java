@@ -32,6 +32,8 @@ public class Odometry implements Component {
         this.pod1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
+    public void Start() {}
+
     private Position UpdatePosition(double d0, double d1, double dYaw, double yaw) {
         double robotAngle = -yaw;
         double tempX = d0 * Math.cos(robotAngle) - d1 * Math.sin(robotAngle);

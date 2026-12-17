@@ -13,6 +13,8 @@ public class Conveyor implements Component {
         this.motor.setPower(power);
     }
 
+    public void Start() {}
+
     public void Update() {}
 
     public void Stop() {}

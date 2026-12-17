@@ -38,6 +38,8 @@ public class Lifter implements Component {
         return this.position;
     }
 
+    public void Start() {}
+
     public void Update() {
         this.leftLifter.setPosition(position.GetPosition());
         this.rightLifter.setPosition(position.GetPosition());

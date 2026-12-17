@@ -19,6 +19,8 @@ public class ColorSensors implements Component {
         this.sensors.put(position, sensor);
     }
 
+    public void Start() {}
+
     public void Update() {}
 
     public SensorRecord GetSensor(SensorPosition position) {

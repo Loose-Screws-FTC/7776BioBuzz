@@ -111,6 +111,8 @@ public class TargetingHandler implements Component {
         );
     }
 
+    public void Start() {}
+
     public void Update() {
         if (lastOuttakeTime + LIFTER_RAISE_TIME < Globals.now) {
             lastOuttakeTime = Double.NEGATIVE_INFINITY;
@@ -141,7 +143,9 @@ public class TargetingHandler implements Component {
             double swivelAngle = absAngle - Globals.getYaw();
 
             this.swivel.SetTargetAngle(swivelAngle);
-            this.drive.SetTargetAngle(absAngle);
+            if (!this.swivel.HasFullRange()) {
+                this.drive.SetTargetAngle(absAngle);
+            }
         }
 
 //        LLResultTypes.FiducialResult result = limelight.GetAprilTagResult(31);

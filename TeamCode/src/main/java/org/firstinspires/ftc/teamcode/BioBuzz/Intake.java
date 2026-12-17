@@ -59,6 +59,8 @@ public class Intake implements Component {
         this.intakeMotor.setPower(power);
     }
 
+    public void Start() {}
+
     public void Update() {
         UpdateIntakeSlidePower();
         this.intakeMotor.setTargetPosition((int)this.targetPosition);
