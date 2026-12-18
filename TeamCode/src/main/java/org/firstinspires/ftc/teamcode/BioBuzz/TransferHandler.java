@@ -55,7 +55,9 @@ public class TransferHandler implements Component {
         boolean anyBalls = Inventory.TransferCount > 0 || intakeBall.IsBall();
 
         boolean transferring = false;
-        if (Inventory.OuttakeBall == BallType.NONE && anyBalls) {
+        if (Inventory.OuttakeBall == BallType.NONE
+                && Inventory.EndBall == BallType.NONE
+                && anyBalls) {
             transferring = true;
         } else if (intakeBall.IsBall()) {
             transferring = true;
