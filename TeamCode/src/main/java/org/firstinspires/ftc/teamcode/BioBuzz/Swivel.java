@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.BioBuzz;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
@@ -32,6 +33,7 @@ public class Swivel implements Component {
 
         this.motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         this.motor.setTargetPosition(0);
+        this.motor.setDirection(DcMotorSimple.Direction.REVERSE);
         this.motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
         this.motor.setPower(1);
 //        this.motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
