@@ -45,6 +45,7 @@ public class ATeleop extends BioBuzzOpmode {
         this.targeting.SetPreparingToFire(gamepad1.left_trigger > 0.5 || multifire);
         if (gamepad1.aWasPressed()) {
             this.lifter.SetPosition(Lifter.Position.HIGH);
+            Inventory.RemoveOuttakeBall();
         }
         if (gamepad1.b || multifire) {
             this.targeting.RequestFire();
