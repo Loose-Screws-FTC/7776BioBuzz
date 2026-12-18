@@ -11,8 +11,9 @@ import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
 @Config
 public class TargetingHandler implements Component {
-    public static double TEMP_RPM = 5000;
-    public static double LIFTER_RAISE_TIME = 0.25;
+    public static double TEMP_RPM = 3700;
+    public static double TEMP_TILT = 0.57;
+    public static double LIFTER_RAISE_TIME = 0.5;
     public static double SAFE_FIRING_VELOCITY = 0.05;
     public static double SAFE_SWIVEL_ANGLE_DEVIATION = Math.toRadians(5);
     public static double SAFE_RPM_DEVIATION = 20;
@@ -27,8 +28,9 @@ public class TargetingHandler implements Component {
 
     private boolean preparingToFire = false;
     private boolean locatedTag = false;
+    private boolean atRPM = false;
 
-    private double lastOuttakeTime = Double.NEGATIVE_INFINITY;
+    private double lastOuttakeTime = Double.NaN;
 
     public TargetingHandler(Limelight limelight, Outtake outtake, Lifter lifter, Hood hood, Swivel swivel, Drive drive) {
         this.limelight = limelight;
@@ -37,6 +39,7 @@ public class TargetingHandler implements Component {
         this.hood = hood;
         this.swivel = swivel;
         this.drive = drive;
+
     }
 
     public void SetPreparingToFire(boolean preparing) {
@@ -54,9 +57,8 @@ public class TargetingHandler implements Component {
         double swivelAngleDeviation = Math.abs(this.swivel.GetCurrentAngle() - this.swivel.GetTargetAngle());
         Globals.telemetry.addData("swivel deviation", swivelAngleDeviation);
         if (swivelAngleDeviation > SAFE_SWIVEL_ANGLE_DEVIATION) return false;
-        double RPMDeviation = Math.abs(this.outtake.GetOuttakeRPM() - this.outtake.GetTargetRPM());
-        Globals.telemetry.addData("RPMDeviation", RPMDeviation);
-        if (RPMDeviation > SAFE_RPM_DEVIATION) return false;
+        Globals.telemetry.addData("atRPM", this.atRPM);
+        if (!atRPM) return false;
         Globals.telemetry.addData("actuating", this.hood.IsActuating());
         if (this.hood.IsActuating()) return false;
         boolean lifterRaised = this.lifter.GetPosition() == Lifter.Position.HIGH;
@@ -73,12 +75,16 @@ public class TargetingHandler implements Component {
         }
     }
 
-    private double ComputeOuttakeRPM(double apriltagDistance) {
+    private double ComputeOuttakeRPM(double dist) {
         if (Inventory.GetNextBall().IsNectar()) {
             return TEMP_RPM;
         } else {
             return TEMP_RPM;
         }
+    }
+
+    private double ComputeHoodTilt(double dist) {
+        return TEMP_TILT;
     }
 
     public Position GetHivePosition() {
@@ -114,39 +120,52 @@ public class TargetingHandler implements Component {
     public void Start() {}
 
     public void Update() {
+        this.atRPM = false;
+
         if (lastOuttakeTime + LIFTER_RAISE_TIME < Globals.now) {
-            lastOuttakeTime = Double.NEGATIVE_INFINITY;
+            lastOuttakeTime = Double.NaN;
             this.lifter.SetPosition(Lifter.Position.LOW);
         }
 
-        this.limelight.UpdatePosition(this.swivel.GetCurrentAngle());
-        double yaw = Globals.getYaw();
-        this.limelight.UpdateYaw(yaw);
-        Pose3D pose = limelight.GetPose();
+        this.limelight.UpdateYaws(Globals.getYaw(), this.swivel.GetCurrentAngle());
+        Pose3D pose = this.limelight.GetPose();
         if (pose != null) {
             Globals.pose = pose;
         }
 
         this.hood.SetPosition(HoodPosition.FromBallType(Inventory.GetNextBall()));
 
-        if (!this.preparingToFire) {
-            this.outtake.SetOuttakeRPM(0);
-            return;
-        }
-
         Position hivePos = this.GetHivePosition();
         if (hivePos != null) {
             double relX = (hivePos.x - Globals.pose.getPosition().x);
             double relY = (hivePos.y - Globals.pose.getPosition().y);
 
+            double apriltagDistance = Math.hypot(relX, relY);
             double absAngle = Math.atan2(relY, relX);
             double swivelAngle = absAngle - Globals.getYaw();
 
             this.swivel.SetTargetAngle(swivelAngle);
-            if (!this.swivel.HasFullRange()) {
+            if (!this.swivel.HasFullRange() && this.preparingToFire) {
                 this.drive.SetTargetAngle(absAngle);
             }
+
+            this.hood.SetTilt(this.ComputeHoodTilt(apriltagDistance));
+
+            Globals.packet.put("apriltagDistance", apriltagDistance);
+
+            double targetRPM = this.ComputeOuttakeRPM(apriltagDistance);
+            if (this.preparingToFire) {
+                this.outtake.SetOuttakeRPM(targetRPM);
+                double RPMDeviation = Math.abs(this.outtake.GetOuttakeRPM() - targetRPM);
+                this.atRPM = RPMDeviation <= SAFE_RPM_DEVIATION;
+            } else {
+                this.outtake.SetOuttakeRPM(0);
+            }
         }
+
+        Globals.packet.put("outtake RPM", this.outtake.GetOuttakeRPM());
+
+        locatedTag = true;
 
 //        LLResultTypes.FiducialResult result = limelight.GetAprilTagResult(31);
 //        locatedTag = result != null;

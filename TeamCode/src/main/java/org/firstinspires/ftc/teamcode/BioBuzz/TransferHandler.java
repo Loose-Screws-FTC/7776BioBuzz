@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
+import com.acmerobotics.dashboard.config.Config;
+
+@Config
 public class TransferHandler implements Component {
     public static double PARTIAL_LIFT_DELAY = 0.2;
 
@@ -27,8 +30,6 @@ public class TransferHandler implements Component {
         BallType endBall = sensors.GetBallAt(SensorPosition.CONVEYOR_END);
         BallType startBall = sensors.GetBallAt(SensorPosition.CONVEYOR_START);
 
-        Globals.telemetry.addData("count", Inventory.TransferCount);
-
         if (startBall.IsBall()) {
             if (Inventory.StartBall == BallType.NONE) {
                 Inventory.AddStartBall(startBall);
@@ -48,6 +49,8 @@ public class TransferHandler implements Component {
                 Inventory.EndBall = BallType.NONE;
             }
         }
+
+        Globals.packet.put("intakeBall", intakeBall);
 
         boolean anyBalls = Inventory.TransferCount > 0 || intakeBall.IsBall();
 

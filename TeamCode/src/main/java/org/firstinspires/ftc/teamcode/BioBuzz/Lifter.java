@@ -11,7 +11,7 @@ public class Lifter implements Component {
 
     public enum Position {
         LOW(1),
-        MID(0.9),
+        MID(0.83),
         HIGH(0.8);
 
         private final double position;

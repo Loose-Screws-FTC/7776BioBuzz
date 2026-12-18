@@ -28,7 +28,7 @@ public class IntakeRamp implements Component {
         servoEncoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         servoController = new PIDFController(
-                -0.0001, 0, 0, 0.1,
+                -0.0001, 0, 0, 0,
                 () -> this.servoEncoder.getCurrentPosition(),
                 (double power) -> this.servo.setPower(power)
         );
@@ -53,7 +53,9 @@ public class IntakeRamp implements Component {
         SetPosition(RAMP_EXTEND_TICKS);
     }
 
-    public void Start() {}
+    public void Start() {
+        this.SetPosition(0);
+    }
 
     public void Update() {
         Globals.telemetry.addData("irf", this.servoController.F);

@@ -27,7 +27,7 @@ public class Blue1Init extends BioBuzzOpmode {
                 )
         );
 
-        this.Setup(true);
+        this.Setup();
     }
 
     public void start() {

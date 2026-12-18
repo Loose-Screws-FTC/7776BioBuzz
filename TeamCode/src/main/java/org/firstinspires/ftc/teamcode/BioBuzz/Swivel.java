@@ -8,10 +8,10 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 @Config
 public class Swivel implements Component {
-//    private static double MIN_ANGLE = Math.toRadians(-185);
-//    private static double MAX_ANGLE = Math.toRadians(185);
-    private static double MIN_ANGLE = Math.toRadians(-10);
-    private static double MAX_ANGLE = Math.toRadians(10);
+    public static double MIN_ANGLE = Math.toRadians(0);
+    public static double MAX_ANGLE = Math.toRadians(0);
+//    public static double MIN_ANGLE = Math.toRadians(-180);
+//    public static double MAX_ANGLE = Math.toRadians(180);
     public static double pointsPerRadian = 145.1 / (Math.PI * 2) * (156.0/24.0);
     // points per revolution of 1150 rpm gobilda motor converted to radians * tooth ratio of pulley
 
@@ -37,7 +37,7 @@ public class Swivel implements Component {
     }
 
     public boolean HasFullRange() {
-        return MIN_ANGLE <= Math.PI && MAX_ANGLE >= Math.PI;
+        return MIN_ANGLE <= -Math.PI && MAX_ANGLE >= Math.PI;
     }
 
     public double GetCurrentAngle() {

@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 @Config
 public class SensorRecord {
     public static double BALL_V2_ALPHA_CUTOFF = 0.013;
-    public static double BALL_V3_ALPHA_CUTOFF = 0.013;
+    public static double BALL_V3_ALPHA_CUTOFF = 0.06;
     public static double NECTAR_BLUE_MULTIPLIER = 1.5;
     public static double NECTAR_RED_MULTIPLIER = 1.5;
 //    public static double BALL_LIGHT_OFF_ALPHA_CUTOFF = 0.0007;

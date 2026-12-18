@@ -56,7 +56,7 @@ public class Drive implements Component {
     }
 
     private double ComputeTurnPower(double angleDeviation) {
-        return angleDeviation * 0.35;
+        return angleDeviation * 0.8;
     }
 
     public void DriveFieldSpace(double fieldX, double fieldY, double rotation) {

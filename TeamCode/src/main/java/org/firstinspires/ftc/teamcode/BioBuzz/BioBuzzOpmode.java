@@ -23,6 +23,8 @@ import java.util.List;
 public abstract class BioBuzzOpmode extends OpMode {
     public List<LynxModule> allHubs = Collections.emptyList();
 
+    public OngoingSteps ongoing;
+
     public Drive drive;
     public Intake intake;
     public Hood hood;
@@ -59,6 +61,7 @@ public abstract class BioBuzzOpmode extends OpMode {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
         }
 
+        this.ongoing = new OngoingSteps();
         this.drive = this.SetupDrive();
         this.swivel = this.SetupSwivel();
         this.hood = this.SetupHood();
@@ -74,6 +77,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.transfer = new TransferHandler(colorSensors, conveyor, intake, lifter, ramp);
         this.sonar = this.SetupSonar();
         this.components = new ArrayList<>();
+        this.components.add(ongoing);
         this.components.add(targeting);
         this.components.add(transfer);
         this.components.add(drive);

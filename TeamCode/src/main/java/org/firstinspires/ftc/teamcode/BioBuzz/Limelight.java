@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
@@ -9,26 +10,27 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
+@Config
 public class Limelight implements Component {
-    public static double ACCEPTABLE_PITCH_DEVIATION = Math.toRadians(5);
-
     private Limelight3A camera;
+    private double baseYaw = 0;
+    private double swivelYaw = 0;
 
     public void Setup(Limelight3A camera) {
         this.camera = camera;
         Globals.telemetry.addData("camera", camera);
         if (this.camera == null) return;
-        this.camera.pipelineSwitch(1);
+        if (!this.camera.pipelineSwitch(0)) {
+            throw new HardwareException("pipeline switch failed");
+        }
         this.camera.start();
     }
 
-    public void UpdateYaw(double yaw) {
+    public void UpdateYaws(double base, double swivel) {
         if (this.camera == null) return;
-        this.camera.updateRobotOrientation(yaw);
-    }
-
-    public void UpdatePosition(double swivelAngle) {
-
+        this.baseYaw = base;
+        this.swivelYaw = swivel;
+//        this.camera.updateRobotOrientation(base + swivel);
     }
 
     public LLResultTypes.FiducialResult GetAprilTagResult(int tagId) {
@@ -53,16 +55,21 @@ public class Limelight implements Component {
 
     public Pose3D GetPose() {
         if (this.camera == null) return null;
+//        for (LLResultTypes.FiducialResult tag : result.getFiducialResults()) {
+//            double myPitch = tag.get().getOrientation()
+//                    .getPitch(AngleUnit.RADIANS);
+//            Globals.packet.put("myPose " + tag.getFiducialId(), tag.getRobotPoseFieldSpace());
+//            if (Math.abs(myPitch) > ACCEPTABLE_PITCH_DEVIATION) {
+//                return null;
+//            }
+//        }
+//        Globals.packet.put("poseMT", result.getBotpose());
+//        Globals.packet.put("poseMT2", result.getBotpose_MT2());
         LLResult result = this.camera.getLatestResult();
-        for (LLResultTypes.FiducialResult tag : result.getFiducialResults()) {
-            double myPitch = tag.getRobotPoseFieldSpace().getOrientation()
-                    .getPitch(AngleUnit.RADIANS);
-            if (Math.abs(myPitch) > ACCEPTABLE_PITCH_DEVIATION) {
-                return null;
-            }
-        }
-        return result.getBotpose_MT2();
-
+        Pose3D pose = result.getBotpose();
+        Position position = pose.getPosition().toUnit(DistanceUnit.MM);
+        if (position.x == 0 && position.y == 0) return null;
+        return new Pose3D(position, pose.getOrientation());
 //        LLResult result = this.camera.getLatestResult();
 //        for (LLResultTypes.FiducialResult tag : result.getFiducialResults()) {
 //            Globals.packet.put("fps " + tag.getFiducialId(), tag.getRobotPoseFieldSpace().toString());

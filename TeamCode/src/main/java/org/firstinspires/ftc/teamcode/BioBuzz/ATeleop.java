@@ -94,7 +94,7 @@ public class ATeleop extends BioBuzzOpmode {
 //        Globals.telemetry.addData("Odometry Y", this.odometry.GetPosition().GetY());
 //        Globals.telemetry.addData("Odometry Yaw", this.odometry.GetYaw());
 
-        Globals.telemetry.addData("Sonar dist", this.sonar.GetDistance());
+        Globals.packet.put("Sonar dist", this.sonar.GetDistance());
 
         if (gamepad1.guide) {
             multifire = true;

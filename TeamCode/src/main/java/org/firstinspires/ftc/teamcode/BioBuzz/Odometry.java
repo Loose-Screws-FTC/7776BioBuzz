@@ -51,28 +51,28 @@ public class Odometry implements Component {
     }
 
     public void Update() {
-        double curr0 = this.pod0.getCurrentPosition();
-        double curr1 = this.pod1.getCurrentPosition();
+//        double curr0 = this.pod0.getCurrentPosition();
+//        double curr1 = this.pod1.getCurrentPosition();
         angles = this.imu.getRobotYawPitchRollAngles();
         double currYaw = angles.getYaw();
-
-        double d0 = curr0 - this.lastPod0;
-        double d1 = curr1 - this.lastPod1;
-        double dYaw = currYaw - Globals.getYaw();
-
-        Position position = this.UpdatePosition(d0, d1, dYaw, currYaw);
-
-        this.lastPod0 = curr0;
-        this.lastPod1 = curr1;
-
-        Globals.pose = new Pose3D(
-                position,
-                new YawPitchRollAngles(
-                        AngleUnit.RADIANS,
-                        currYaw, 0.0, 0.0,
-                        0
-                )
-        );
+//
+//        double d0 = curr0 - this.lastPod0;
+//        double d1 = curr1 - this.lastPod1;
+//        double dYaw = currYaw - Globals.getYaw();
+//
+//        Position position = this.UpdatePosition(d0, d1, dYaw, currYaw);
+//
+//        this.lastPod0 = curr0;
+//        this.lastPod1 = curr1;
+//
+//        Globals.pose = new Pose3D(
+//                position,
+//                new YawPitchRollAngles(
+//                        AngleUnit.RADIANS,
+//                        currYaw, 0.0, 0.0,
+//                        0
+//                )
+//        );
     }
 
     public Position GetPosition() {

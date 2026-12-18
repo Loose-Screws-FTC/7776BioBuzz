@@ -27,6 +27,14 @@ public class OngoingSteps implements Component {
 
     public void AddStep(Step step) {
         step.Start(this);
-        this.inProgress.add(step)
+        this.inProgress.add(step);
+    }
+
+    public boolean IsInProgress(Step step) {
+        return this.inProgress.contains(step);
+    }
+
+    public boolean IsCompleted(Step step) {
+        return this.completed.contains(step);
     }
 }

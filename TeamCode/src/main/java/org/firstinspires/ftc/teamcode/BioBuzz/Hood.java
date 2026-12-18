@@ -21,8 +21,11 @@ public class Hood implements Component {
     }
 
     public void AdjustTilt(double amount) {
-        this.targetTilt += amount;
-        this.targetTilt = Math.min(Math.max(this.targetTilt, MIN_TILT), MAX_TILT);
+        this.SetTilt(this.targetTilt + amount);
+    }
+
+    public void SetTilt(double tilt) {
+        this.targetTilt = Math.min(Math.max(tilt, MIN_TILT), MAX_TILT);
     }
 
     // currently a stub, could be a heuristic
