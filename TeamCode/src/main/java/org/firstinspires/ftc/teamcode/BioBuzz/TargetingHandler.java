@@ -50,8 +50,9 @@ public class TargetingHandler implements Component {
         if (!this.preparingToFire) return false;
         Globals.telemetry.addData("preparing", true);
         if (!locatedTag) return false;
-        Globals.telemetry.addData("outtake ball", Inventory.OuttakeBall);
-        if (Inventory.OuttakeBall == BallType.NONE) return false;
+        boolean noOuttakeBalls = Inventory.OuttakeBalls.isEmpty();
+        Globals.telemetry.addData("noOuttakeBalls", noOuttakeBalls);
+        if (noOuttakeBalls) return false;
         Globals.telemetry.addData("swivel velocity", Math.abs(this.swivel.GetAngularVelocity()));
         if (Math.abs(this.swivel.GetAngularVelocity()) > SAFE_FIRING_VELOCITY) return false;
         double swivelAngleDeviation = Math.abs(this.swivel.GetCurrentAngle() - this.swivel.GetTargetAngle());

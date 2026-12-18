@@ -42,10 +42,8 @@ public class TransferHandler implements Component {
             Inventory.EndBall = endBall;
         } else {
             if (Inventory.EndBall.IsBall()) {
-                if (Inventory.OuttakeBall == BallType.NONE) {
-                    Inventory.OuttakeBall = Inventory.EndBall;
-                    partialLiftTime = Globals.now + PARTIAL_LIFT_DELAY;
-                }
+                Inventory.OuttakeBalls.add(Inventory.EndBall);
+                partialLiftTime = Globals.now + PARTIAL_LIFT_DELAY;
                 Inventory.EndBall = BallType.NONE;
             }
         }
@@ -55,9 +53,7 @@ public class TransferHandler implements Component {
         boolean anyBalls = Inventory.TransferCount > 0 || intakeBall.IsBall();
 
         boolean transferring = false;
-        if (Inventory.OuttakeBall == BallType.NONE
-                && Inventory.EndBall == BallType.NONE
-                && anyBalls) {
+        if (Inventory.OuttakeBalls.isEmpty() && anyBalls) {
             transferring = true;
         } else if (intakeBall.IsBall()) {
             transferring = true;
@@ -66,7 +62,7 @@ public class TransferHandler implements Component {
 
         this.conveyor.SetPower(transferring ? 1 : 0);
 
-        if (Inventory.OuttakeBall == BallType.NONE) {
+        if (Inventory.OuttakeBalls.isEmpty()) {
             this.partialLiftTime = Double.NaN;
         }
 

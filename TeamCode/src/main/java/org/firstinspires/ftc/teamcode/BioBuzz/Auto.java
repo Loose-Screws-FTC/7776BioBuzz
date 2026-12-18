@@ -16,7 +16,7 @@ public class Auto extends BioBuzzOpmode {
         this.Setup();
 
         Inventory.StartBall = BallType.POLLEN;
-        Inventory.OuttakeBall = BallType.POLLEN;
+        Inventory.OuttakeBalls.add(BallType.POLLEN);
         Inventory.EndBall = BallType.POLLEN;
         Inventory.TransferCount = 4;
     }
