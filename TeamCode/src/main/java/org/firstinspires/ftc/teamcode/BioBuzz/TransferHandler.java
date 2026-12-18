@@ -50,12 +50,6 @@ public class TransferHandler implements Component {
             }
         }
 
-        Globals.packet.put("intakeBall", intakeBall);
-        Globals.packet.put("outtakeBalls", Inventory.OuttakeBalls.stream()
-                .map((type) -> type.toString())
-                .collect(Collectors.joining(", ")));
-        Globals.packet.put("transferCount", Inventory.TransferCount);
-
         boolean anyBalls = Inventory.TransferCount > 0 || intakeBall.IsBall();
 
         int knownCount = Inventory.OuttakeBalls.size()
@@ -84,6 +78,13 @@ public class TransferHandler implements Component {
                 this.partialLiftTime = Double.NaN;
             }
         }
+
+        Globals.packet.put("intakeBall", intakeBall);
+        Globals.packet.put("outtakeBalls", Inventory.OuttakeBalls.stream()
+                .map((type) -> type.toString())
+                .collect(Collectors.joining(", ")));
+        Globals.packet.put("endBall", Inventory.EndBall);
+        Globals.packet.put("transferCount", Inventory.TransferCount);
     }
 
     public void Stop() {}
