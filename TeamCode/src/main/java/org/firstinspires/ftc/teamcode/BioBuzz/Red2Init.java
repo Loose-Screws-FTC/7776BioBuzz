@@ -13,18 +13,8 @@ public class Red2Init extends BioBuzzOpmode {
     public void init() {
         Globals.alliance = Alliance.RED;
         Globals.pose = new Pose3D(
-                new Position(
-                        DistanceUnit.MM,
-                        0,
-                        0,
-                        0,
-                        0
-                ),
-                new YawPitchRollAngles(
-                        AngleUnit.DEGREES,
-                        90, 0, 0,
-                        0
-                )
+                Utils.Pos2D(0, 0),
+                Utils.YawAngles(Math.toRadians(90))
         );
 
         this.Setup();

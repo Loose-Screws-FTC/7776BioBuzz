@@ -6,7 +6,7 @@ import com.acmerobotics.dashboard.config.Config;
 public class TransferHandler implements Component {
     public static double PARTIAL_LIFT_DELAY = 0.2;
 
-    private final ColorSensors sensors;
+    private final BallSensors sensors;
     private final Conveyor conveyor;
     private final Intake intake;
     private final Lifter lifter;
@@ -14,7 +14,7 @@ public class TransferHandler implements Component {
 
     private double partialLiftTime = Double.NaN;
 
-    public TransferHandler(ColorSensors sensors, Conveyor conveyor, Intake intake, Lifter lifter, IntakeRamp ramp) {
+    public TransferHandler(BallSensors sensors, Conveyor conveyor, Intake intake, Lifter lifter, IntakeRamp ramp) {
         this.sensors = sensors;
         this.conveyor = conveyor;
         this.intake = intake;

@@ -6,15 +6,19 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.AnalogInput;
-import com.qualcomm.robotcore.hardware.AnalogSensor;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
+import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -33,7 +37,7 @@ public abstract class BioBuzzOpmode extends OpMode {
     public Odometry odometry;
     public Swivel swivel;
     public Limelight limelight;
-    public ColorSensors colorSensors;
+    public BallSensors ballSensors;
     public IntakeRamp ramp;
     public Lifter lifter;
 
@@ -47,6 +51,10 @@ public abstract class BioBuzzOpmode extends OpMode {
     protected double LastLoopTime = 0.0;
 
     protected void Setup() {
+        if (Globals.pose == null) {
+            Globals.pose = new Pose3D(new Position(), Utils.YawAngles(0));
+        }
+        Globals.opmode = this;
         Globals.telemetry = telemetry;
         Globals.telemetry.addData("Status", "Initialized");
         Globals.telemetry.update();
@@ -70,13 +78,14 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.conveyor = this.SetupConveyor();
         this.odometry = this.SetupOdometry();
         this.limelight = this.SetupLimelight();
-        this.colorSensors = this.SetupColorSensors();
+        this.ballSensors = this.SetupBallSensors();
         this.ramp = this.SetupIntakeRamp();
         this.lifter = this.SetupLifter();
         this.targeting = new TargetingHandler(limelight, outtake, lifter, hood, swivel, drive);
-        this.transfer = new TransferHandler(colorSensors, conveyor, intake, lifter, ramp);
+        this.transfer = new TransferHandler(ballSensors, conveyor, intake, lifter, ramp);
         this.sonar = this.SetupSonar();
         this.components = new ArrayList<>();
+        this.components.add(odometry);
         this.components.add(ongoing);
         this.components.add(targeting);
         this.components.add(transfer);
@@ -87,10 +96,9 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.components.add(outtake);
         this.components.add(conveyor);
         this.components.add(limelight);
-        this.components.add(colorSensors);
+        this.components.add(ballSensors);
         this.components.add(ramp);
         this.components.add(lifter);
-        this.components.add(odometry);
     }
 
     protected Sonar SetupSonar() {
@@ -112,18 +120,18 @@ public abstract class BioBuzzOpmode extends OpMode {
         return new IntakeRamp(rampServo, rampServoEncoder);
     }
 
-    protected ColorSensors SetupColorSensors() {
-        NormalizedColorSensor sensor0 = hardwareMap.tryGet(NormalizedColorSensor.class, "intakecolor");
+    protected BallSensors SetupBallSensors() {
+        DistanceSensor sensor0 = hardwareMap.tryGet(DistanceSensor.class, "intakecolor");
         NormalizedColorSensor sensor1 = hardwareMap.tryGet(NormalizedColorSensor.class, "startcolor");
         NormalizedColorSensor sensor2 = hardwareMap.tryGet(NormalizedColorSensor.class, "endcolor");
-        ColorSensors colorSensors = new ColorSensors();
-        colorSensors.RegisterSensor(SensorPosition.INTAKE,
-                new SensorRecord(sensor0, SensorRecord.DetectType.V3));
-        colorSensors.RegisterSensor(SensorPosition.CONVEYOR_START,
-                new SensorRecord(sensor1, SensorRecord.DetectType.V2));
-        colorSensors.RegisterSensor(SensorPosition.CONVEYOR_END,
-                new SensorRecord(sensor2, SensorRecord.DetectType.V2));
-        return colorSensors;
+        BallSensors ballSensors = new BallSensors();
+        ballSensors.RegisterSensor(SensorPosition.INTAKE,
+                new BallDistanceSensor(sensor0));
+        ballSensors.RegisterSensor(SensorPosition.CONVEYOR_START,
+                new BallColorSensor(sensor1, BallColorSensor.DetectType.V2));
+        ballSensors.RegisterSensor(SensorPosition.CONVEYOR_END,
+                new BallColorSensor(sensor2, BallColorSensor.DetectType.V2));
+        return ballSensors;
     }
 
     protected Limelight SetupLimelight() {
@@ -190,6 +198,7 @@ public abstract class BioBuzzOpmode extends OpMode {
         IMU imu = hardwareMap.get(IMU.class, "imu");
         Odometry odometry = new Odometry();
         odometry.Init(pod0, pod1, imu);
+        odometry.SetYawOffset(Globals.getYaw());
         return odometry;
     }
 

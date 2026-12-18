@@ -11,6 +11,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 public class Globals {
+    public static BioBuzzOpmode opmode;
     public static Telemetry telemetry;
     public static Gamepad gamepad1 = null;
     public static Gamepad gamepad2 = null;
@@ -18,10 +19,9 @@ public class Globals {
     public static TelemetryPacket packet = new TelemetryPacket();
     public static double now = 0;
     public static double dt = 0;
-    public static Pose3D pose = new Pose3D(new Position(),
-            new YawPitchRollAngles(AngleUnit.RADIANS, 0, 0, 0, 0));
+    public static Pose3D pose;
     public static Alliance alliance = Alliance.RED;
-    public static OpmodeType opmodeType = OpmodeType.TELEOP;
+    public static OpmodeType opmodeType;
     public static final double FIELD_SIZE = 3580.0;
 
     public static double getYaw() {

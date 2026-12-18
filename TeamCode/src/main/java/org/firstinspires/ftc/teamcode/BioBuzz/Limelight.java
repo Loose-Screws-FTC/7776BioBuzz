@@ -5,16 +5,15 @@ import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
 @Config
 public class Limelight implements Component {
+    public static double SwivelOffset = 55.835;
+
     private Limelight3A camera;
-    private double baseYaw = 0;
-    private double swivelYaw = 0;
 
     public void Setup(Limelight3A camera) {
         this.camera = camera;
@@ -26,10 +25,9 @@ public class Limelight implements Component {
         this.camera.start();
     }
 
-    public void UpdateYaws(double base, double swivel) {
+    public void UpdateAngle(double swivel) {
         if (this.camera == null) return;
-        this.baseYaw = base;
-        this.swivelYaw = swivel;
+//        this.swivelYaw = swivel;
 //        this.camera.updateRobotOrientation(base + swivel);
     }
 
@@ -69,7 +67,11 @@ public class Limelight implements Component {
         Pose3D pose = result.getBotpose();
         Position position = pose.getPosition().toUnit(DistanceUnit.MM);
         if (position.x == 0 && position.y == 0) return null;
-        return new Pose3D(position, pose.getOrientation());
+        double yaw = Globals.getYaw();
+        return new Pose3D(Utils.Pos2D(
+                position.x + SwivelOffset * Math.cos(yaw),
+                position.y + SwivelOffset * Math.sin(yaw)
+        ), Globals.pose.getOrientation());
 //        LLResult result = this.camera.getLatestResult();
 //        for (LLResultTypes.FiducialResult tag : result.getFiducialResults()) {
 //            Globals.packet.put("fps " + tag.getFiducialId(), tag.getRobotPoseFieldSpace().toString());

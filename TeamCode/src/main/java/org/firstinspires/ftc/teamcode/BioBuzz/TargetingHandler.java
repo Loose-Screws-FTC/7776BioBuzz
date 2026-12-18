@@ -127,7 +127,7 @@ public class TargetingHandler implements Component {
             this.lifter.SetPosition(Lifter.Position.LOW);
         }
 
-        this.limelight.UpdateYaws(Globals.getYaw(), this.swivel.GetCurrentAngle());
+        this.limelight.UpdateAngle(this.swivel.GetCurrentAngle());
         Pose3D pose = this.limelight.GetPose();
         if (pose != null) {
             Globals.pose = pose;

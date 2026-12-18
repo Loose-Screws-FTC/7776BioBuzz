@@ -37,4 +37,11 @@ public class OngoingSteps implements Component {
     public boolean IsCompleted(Step step) {
         return this.completed.contains(step);
     }
+
+    public void Terminate(Step step) {
+        if (this.inProgress.remove(step)) {
+            this.completed.add(step);
+            step.Stop(this);
+        }
+    }
 }

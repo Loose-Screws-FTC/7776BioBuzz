@@ -1,20 +1,18 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
-import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
-import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 
 @Config
-public class SensorRecord {
+public class BallColorSensor implements BallSensor {
     public static double BALL_V2_ALPHA_CUTOFF = 0.013;
     public static double BALL_V3_ALPHA_CUTOFF = 0.06;
     public static double NECTAR_BLUE_MULTIPLIER = 1.5;
     public static double NECTAR_RED_MULTIPLIER = 1.5;
 //    public static double BALL_LIGHT_OFF_ALPHA_CUTOFF = 0.0007;
-    NormalizedColorSensor sensor;
-    DetectType type;
+    private final NormalizedColorSensor sensor;
+    private final DetectType type;
 
     public enum DetectType {
         V2,
@@ -52,7 +50,7 @@ public class SensorRecord {
         }
     }
 
-    public SensorRecord(NormalizedColorSensor sensor, DetectType type) {
+    public BallColorSensor(NormalizedColorSensor sensor, DetectType type) {
         this.sensor = sensor;
         this.type = type;
     }
