@@ -54,8 +54,13 @@ public class TransferHandler implements Component {
         Globals.packet.put("outtakeBalls", Inventory.OuttakeBalls.stream()
                 .map((type) -> type.toString())
                 .collect(Collectors.joining(", ")));
+        Globals.packet.put("transferCount", Inventory.TransferCount);
 
         boolean anyBalls = Inventory.TransferCount > 0 || intakeBall.IsBall();
+
+        int knownCount = Inventory.OuttakeBalls.size()
+                + (Inventory.EndBall.IsBall() ? 1 : 0);
+        Inventory.TransferCount = Math.max(knownCount, Inventory.TransferCount);
 
         boolean transferring = false;
         if (Inventory.OuttakeBalls.isEmpty() && anyBalls) {
