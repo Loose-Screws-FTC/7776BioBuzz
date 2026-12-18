@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 
 @Config
 public class TransferHandler implements Component {
-    public static double PARTIAL_LIFT_DELAY = 0.2;
+    public static double PARTIAL_LIFT_DELAY = 0.5;
 
     private final BallSensors sensors;
     private final Conveyor conveyor;
