@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.Servo;
 
+@Config
 public class Hood implements Component {
     private static final double MIN_TILT = 0.34;
     private static final double MAX_TILT = 0.75;
@@ -10,8 +12,8 @@ public class Hood implements Component {
     private Servo compressionServo;
     private double targetTilt = MIN_TILT;
 
-    private double pollenCompression = 0.35;
-    private double nectarCompression = 0.7;
+    public static double pollenCompression = 0.35;
+    public static double nectarCompression = 0.7;
     private HoodPosition position = HoodPosition.POLLEN;
 
 
@@ -46,11 +48,11 @@ public class Hood implements Component {
     }
 
     public void AdjustPollenCompression(double amount) {
-        this.pollenCompression += amount;
+        pollenCompression += amount;
     }
 
     public void AdjustNectarCompression(double amount) {
-        this.nectarCompression += amount;
+        nectarCompression += amount;
     }
 
     public void SetPosition(HoodPosition position) {
