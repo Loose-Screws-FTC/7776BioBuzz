@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.acmerobotics.dashboard.config.Config;
 
+import java.util.stream.Collectors;
+
 @Config
 public class TransferHandler implements Component {
     public static double PARTIAL_LIFT_DELAY = 0.2;
@@ -49,6 +51,9 @@ public class TransferHandler implements Component {
         }
 
         Globals.packet.put("intakeBall", intakeBall);
+        Globals.packet.put("outtakeBalls", Inventory.OuttakeBalls.stream()
+                .map((type) -> type.toString())
+                .collect(Collectors.joining(", ")));
 
         boolean anyBalls = Inventory.TransferCount > 0 || intakeBall.IsBall();
 
