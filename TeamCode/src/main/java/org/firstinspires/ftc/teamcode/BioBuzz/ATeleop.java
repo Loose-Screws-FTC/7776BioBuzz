@@ -43,7 +43,7 @@ public class ATeleop extends BioBuzzOpmode {
         Globals.telemetry.addData("Delta Time", dt);
 
         this.targeting.SetPreparingToFire(gamepad1.left_trigger > 0.5 || multifire);
-        if (gamepad1.aWasPressed()) {
+        if (gamepad1.yWasPressed()) {
             this.lifter.SetPosition(Lifter.Position.HIGH);
             Inventory.RemoveOuttakeBall();
         }
@@ -52,7 +52,7 @@ public class ATeleop extends BioBuzzOpmode {
         }
 //        this.outtake.AddLifterOffset(gamepad2.right_trigger * dt);
 //        this.outtake.AddLifterOffset(-gamepad2.left_trigger * dt);
-        if (gamepad1.yWasPressed()) {
+        if (gamepad1.aWasPressed()) {
             this.lifter.SetPosition(Lifter.Position.LOW);
         }
 

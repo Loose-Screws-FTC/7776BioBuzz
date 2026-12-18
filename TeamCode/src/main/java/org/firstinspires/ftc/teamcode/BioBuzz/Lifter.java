@@ -10,9 +10,9 @@ public class Lifter implements Component {
     private Position position = Position.LOW;
 
     public enum Position {
-        LOW(1),
+        LOW(0.9),
         MID(0.83),
-        HIGH(0.8);
+        HIGH(0.2);
 
         private final double position;
 
