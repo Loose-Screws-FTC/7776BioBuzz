@@ -240,10 +240,15 @@ public abstract class BioBuzzOpmode extends OpMode {
         double y = Globals.pose.getPosition().y;
         Globals.packet.put("x", x);
         Globals.packet.put("y", y);
-        Globals.packet.put("yaw", Globals.getYaw());
+        double yaw = Globals.getYaw();
+        Globals.packet.put("yaw", yaw);
         Globals.packet.fieldOverlay()
                 .setFill("blue")
-                .fillCircle(x / 25.4, y / 25.4, 1);
+                .fillCircle(x / 25.4, y / 25.4, 1)
+                .setStroke("blue")
+                .strokeLine(x / 25.4, y / 25.4,
+                        x / 25.4 + Math.cos(yaw * 3),
+                        y / 25.4 + Math.sin(yaw) * 3);
         FtcDashboard.getInstance().sendTelemetryPacket(Globals.packet);
         Globals.packet = new TelemetryPacket();
     }
