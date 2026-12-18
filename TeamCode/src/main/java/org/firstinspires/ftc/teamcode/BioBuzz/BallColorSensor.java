@@ -6,8 +6,8 @@ import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 
 @Config
 public class BallColorSensor implements BallSensor {
-    public static double BALL_V2_ALPHA_CUTOFF = 0.005;
-    public static double BALL_V3_ALPHA_CUTOFF = 0.06;
+    public static double BALL_NEAR_ALPHA_CUTOFF = 0.1;
+    public static double BALL_FAR_ALPHA_CUTOFF = 0.005;
     public static double NECTAR_BLUE_MULTIPLIER = 1.5;
     public static double NECTAR_RED_MULTIPLIER = 1.5;
 //    public static double BALL_LIGHT_OFF_ALPHA_CUTOFF = 0.0007;
@@ -15,17 +15,17 @@ public class BallColorSensor implements BallSensor {
     private final DetectType type;
 
     public enum DetectType {
-        V2,
-        V3;
+        NEAR,
+        FAR;
 
         public BallType GetBall(NormalizedRGBA color) {
             double cutoff;
             switch (this) {
-            case V2:
-                cutoff = BALL_V2_ALPHA_CUTOFF;
+            case NEAR:
+                cutoff = BALL_NEAR_ALPHA_CUTOFF;
                 break;
-            case V3:
-                cutoff = BALL_V3_ALPHA_CUTOFF;
+            case FAR:
+                cutoff = BALL_FAR_ALPHA_CUTOFF;
                 break;
             default:
                 return null;

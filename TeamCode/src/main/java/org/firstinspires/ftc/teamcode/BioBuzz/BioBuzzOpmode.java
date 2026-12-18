@@ -133,9 +133,9 @@ public abstract class BioBuzzOpmode extends OpMode {
         ballSensors.RegisterSensor(SensorPosition.INTAKE,
                 new BallDistanceSensor(sensor0));
         ballSensors.RegisterSensor(SensorPosition.CONVEYOR_START,
-                new BallColorSensor(sensor1, BallColorSensor.DetectType.V2));
+                new BallColorSensor(sensor1, BallColorSensor.DetectType.NEAR));
         ballSensors.RegisterSensor(SensorPosition.CONVEYOR_END,
-                new BallColorSensor(sensor2, BallColorSensor.DetectType.V2));
+                new BallColorSensor(sensor2, BallColorSensor.DetectType.FAR));
         return ballSensors;
     }
 
