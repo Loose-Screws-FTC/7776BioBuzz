@@ -69,6 +69,7 @@ public class Drive implements Component {
             turnPower = rotation;
             targetRotation = Double.NaN;
         } else if (!Double.isNaN(targetRotation)) {
+            Globals.packet.put("targetRotation", targetRotation);
             double angleDeviation = AngleUnit.normalizeRadians(currRot - targetRotation);
             turnPower = ComputeTurnPower(angleDeviation);
         } else {
@@ -159,8 +160,8 @@ public class Drive implements Component {
                 }
             }
         } else {
-            this.HaltMotors();
-            return;
+            driveInput = new Vector2(0, 0);
+            turnInput = 0;
         }
 
         driveInput.MultiplyScalar(this.reduceTwitch);

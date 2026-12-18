@@ -70,9 +70,9 @@ public class Hood implements Component {
         }
 
         this.tiltServo.setPosition(targetTilt);
-        Globals.telemetry.addData("target hood angle", GetTilt());
-        Globals.telemetry.addData("pollen compression", pollenCompression);
-        Globals.telemetry.addData("nectar compression", nectarCompression);
+//        Globals.telemetry.addData("target hood angle", GetTilt());
+//        Globals.telemetry.addData("pollen compression", pollenCompression);
+//        Globals.telemetry.addData("nectar compression", nectarCompression);
     }
 
     public void Stop() {}

@@ -21,7 +21,7 @@ public class Odometry implements Component {
     private IMU imu;
     private double lastPod0 = 0;
     private double lastPod1 = 0;
-    private double yawOffset = 0;
+    public static double yawOffset = 0;
 
     public void Init(DcMotor _pod0, DcMotor _pod1, IMU _imu) {
         this.pod0 = _pod0;
@@ -33,6 +33,8 @@ public class Odometry implements Component {
 
         this.pod0.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         this.pod1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        yawOffset = 0;
     }
 
     public void Start() {}
@@ -78,8 +80,8 @@ public class Odometry implements Component {
         );
     }
 
-    public void SetYawOffset(double yawOffset) {
-        this.yawOffset = yawOffset;
+    public void SetYawOffset(double offset) {
+        yawOffset = offset;
     }
 
     public void Stop() {}
