@@ -12,6 +12,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Position;
 @Config
 public class Limelight implements Component {
     public static double SwivelOffset = 55.835;
+    public static double Z_ALLOWED_MARGIN = 20.0;
 
     private Limelight3A camera;
 
@@ -66,6 +67,8 @@ public class Limelight implements Component {
         LLResult result = this.camera.getLatestResult();
         Pose3D pose = result.getBotpose();
         Position position = pose.getPosition().toUnit(DistanceUnit.MM);
+        Globals.packet.put("MTpos", position);
+        if (Math.abs(position.z) > Z_ALLOWED_MARGIN) return null;
         if (position.x == 0 && position.y == 0) return null;
         double yaw = Globals.getYaw();
         return new Pose3D(Utils.Pos2D(
