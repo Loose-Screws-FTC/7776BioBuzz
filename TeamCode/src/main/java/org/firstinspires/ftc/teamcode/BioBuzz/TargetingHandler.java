@@ -136,7 +136,12 @@ public class TargetingHandler implements Component {
         this.hood.SetPosition(HoodPosition.FromBallType(Inventory.GetNextBall()));
 
         Position hivePos = this.GetHivePosition();
+        double targetRPM;
         if (hivePos != null) {
+            Globals.packet.fieldOverlay()
+                    .setFill("yellow")
+                    .fillCircle(hivePos.x / 25.4, hivePos.y / 25.4, 1);
+
             double relX = (hivePos.x - Globals.pose.getPosition().x);
             double relY = (hivePos.y - Globals.pose.getPosition().y);
 
@@ -153,15 +158,18 @@ public class TargetingHandler implements Component {
 
             Globals.packet.put("apriltagDistance", apriltagDistance);
 
-            double targetRPM = this.ComputeOuttakeRPM(apriltagDistance);
             if (this.preparingToFire) {
-                this.outtake.SetOuttakeRPM(targetRPM);
+                targetRPM = this.ComputeOuttakeRPM(apriltagDistance);
                 double RPMDeviation = Math.abs(this.outtake.GetOuttakeRPM() - targetRPM);
                 this.atRPM = RPMDeviation <= SAFE_RPM_DEVIATION;
             } else {
-                this.outtake.SetOuttakeRPM(0);
+                targetRPM = 0;
             }
+        } else {
+            targetRPM = this.preparingToFire ? WARM_RPM : 0;
         }
+
+        this.outtake.SetOuttakeRPM(targetRPM);
 
         Globals.packet.put("outtake RPM", this.outtake.GetOuttakeRPM());
 

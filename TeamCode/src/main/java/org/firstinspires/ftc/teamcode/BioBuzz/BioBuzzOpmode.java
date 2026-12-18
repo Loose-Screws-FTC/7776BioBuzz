@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.lynx.LynxModule;
@@ -24,7 +25,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+@Config
 public abstract class BioBuzzOpmode extends OpMode {
+    public static double defaultYaw = 0;
+
     public List<LynxModule> allHubs = Collections.emptyList();
 
     public OngoingSteps ongoing;
@@ -52,7 +56,8 @@ public abstract class BioBuzzOpmode extends OpMode {
 
     protected void Setup() {
         if (Globals.pose == null) {
-            Globals.pose = new Pose3D(new Position(), Utils.YawAngles(0));
+            Globals.pose = new Pose3D(new Position(),
+                    Utils.YawAngles(Math.toRadians(defaultYaw)));
         }
         Globals.opmode = this;
         Globals.telemetry = telemetry;
