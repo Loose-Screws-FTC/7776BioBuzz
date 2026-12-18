@@ -5,23 +5,30 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 @Config
 public class Lifter implements Component {
+    public static double LOW_POS = 0.9;
+    public static double MID_POS = 0.83;
+    public static double HIGH_POS = 0.2;
+
     private final Servo leftLifter;
     private final Servo rightLifter;
     private Position position = Position.LOW;
 
     public enum Position {
-        LOW(0.9),
-        MID(0.83),
-        HIGH(0.2);
-
-        private final double position;
-
-        Position(double position) {
-            this.position = position;
-        }
+        LOW,
+        MID,
+        HIGH;
 
         public double GetPosition() {
-            return this.position;
+            switch (this) {
+                case LOW:
+                    return LOW_POS;
+                case MID:
+                    return MID_POS;
+                case HIGH:
+                    return HIGH_POS;
+                default:
+                    return Double.NaN;
+            }
         }
     }
 
