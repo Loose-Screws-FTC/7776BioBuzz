@@ -8,8 +8,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 @Config
 public class Swivel implements Component {
-    public static double MIN_ANGLE = Math.toRadians(0);
-    public static double MAX_ANGLE = Math.toRadians(0);
+    public static double MIN_ANGLE = Math.toRadians(-15);
+    public static double MAX_ANGLE = Math.toRadians(15);
 //    public static double MIN_ANGLE = Math.toRadians(-180);
 //    public static double MAX_ANGLE = Math.toRadians(180);
     public static double pointsPerRadian = 145.1 / (Math.PI * 2) * (156.0/24.0);
@@ -31,9 +31,10 @@ public class Swivel implements Component {
                 (double power) -> this.motor.setPower(power));
 
         this.motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-//        this.motor.setTargetPosition(0);
-//        this.motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
-        this.motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        this.motor.setTargetPosition(0);
+        this.motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
+        this.motor.setPower(1);
+//        this.motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     public boolean HasFullRange() {
@@ -83,15 +84,16 @@ public class Swivel implements Component {
     public void Start() {}
 
     public void Update() {
-//        this.motor.setTargetPosition(targetPosition);
-        this.controller.SetTarget(this.targetAngle * pointsPerRadian);
-        this.controller.Update(Globals.dt);
+        double targetPosition = this.targetAngle * pointsPerRadian;
+        this.motor.setTargetPosition((int)targetPosition);
+//        this.controller.SetTarget();
+//        this.controller.Update(Globals.dt);
         Globals.packet.put("swivelpos", this.motor.getCurrentPosition());
-        Globals.packet.put("swiveltarget", this.targetAngle * pointsPerRadian);
+        Globals.packet.put("swiveltarget", targetPosition);
         Globals.packet.put("swivelangle", Math.toDegrees(this.targetAngle));
-        this.controller.P = VelP;
-        this.controller.I = VelI;
-        this.controller.D = VelD;
+//        this.controller.P = VelP;
+//        this.controller.I = VelI;
+//        this.controller.D = VelD;
     }
 
     public void Stop() {
