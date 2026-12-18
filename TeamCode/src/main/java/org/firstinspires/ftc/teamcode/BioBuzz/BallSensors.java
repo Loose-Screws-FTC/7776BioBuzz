@@ -14,12 +14,12 @@ public class BallSensors implements Component {
 
     public void Update() {}
 
-    public BallColorSensor GetSensor(SensorPosition position) {
+    public BallSensor GetSensor(SensorPosition position) {
         return this.sensors.get(position);
     }
 
     public BallType GetBallAt(SensorPosition position) {
-        BallColorSensor sensor = GetSensor(position);
+        BallSensor sensor = GetSensor(position);
         if (sensor == null) return BallType.NONE;
         return sensor.GetBall(position);
     }
