@@ -247,7 +247,7 @@ public abstract class BioBuzzOpmode extends OpMode {
                 .fillCircle(x / 25.4, y / 25.4, 1)
                 .setStroke("blue")
                 .strokeLine(x / 25.4, y / 25.4,
-                        x / 25.4 + Math.cos(yaw * 3),
+                        x / 25.4 + Math.cos(yaw) * 3,
                         y / 25.4 + Math.sin(yaw) * 3);
         FtcDashboard.getInstance().sendTelemetryPacket(Globals.packet);
         Globals.packet = new TelemetryPacket();
