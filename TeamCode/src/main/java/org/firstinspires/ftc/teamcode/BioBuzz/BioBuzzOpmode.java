@@ -258,6 +258,10 @@ public abstract class BioBuzzOpmode extends OpMode {
             component.Stop();
         }
 
+        if (Globals.opmodeType == OpmodeType.TELEOP) {
+            Globals.pose = null;
+        }
+
         Globals.telemetry.addData("Status", "Stopped");
         Globals.telemetry.update();
     }
