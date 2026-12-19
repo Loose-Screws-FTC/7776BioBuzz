@@ -162,8 +162,7 @@ public class Drive implements Component {
                 }
             }
         } else {
-            driveInput = new Vector2(0, 0);
-            turnInput = 0;
+            return;
         }
 
         driveInput.MultiplyScalar(this.reduceTwitch);

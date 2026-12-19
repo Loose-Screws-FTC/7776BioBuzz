@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 @Config
 public class BallColorSensor implements BallSensor {
     public static double BALL_NEAR_ALPHA_CUTOFF = 0.1;
-    public static double BALL_FAR_ALPHA_CUTOFF = 0.008;
+    public static double BALL_FAR_ALPHA_CUTOFF = 0.01;
     public static double NECTAR_BLUE_MULTIPLIER = 1.5;
     public static double NECTAR_RED_MULTIPLIER = 1.5;
 //    public static double BALL_LIGHT_OFF_ALPHA_CUTOFF = 0.0007;

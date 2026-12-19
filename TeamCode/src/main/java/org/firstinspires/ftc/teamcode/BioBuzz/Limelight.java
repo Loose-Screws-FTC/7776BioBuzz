@@ -12,7 +12,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Position;
 @Config
 public class Limelight implements Component {
     public static double SwivelOffset = 55.835;
-    public static double Z_ALLOWED_MARGIN = 20.0;
+    public static double Z_ALLOWED_MARGIN = 60.0;
 
     private Limelight3A camera;
 

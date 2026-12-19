@@ -13,8 +13,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 @Config
 public class Odometry implements Component {
     public static boolean ENABLE_ODOMETRY = false;
-    public static double pod0DistAwayFromCenter = 0.0;
-    public static double pod1DistAwayFromCenter = 0.0;
+    public static double pod0DistAwayFromCenter = 0.0; // 6 inches off
+    public static double pod1DistAwayFromCenter = 0.0; // 1.75 inches off
     public static double podMMPerTick = (Math.PI * 48.0) / 8192.0;
     private DcMotor pod0; // x at yaw 0
     private DcMotor pod1; // y at yaw 0

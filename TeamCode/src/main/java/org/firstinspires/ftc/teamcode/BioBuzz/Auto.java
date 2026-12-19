@@ -11,14 +11,9 @@ import java.util.Arrays;
 public class Auto extends BioBuzzOpmode {
     // Called by the FTC framework when the op mode is initialized
     public void init() {
-        Globals.opmodeType = OpmodeType.AUTO;
+        this.Setup(OpmodeType.AUTO);
 
-        this.Setup();
-
-        Inventory.StartBall = BallType.POLLEN;
-        Inventory.OuttakeBalls.add(BallType.POLLEN);
-        Inventory.EndBall = BallType.POLLEN;
-        Inventory.TransferCount = 4;
+        this.InitPreloads();
     }
 
     // Called by the FTC framework when the op mode is started

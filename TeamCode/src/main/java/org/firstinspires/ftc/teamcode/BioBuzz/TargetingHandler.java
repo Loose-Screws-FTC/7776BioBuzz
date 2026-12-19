@@ -18,7 +18,7 @@ public class TargetingHandler implements Component {
     public static double SAFE_SWIVEL_ANGLE_DEVIATION = Math.toRadians(5);
     public static double SAFE_RPM_DEVIATION = 20;
     public static double WARM_RPM = 1000;
-    public static double VECTORING_AMOUNT = 40.0;
+    public static double VECTORING_AMOUNT = 0;
 
     private final Limelight limelight;
     private final Outtake outtake;
@@ -173,12 +173,13 @@ public class TargetingHandler implements Component {
                 targetRPM = 0;
             }
         } else {
-            targetRPM = this.preparingToFire ? WARM_RPM : 0;
+            targetRPM = this.preparingToFire ? TEMP_RPM : 0;
         }
 
         this.outtake.SetOuttakeRPM(targetRPM);
 
         Globals.packet.put("outtake RPM", this.outtake.GetOuttakeRPM());
+        Globals.telemetry.addData("TEMP_RPM", TEMP_RPM);
 
         locatedTag = true;
 

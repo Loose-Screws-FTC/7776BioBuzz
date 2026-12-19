@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.BioBuzz;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+
 // We need:
 // Driving
 // The hood has two motors and two servers. The first servo adjests the angle of the hood, the second servo adjusts the position of the hood.
@@ -27,9 +29,8 @@ public class ATeleop extends BioBuzzOpmode {
     public void init() {
         Globals.gamepad1 = gamepad1;
         Globals.gamepad2 = gamepad2;
-        Globals.opmodeType = OpmodeType.TELEOP;
 
-        this.Setup();
+        this.Setup(OpmodeType.TELEOP);
     }
 
     // Called by the FTC framework when the op mode is started
@@ -84,10 +85,9 @@ public class ATeleop extends BioBuzzOpmode {
             this.ramp.Retract();
         }
 
-        this.swivel.SetTargetAngle(gamepad2.left_stick_x * 2 * dt + this.swivel.GetTargetAngle());
-
-        this.hood.AdjustPollenCompression(gamepad2.left_stick_y * dt);
-        this.hood.AdjustNectarCompression(gamepad2.right_stick_y * dt);
+//        this.hood.AdjustPollenCompression(gamepad2.left_stick_y * dt);
+//        this.hood.AdjustNectarCompression(gamepad2.ri
+//        ght_stick_y * dt);
 
         this.intake.AdjustTargetPosition(gamepad1.right_stick_y * dt * -2000);
 
@@ -103,6 +103,45 @@ public class ATeleop extends BioBuzzOpmode {
 
         if (multifire && Inventory.TransferCount == 0) {
             multifire = false;
+        }
+
+//        if (gamepad2.dpadUpWasPressed()) {
+//            Odometry.yawOffset += Math.toRadians(90);
+//        } else if (gamepad2.dpadDownWasPressed()) {
+//            Odometry.yawOffset -= Math.toRadians(90);
+//        }
+
+        Odometry.yawOffset += gamepad2.right_stick_x * dt;
+
+//        if (gamepad2.dpadLeftWasPressed()) {
+//            Globals.driverRotation -= Math.toRadians(90);
+//        } else if (gamepad2.dpadRightWasPressed()) {
+//            Globals.driverRotation += Math.toRadians(90);
+//        }
+
+        if (gamepad2.dpad_left) {
+            this.conveyor.SetPower(-1);
+        } else if (gamepad2.dpad_right) {
+            this.conveyor.SetPower(1);
+        }
+
+        boolean clearPose = false;
+        if (gamepad2.dpadRightWasPressed()) {
+            this.swivel.SetTargetAngle(this.swivel.GetTargetAngle()
+                    + Math.toRadians(90));
+        } else if (gamepad2.dpadLeftWasPressed()) {
+            this.swivel.SetTargetAngle(this.swivel.GetTargetAngle()
+                    - Math.toRadians(90));
+        }
+        if (gamepad2.left_stick_x != 0) {
+            clearPose = true;
+        }
+        this.swivel.SetTargetAngle(gamepad2.left_stick_x * 2 * dt + this.swivel.GetTargetAngle());
+        if (clearPose) {
+            Globals.pose = new Pose3D(
+                    Utils.Pos2D(0, 0),
+                    Utils.YawAngles(Math.toRadians(Globals.getYaw()))
+            );
         }
 
         this.Update();

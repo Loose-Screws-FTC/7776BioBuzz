@@ -54,7 +54,8 @@ public abstract class BioBuzzOpmode extends OpMode {
 
     protected double LastLoopTime = 0.0;
 
-    protected void Setup() {
+    protected void Setup(OpmodeType type) {
+        Globals.opmodeType = type;
         if (Globals.pose == null) {
             Globals.pose = new Pose3D(new Position(),
                     Utils.YawAngles(Math.toRadians(defaultYaw)));
@@ -67,6 +68,8 @@ public abstract class BioBuzzOpmode extends OpMode {
         Globals.voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
         Globals.now = 0;
         Globals.dt = 0;
+
+        this.InitPreloads();
 
         this.allHubs = hardwareMap.getAll(LynxModule.class);
         for (LynxModule hub : this.allHubs) {
@@ -103,6 +106,15 @@ public abstract class BioBuzzOpmode extends OpMode {
         this.components.add(ballSensors);
         this.components.add(ramp);
         this.components.add(lifter);
+    }
+
+    protected void InitPreloads() {
+        Inventory.Clear();
+//        Inventory.StartBall = BallType.POLLEN;
+//        Inventory.OuttakeBalls.clear();
+//        Inventory.OuttakeBalls.add(BallType.POLLEN);
+//        Inventory.EndBall = BallType.POLLEN;
+//        Inventory.TransferCount = 4;
     }
 
     protected Sonar SetupSonar() {
@@ -255,11 +267,6 @@ public abstract class BioBuzzOpmode extends OpMode {
     public void Stop() {
         for (Component component : this.components) {
             component.Stop();
-        }
-
-        if (Globals.opmodeType == OpmodeType.TELEOP) {
-            Globals.pose = null;
-            Inventory.Clear();
         }
 
         Globals.telemetry.addData("Status", "Stopped");

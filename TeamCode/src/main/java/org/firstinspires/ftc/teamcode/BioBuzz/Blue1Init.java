@@ -18,7 +18,7 @@ public class Blue1Init extends BioBuzzOpmode {
         );
         Globals.driverRotation = Math.toRadians(270);
 
-        this.Setup();
+        this.Setup(OpmodeType.AUTO);
     }
 
     public void start() {
@@ -30,5 +30,9 @@ public class Blue1Init extends BioBuzzOpmode {
         this.Update();
     }
 
-    public void stop() {this.Stop();}
+    public void stop() {
+        this.Stop();
+
+        Inventory.Clear();
+    }
 }

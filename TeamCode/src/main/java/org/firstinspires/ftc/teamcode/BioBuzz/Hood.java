@@ -12,8 +12,8 @@ public class Hood implements Component {
     private Servo compressionServo;
     private double targetTilt = MIN_TILT;
 
-    public static double pollenCompression = 0.35;
-    public static double nectarCompression = 0.7;
+    public static double pollenCompression = 0.45;
+    public static double nectarCompression = 0.9;
     private HoodPosition position = HoodPosition.POLLEN;
 
 

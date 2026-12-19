@@ -8,15 +8,17 @@ public class DumbAutoMovesLeft extends BioBuzzOpmode {
 
     // Called by the FTC framework when the op mode is initialized
     public void init() {
-        Globals.opmodeType = OpmodeType.AUTO;
+        this.Setup(OpmodeType.AUTO);
 
-        this.Setup();
+        this.InitPreloads();
     }
 
     // Called by the FTC framework when the op mode is started
     public void start() {
         this.Update();
         loopStartTime = Globals.now;
+
+        this.drive.SetTargetAngle(Globals.getYaw());
     }
 
     // Called by the FTC framework when the op mode is looping
@@ -25,10 +27,12 @@ public class DumbAutoMovesLeft extends BioBuzzOpmode {
 
         double loopRunTime = Globals.now - loopStartTime;
 
+        double i = Globals.alliance == Alliance.RED ? 1 : -1;
+
         if (loopRunTime < 0.4) {
-            this.drive.DriveFieldSpace(new Vector2(0, 0.2), 0);
+            this.drive.DriveFieldSpace(new Vector2(0.2 * i, 0), 0);
         } else if (loopRunTime < 1.4) {
-            this.drive.DriveFieldSpace(new Vector2(-0.4, 0), 0);
+            this.drive.DriveFieldSpace(new Vector2(0, 0.4 * i), 0);
 //            this.intake.SetPower(-1);
 //            this.conveyor.SetPower(1);
         }else {
