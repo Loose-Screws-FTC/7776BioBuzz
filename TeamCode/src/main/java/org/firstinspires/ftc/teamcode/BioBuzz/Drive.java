@@ -150,7 +150,7 @@ public class Drive implements Component {
             driveInput = this.ComputeDriveInput(Globals.pose.getPosition(), this.targetPosition);
             turnInput = 0;
         } else if (Globals.opmodeType == OpmodeType.TELEOP) {
-            driveInput = new Vector2(gamepad1.left_stick_x, -gamepad1.left_stick_y);
+            driveInput = new Vector2(-gamepad1.left_stick_x, gamepad1.left_stick_y);
             turnInput = gamepad1.right_stick_x;
 
             if (Double.isNaN(targetRotation)) {
