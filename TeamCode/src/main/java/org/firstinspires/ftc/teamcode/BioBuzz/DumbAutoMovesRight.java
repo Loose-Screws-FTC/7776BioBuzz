@@ -26,13 +26,13 @@ public class DumbAutoMovesRight extends BioBuzzOpmode {
         double loopRunTime = Globals.now - loopStartTime;
 
         if (loopRunTime < 0.4) {
-            this.drive.DriveFieldSpace(0, 0.2, 0);
+            this.drive.DriveFieldSpace(new Vector2(0, 0.2), 0);
         } else if (loopRunTime < 1.4) {
-            this.drive.DriveFieldSpace(0.4, 0, 0);
+            this.drive.DriveFieldSpace(new Vector2(0.4, 0), 0);
 //            this.intake.SetPower(-1);
 //            this.conveyor.SetPower(1);
         } else {
-            this.drive.DriveFieldSpace(0, 0, 0);
+            this.drive.DriveFieldSpace(new Vector2(0, 0), 0);
         }
 
 //        Globals.telemetry.addData("Odometry X", this.odometry.GetPosition().GetX());
