@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Lifter implements Component {
     public static double LOW_POS = 1.0;
     public static double MID_POLLEN_POS = 0.83;
-    public static double MID_NECTAR_POS = 0.80;
+    public static double MID_NECTAR_POS = 0.84;
     public static double HIGH_POS = 0.78;
 
     private final Servo leftLifter;

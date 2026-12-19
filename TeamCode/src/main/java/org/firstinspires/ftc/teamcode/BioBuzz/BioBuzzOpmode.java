@@ -67,7 +67,6 @@ public abstract class BioBuzzOpmode extends OpMode {
         Globals.voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
         Globals.now = 0;
         Globals.dt = 0;
-        Inventory.Clear();
 
         this.allHubs = hardwareMap.getAll(LynxModule.class);
         for (LynxModule hub : this.allHubs) {
@@ -260,6 +259,7 @@ public abstract class BioBuzzOpmode extends OpMode {
 
         if (Globals.opmodeType == OpmodeType.TELEOP) {
             Globals.pose = null;
+            Inventory.Clear();
         }
 
         Globals.telemetry.addData("Status", "Stopped");

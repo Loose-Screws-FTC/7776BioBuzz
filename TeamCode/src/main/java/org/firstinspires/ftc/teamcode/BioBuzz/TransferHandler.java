@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 @Config
 public class TransferHandler implements Component {
     public static double PARTIAL_LIFT_DELAY = 0.5;
+    public static double EXTRA_INTAKE_TIME = 0.5;
 
     private final BallSensors sensors;
     private final Conveyor conveyor;
@@ -15,6 +16,7 @@ public class TransferHandler implements Component {
     private final IntakeRamp ramp;
 
     private double partialLiftTime = Double.NaN;
+    private double lastIntakeTime = Double.NEGATIVE_INFINITY;
 
     public TransferHandler(BallSensors sensors, Conveyor conveyor, Intake intake, Lifter lifter, IntakeRamp ramp) {
         this.sensors = sensors;
@@ -56,10 +58,14 @@ public class TransferHandler implements Component {
                 + (Inventory.EndBall.IsBall() ? 1 : 0);
         Inventory.TransferCount = Math.max(knownCount, Inventory.TransferCount);
 
+        if (intakeBall.IsBall()) {
+            lastIntakeTime = Globals.now;
+        }
+
         boolean transferring = false;
         if (Inventory.OuttakeBalls.isEmpty() && anyBalls) {
             transferring = true;
-        } else if (intakeBall.IsBall()) {
+        } else if (lastIntakeTime + EXTRA_INTAKE_TIME > Globals.now) {
             transferring = true;
             this.intake.SetPower(-1);
         }
