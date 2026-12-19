@@ -59,10 +59,11 @@ public class Drive implements Component {
         return angleDeviation * TurnPowerPerRadian;
     }
 
-    public void DriveFieldSpace(double fieldX, double fieldY, double rotation) {
+    public void DriveFieldSpace(Vector2 drive, double rotation) {
         double currRot = Globals.getYaw();
-        double tempX = fieldX * Math.cos(-currRot) - fieldY * Math.sin(-currRot);
-        double tempY = fieldX * Math.sin(-currRot) + fieldY * Math.cos(-currRot);
+        Vector2 localDrive = drive.Rotate(-currRot);
+        double tempX = localDrive.GetX();
+        double tempY = localDrive.GetY();
 
         double turnPower;
         if (rotation != 0) {
@@ -150,7 +151,8 @@ public class Drive implements Component {
             driveInput = this.ComputeDriveInput(Globals.pose.getPosition(), this.targetPosition);
             turnInput = 0;
         } else if (Globals.opmodeType == OpmodeType.TELEOP) {
-            driveInput = new Vector2(-gamepad1.left_stick_x, gamepad1.left_stick_y);
+            driveInput = new Vector2(gamepad1.left_stick_x, -gamepad1.left_stick_y);
+            driveInput.Rotate(Math.PI);
             turnInput = gamepad1.right_stick_x;
 
             if (Double.isNaN(targetRotation)) {
@@ -167,7 +169,7 @@ public class Drive implements Component {
         driveInput.MultiplyScalar(this.reduceTwitch);
         turnInput *= this.reduceTwitch;
 
-        this.DriveFieldSpace(driveInput.GetX(), driveInput.GetY(), turnInput);
+        this.DriveFieldSpace(driveInput, turnInput);
     }
 
     public void HaltMotors() {

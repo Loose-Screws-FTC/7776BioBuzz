@@ -80,4 +80,11 @@ public class Vector2 {
         double dy = this.y - other.y;
         return Math.sqrt(dx * dx + dy * dy);
     }
+
+    public Vector2 Rotate(double theta) {
+        return new Vector2(
+                x * Math.cos(theta) - y * Math.sin(theta),
+                x * Math.sin(theta) + y * Math.cos(theta)
+        );
+    }
 }

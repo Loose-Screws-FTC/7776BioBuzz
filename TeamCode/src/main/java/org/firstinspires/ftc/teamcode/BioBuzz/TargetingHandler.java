@@ -18,6 +18,7 @@ public class TargetingHandler implements Component {
     public static double SAFE_SWIVEL_ANGLE_DEVIATION = Math.toRadians(5);
     public static double SAFE_RPM_DEVIATION = 20;
     public static double WARM_RPM = 1000;
+    public static double VECTORING_AMOUNT = 40.0;
 
     private final Limelight limelight;
     private final Outtake outtake;
@@ -89,6 +90,7 @@ public class TargetingHandler implements Component {
     }
 
     public Position GetHivePosition() {
+        Position pos = Globals.pose.getPosition();
         double yOff;
         switch (Globals.alliance) {
             case RED:
@@ -100,11 +102,15 @@ public class TargetingHandler implements Component {
             default:
                 return null;
         }
+        if (pos.y > yOff) {
+            yOff -= VECTORING_AMOUNT;
+        } else {
+            yOff += VECTORING_AMOUNT;
+        }
         double xOff;
-        double myX = Globals.pose.getPosition().x;
-        if (myX > 508) {
+        if (pos.x > 508) {
             xOff = 355.6;
-        } else if (myX < -508) {
+        } else if (pos.x < -508) {
             xOff = -355.6;
         } else {
             return null;
