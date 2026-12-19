@@ -152,7 +152,7 @@ public class Drive implements Component {
             turnInput = 0;
         } else if (Globals.opmodeType == OpmodeType.TELEOP) {
             driveInput = new Vector2(gamepad1.left_stick_x, -gamepad1.left_stick_y);
-            driveInput.Rotate(Math.PI);
+            driveInput = driveInput.Rotate(Globals.driverRotation);
             turnInput = gamepad1.right_stick_x;
 
             if (Double.isNaN(targetRotation)) {

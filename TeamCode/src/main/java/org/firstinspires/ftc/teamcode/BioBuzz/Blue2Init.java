@@ -16,6 +16,7 @@ public class Blue2Init extends BioBuzzOpmode {
                 Utils.Pos2D(0, 0),
                 Utils.YawAngles(Math.toRadians(270))
         );
+        Globals.driverRotation = Math.toRadians(270);
 
         this.Setup();
     }
