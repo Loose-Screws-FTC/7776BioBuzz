@@ -155,7 +155,7 @@ public class TargetingHandler implements Component {
                 this.drive.SetTargetAngle(absAngle);
             }
 
-            this.hood.SetTilt(this.ComputeHoodTilt(apriltagDistance));
+//            this.hood.SetTilt(this.ComputeHoodTilt(apriltagDistance));
 
             Globals.packet.put("apriltagDistance", apriltagDistance);
 
