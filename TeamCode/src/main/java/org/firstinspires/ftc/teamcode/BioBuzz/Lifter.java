@@ -6,7 +6,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 @Config
 public class Lifter implements Component {
     public static double LOW_POS = 1.0;
-    public static double MID_POS = 0.83;
+    public static double MID_POLLEN_POS = 0.83;
+    public static double MID_NECTAR_POS = 0.80;
     public static double HIGH_POS = 0.78;
 
     private final Servo leftLifter;
@@ -15,19 +16,34 @@ public class Lifter implements Component {
 
     public enum Position {
         LOW,
-        MID,
+        MID_POLLEN,
+        MID_NECTAR,
         HIGH;
 
         public double GetPosition() {
             switch (this) {
                 case LOW:
                     return LOW_POS;
-                case MID:
-                    return MID_POS;
+                case MID_POLLEN:
+                    return MID_POLLEN_POS;
+                case MID_NECTAR:
+                    return MID_NECTAR_POS;
                 case HIGH:
                     return HIGH_POS;
                 default:
                     return Double.NaN;
+            }
+        }
+
+        public static Position MidFor(BallType ball) {
+            switch (ball) {
+            case POLLEN:
+                return MID_POLLEN;
+            case BLUE_NECTAR:
+            case RED_NECTAR:
+                return MID_NECTAR;
+            default:
+                return LOW;
             }
         }
     }

@@ -72,8 +72,10 @@ public class TransferHandler implements Component {
 
         if (!Double.isNaN(this.partialLiftTime)) {
             if (Globals.now >= this.partialLiftTime) {
-                if (this.lifter.GetPosition() == Lifter.Position.LOW) {
-                    this.lifter.SetPosition(Lifter.Position.MID);
+                BallType nextBall = Inventory.GetNextBall();
+                if (this.lifter.GetPosition() == Lifter.Position.LOW
+                        && nextBall.IsBall()) {
+                    this.lifter.SetPosition(Lifter.Position.MidFor(nextBall));
                 }
                 this.partialLiftTime = Double.NaN;
             }
