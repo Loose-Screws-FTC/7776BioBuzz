@@ -11,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
 @Config
 public class TargetingHandler implements Component {
-    public static double TEMP_RPM = 3700;
+    public static double TEMP_RPM = 3400;
     public static double TEMP_TILT = 0.57;
     public static double LIFTER_RAISE_TIME = 0.5;
     public static double SAFE_FIRING_VELOCITY = 0.05;
