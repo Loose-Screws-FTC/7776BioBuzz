@@ -27,7 +27,7 @@ import java.util.List;
 
 @Config
 public abstract class BioBuzzOpmode extends OpMode {
-    public static double defaultYaw = 0;
+    public static double defaultYaw = 180;
 
     public List<LynxModule> allHubs = Collections.emptyList();
 
